@@ -271,6 +271,7 @@ async function tryCheckin(id) {
     toast(lines.join(" · "), true);
     srv.board = null; delete srv.keeper[id]; delete Wish.walls[id];
     refreshTotals();
+    Coupon.afterStamp(id, r.bonuses);   // купоны хозяев «за печать» и «за челлендж»
   } catch (e) {
     ui.checking = false; ui.checkMsg = { err: true, text: t("errServer") };
   }
@@ -440,6 +441,7 @@ function detailView(l) {
        <input type="file" id="share-pick" accept="image/*,video/*" hidden>` : ""}
     ${checkBtn}
     ${ui.checkMsg ? `<div class="msg ${ui.checkMsg.err ? "err" : ""}">${ui.checkMsg.text}</div>` : ""}
+    ${!pending ? Coupon.legendBlock(l) : ""}
     ${!pending && (v || !l.user) ? `<div class="acts">
         ${!l.user ? `<button class="act" data-album-shoot="${esc(l.id)}">${Ico("camera")}<span>${t("albShoot")}</span></button>` : ""}
         ${v ? `<button class="act" data-share-stamp="${esc(l.id)}">${Ico("share")}<span>${t("shareStampBtn")}</span></button>
@@ -670,6 +672,8 @@ function meView() {
       <div><b>${srv.totals ? srv.totals.hikes_month : "—"}</b><span>${t("stHikes")}</span></div>
     </div>
   </div>
+  ${OwnerDesk.meBlock()}
+  ${Coupon.meBlock()}
 
   <h3 class="sub-h">${t("rankH")}</h3>
   ${boardView()}
@@ -755,6 +759,7 @@ function render() {
   Wish.load();
   Album.load();
   Owner.load();
+  Coupon.load();
   // Хранитель места подгружается отдельно
   if (ui.openId && srv.ready && srv.keeper[ui.openId] === undefined) {
     const id = ui.openId;
@@ -767,6 +772,15 @@ function go(tab) {
   render(); window.scrollTo(0, 0);
 }
 function openLegend(id) { ui = { ...ui, tab: "walk", openId: id, adding: false, checkMsg: null }; render(); window.scrollTo(0, 0); }
+
+// Картинка не загрузилась: убираем её (или ставим запасной значок из data-fb).
+// Встроенный onerror="…" запрещён нашей CSP, поэтому ловим ошибку здесь, на всём документе.
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-fb")) return;
+  const fb = img.getAttribute("data-fb");
+  if (fb) img.replaceWith(fb); else img.remove();
+}, true);
 
 // ===== Нажатия =====
 document.addEventListener("click", async e => {
@@ -875,6 +889,8 @@ document.addEventListener("click", async e => {
   else if (Meet.handles(d, b)) Meet.click(b);
   else if (Wish.handles(d)) await Wish.click(b);
   // --- Владельцы мест ---
+  else if (Coupon.handles(d)) await Coupon.click(b);
+  else if (OwnerDesk.handles(d)) OwnerDesk.click(b);
   else if (Owner.handles(d)) await Owner.click(b);
   // --- Поделиться фотокарточкой ---
   else if (b.hasAttribute("data-share-pick")) { const f = document.getElementById("share-pick"); if (f) f.click(); }

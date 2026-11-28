@@ -379,7 +379,7 @@ window.Meet = {
     const hero = m.sec === "walk" ? `img/legends/${m.place_id}.webp` : pl ? placeArt(pl, m.sec) + ".webp"
       : m.sec === "sport" ? "img/ui/k-etc.webp" : m.sec === "fish" ? "img/ui/f-r.webp" : "img/ui/camp.webp";
     c.box.querySelector(".mbody").innerHTML = `
-      <img class="mhero" src="${esc(hero)}" alt="" onerror="this.remove()">
+      <img class="mhero" src="${esc(hero)}" alt="" data-fb>
       <h2 class="mtitle">${esc(m.title)}</h2>
       <div class="minfo">
         <div>${Ico("calendar")} <b>${esc(this.fmt(m.starts_at, { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }))}</b> · ${t("mDurV", { h: m.dur_min / 60 })}</div>
@@ -493,7 +493,9 @@ window.Meet = {
       let here;
       try { here = await Geo.locate(); }
       catch (err) { b.disabled = false; b.innerHTML = Ico("pin") + " " + t("mCheckin"); return toast(t(err === "denied" ? "gpsDenied" : "gpsErr"), true); }
-      return run(() => Server.meetRpc("checkin_meetup", { p_meetup: c.id, p_lat: here.lat, p_lng: here.lng, p_acc: here.acc }), t("mCheckedInOk"));
+      const r = await run(() => Server.meetRpc("checkin_meetup", { p_meetup: c.id, p_lat: here.lat, p_lng: here.lng, p_acc: here.acc }), t("mCheckedInOk"));
+      if (r && r.ok) Coupon.afterMeet(c.m.place_id);   // купон хозяина «за встречу у нас»
+      return r;
     }
     if (d.mcancel !== undefined) { c.cancelling = true; return this.draw(); }
     if (d.mcancelNo !== undefined) { c.cancelling = false; return this.draw(); }
@@ -527,7 +529,7 @@ window.Meet = {
         try {
           const here = await Geo.locate();
           const r = await Server.meetRpc("checkin_meetup", { p_meetup: c.id, p_lat: here.lat, p_lng: here.lng, p_acc: here.acc });
-          if (r && r.ok) { toast(t("mCheckedInOk"), true); await this.refresh(true); return; }   // сервер сам пишет в чат «на месте»
+          if (r && r.ok) { toast(t("mCheckedInOk"), true); await this.refresh(true); Coupon.afterMeet(m.place_id); return; }   // сервер сам пишет в чат «на месте»
           if (r) toast(this.errText(r), true);
         } catch (err) {}
       }

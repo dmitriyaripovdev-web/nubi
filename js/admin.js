@@ -115,6 +115,9 @@ Object.assign(ADM_TXT.ko, {
   issSaveNote: "메모 저장", issMap: "카카오맵", issAll: "현장 제보", issRegion: "도시",
   issCsvCols: ["날짜", "도시", "장소", "유형", "내용", "상태", "위도", "경도", "사진 (7일 링크)", "팀 메모"]
 });
+// Тексты раздела «Купоны»
+Object.assign(ADM_TXT.ru, { coupons: "Купоны", cpOwner: "Хозяин", cpIssued: "выдано {i}, принято {u}", cpTrig: "Условие", cpUntil: "до", cpRestore: "Вернуть хозяину (на паузе)" });
+Object.assign(ADM_TXT.ko, { coupons: "쿠폰", cpOwner: "사장님", cpIssued: "발급 {i}, 사용 {u}", cpTrig: "조건", cpUntil: "종료", cpRestore: "사장님께 돌려주기 (일시 중지)" });
 let admLang = (() => { try { return localStorage.getItem("nubi_admin_lang") || "ru"; } catch (e) { return "ru"; } })();
 const tx = k => ADM_TXT[admLang][k] || k;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -224,8 +227,12 @@ async function load() {
       const sIds = A.rows.filter(g => g.kind === "mmsg").map(g => +g.target);
       const mt = mIds.length ? await db().from("meetups").select("id, title, place_name, starts_at, note, hidden, status").in("id", mIds) : { data: [] };
       const ms = sIds.length ? await db().from("meetup_messages").select("id, body, hidden, meetup_id, created_at").in("id", sIds) : { data: [] };
-      const src = { wish: w.data, legend: l.data, meetup: mt.data, mmsg: ms.data };
+      const cp = A.rows.some(g => g.kind === "coupon") ? await db().rpc("admin_coupons") : { data: [] };
+      const src = { wish: w.data, legend: l.data, meetup: mt.data, mmsg: ms.data, coupon: cp.data };
       for (const g of A.rows) g.item = (src[g.kind] || []).find(x => String(x.id) === g.target) || null;
+    } else if (A.tab === "coupons") {
+      const { data, error } = await db().rpc("admin_coupons");
+      if (error) throw error; A.rows = data || [];
     } else if (A.tab === "team") {
       const { data, error } = await db().rpc("admin_staff");
       if (error) throw error; A.rows = data || [];
@@ -251,7 +258,7 @@ function draw() {
   const root = document.getElementById("adm");
   const p = (A.stats && A.stats.pending) || {};
   const tabs = [["stats", ""], ["legends", p.legends], ["finds", p.finds], ["issues", p.issues], ["pins", p.pins], ["wishes", p.wishes],
-    ["claims", p.claims], ["reports", p.reports], ["people", ""], ["places", ""], ["team", ""], ["log", ""]];
+    ["claims", p.claims], ["reports", p.reports], ["coupons", ""], ["people", ""], ["places", ""], ["team", ""], ["log", ""]];
   const withFilter = ["legends", "finds", "pins", "wishes", "claims"].includes(A.tab);
   root.innerHTML = `
     <div class="adm-top"><h1><a href="./" style="color:inherit;text-decoration:none">← 누비</a><small>${tx("title")}</small></h1>
@@ -431,7 +438,9 @@ function cardView(r) {
     const it = r.item;
     return `<div class="acard">
     <div class="wishtxt">${r.kind === "wish" ? "🏮 " + esc(it ? it.text : "—") : r.kind === "meetup" ? "👥 " + esc(it ? it.title + " · " + it.place_name : "—")
-      : r.kind === "mmsg" ? "💬 " + esc(it ? it.body : "—") : "📜 " + esc(it ? it.name : "—")}</div>
+      : r.kind === "mmsg" ? "💬 " + esc(it ? it.body : "—") : r.kind === "coupon" ? "🎁 " + esc(it ? it.title + " · " + (it.place_name || it.place_id) : "—")
+      : "📜 " + esc(it ? it.name : "—")}</div>
+    ${r.kind === "coupon" && it ? `<p class="ameta" style="margin:0">${tx("cpOwner")}: ${esc(it.owner_nick || "?")} · ${tx("cpIssued").replace("{i}", it.issued).replace("{u}", it.used)} · ${esc(it.status)}</p>` : ""}
     ${r.kind === "meetup" && it ? `<p class="ameta" style="margin:0">${dt(it.starts_at)}${it.note ? " · " + esc(it.note) : ""}${it.hidden ? " · 🙈" : ""}</p>` : ""}
     ${r.kind === "mmsg" && it && it.hidden ? `<p class="ameta" style="margin:0">🙈</p>` : ""}
     ${r.kind === "legend" && it ? `<p class="ameta" style="margin:0">${esc(String(it.story || "").slice(0, 300))}</p>` : ""}
@@ -439,6 +448,19 @@ function cardView(r) {
     ${r.reasons.length ? `<div class="ameta">${tx("reasons")}: ${r.reasons.map(esc).join(" · ")}</div>` : ""}
     <div class="arow"><button class="btn no" data-arep="${esc(r.id)}" data-act="hide">${tx("hideIt")}</button>
       <button class="btn ok" data-arep="${esc(r.id)}" data-act="keep">${tx("keepIt")}</button></div>
+  </div>`;
+  }
+
+  if (A.tab === "coupons") {
+    const v = r.kind === "pct" ? `−${r.value}%` : r.kind === "won" ? `−${r.value}₩` : "🎁";
+    return `<div class="acard">
+    <h3>${esc(v)} · ${esc(r.title)}</h3>
+    <div class="ameta">${esc(r.place_name || r.place_id)} · ${tx("cpOwner")}: ${esc(r.owner_nick || "?")} · ${dt(r.created_at)}</div>
+    <div class="ameta">${tx("cpTrig")}: ${esc(r.trig)}${r.refs ? " (" + esc(r.refs.join(", ")) + ")" : ""} · ${tx("cpIssued").replace("{i}", r.issued).replace("{u}", r.used)} / ${r.total} · ${tx("cpUntil")} ${dt(r.ends_at)}</div>
+    ${r.terms ? `<p class="ameta" style="margin:0">${esc(r.terms)}</p>` : ""}
+    <div class="ameta">${esc(r.status)}${r.complaints ? ` · ⚑ ${tx("reportsN")}: <b>${r.complaints}</b>` : ""}</div>
+    <div class="arow">${r.status === "hidden" ? `<button class="btn ok" data-acphide="${esc(r.id)}" data-hide="0">${tx("cpRestore")}</button>`
+      : `<button class="btn no" data-acphide="${esc(r.id)}" data-hide="1">${tx("hideIt")}</button>`}</div>
   </div>`;
   }
 
@@ -696,8 +718,19 @@ document.addEventListener("click", async e => {
     const { error } = await db().rpc("admin_claim", { p_id: d.aclaim, p_ok: true });
     if (error) throw error;
   });
+  else if (d.acphide) act(async () => {
+    const { error } = await db().rpc("admin_coupon_hide", { p_id: d.acphide, p_hide: d.hide === "1" });
+    if (error) throw error;
+  });
   else if (d.arep) act(async () => {
     const g = A.rows.find(x => x.id === d.arep); if (!g) return;
+    if (g.kind === "coupon") {
+      // скрыть купон или вернуть хозяину (на паузу — сам включит), жалобы закрываются
+      const { error } = await db().rpc("admin_coupon_hide", { p_id: g.target, p_hide: d.act === "hide" });
+      if (error) throw error;
+      if (d.act === "hide") { const r2 = await db().from("reports").update({ status: "done" }).eq("kind", "coupon").eq("target", g.target).eq("status", "open"); if (r2.error) throw r2.error; }
+      return;
+    }
     if (d.act === "hide") {
       const q = g.kind === "wish" ? db().from("wishes").update({ status: "hidden" }).eq("id", g.target)
         : g.kind === "meetup" ? db().from("meetups").update({ hidden: true }).eq("id", g.target)

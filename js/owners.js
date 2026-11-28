@@ -104,9 +104,9 @@ window.Owner = {
       ${prices.length ? `<div><span class="meta">${t("pricesLbl")}</span><table class="prices">${prices.map(x =>
         `<tr><td>${esc(x.n)}</td><td>${esc(x.p || "")}</td></tr>`).join("")}</table></div>` : ""}</div>`);
     const links = [];
-    if (i.phone) links.push(`<a href="tel:${esc(i.phone.replace(/[^\d+]/g, ""))}">${Ico("phone")} ${t("call")}</a>`);
-    if (i.kakao) links.push(`<a href="${esc(i.kakao)}" target="_blank" rel="noopener">${Ico("chat")} ${t("kakaoCh")}</a>`);
-    if (i.book_url) links.push(`<a href="${esc(i.book_url)}" target="_blank" rel="noopener">${Ico("calendar")} ${t("bookOwner")}</a>`);
+    if (i.phone) links.push(`<a href="tel:${esc(i.phone.replace(/[^\d+]/g, ""))}" data-hit="${esc(p.id)}|call">${Ico("phone")} ${t("call")}</a>`);
+    if (i.kakao) links.push(`<a href="${esc(i.kakao)}" target="_blank" rel="noopener" data-hit="${esc(p.id)}|kakao">${Ico("chat")} ${t("kakaoCh")}</a>`);
+    if (i.book_url) links.push(`<a href="${esc(i.book_url)}" target="_blank" rel="noopener" data-hit="${esc(p.id)}|book">${Ico("calendar")} ${t("bookOwner")}</a>`);
     if (links.length) out.push(`<div class="links">${links.join("")}</div>`);
     return out.join("");
   },
@@ -116,8 +116,10 @@ window.Owner = {
     const i = this.get(p.id);
     if (this.isMine(p.id)) {
       if (this.edit === p.id) return this.editForm(p, i);
-      return `<div class="card soft"><h3>${Ico("home")} ${t("ownerYou")}</h3><p class="meta">${t("ownerYouText")}</p>
-        <button class="btn" data-oedit="${esc(p.id)}">${t("ownerManage")}</button></div>`;
+      return `<div class="card soft own-card"><img class="mhero" src="img/ui/own-hero.webp" alt="" data-fb>
+        <h3>${Ico("home")} ${t("ownerYou")}</h3><p class="meta">${t("odCardText")}</p>
+        <button class="btn" data-odesk="${esc(p.id)}">${Ico("chart")} ${t("odOpen")}</button>
+        <button class="btn ghost" data-oedit="${esc(p.id)}">${Ico("edit")} ${t("ownerManage")}</button></div>`;
     }
     if (i && i.owner_id) return "";   // у места уже есть владелец
     const head = `<div class="card soft"><h3>${t("ownerH")}</h3>`;
