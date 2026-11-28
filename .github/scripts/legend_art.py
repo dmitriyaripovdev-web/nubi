@@ -59,4 +59,7 @@ if os.path.exists(ui_list):
             W, H = im.size; m = int(min(W, H) * 0.11)
             im = im.crop((m, m, W - m, H - m))
         (crop_to(im, 256, 256) if kind == "icon" else crop_to(im, 960, 536)).save(out, "WEBP", quality=84)
+        if kind == "wide" and (name.startswith("k-") or name.startswith("f-") or name == "camp"):
+            # маленькая квадратная копия для списков мест
+            crop_to(im, 160, 160).save(os.path.join(UI, name + "-thumb.webp"), "WEBP", quality=80)
         print("готово (ui):", name)
