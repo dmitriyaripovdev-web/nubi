@@ -603,3 +603,15 @@ a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box
 .wish-care .row{gap:8px}
 .wish-care .row .btn{flex:1;margin:4px 0;padding:10px}
 .wish-care .btn:not(.ghost){background:#2B4C86;color:#fff;border-color:#2B4C86}
+/* Сообщение о проблеме на месте */
+.issue-row{margin-top:6px}
+.iss .iss-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.iss-place{font-family:'Gowun Batang',serif;font-size:17px;margin:0;color:#e8b04a}
+.iss-hint{margin:0;color:#cfd6e6;font-size:13px;line-height:1.45}
+.iss-cats{display:flex;flex-direction:column;gap:6px}
+.iss-cats button{text-align:left;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18);border-radius:10px;padding:11px 12px;font-size:15px;cursor:pointer}
+.iss-cats button[aria-pressed="true"]{border-color:#e8b04a;background:rgba(232,176,74,.18)}
+.iss-pic img{display:block;max-width:100%;max-height:38vh;margin:0 auto;border-radius:10px}
+.iss-note{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#cfd6e6}
+.iss-note textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;padding:10px;font:inherit;font-size:15px}
+.iss .btn{margin:0}

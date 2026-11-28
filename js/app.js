@@ -451,6 +451,7 @@ function detailView(l) {
           : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>🥾 ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
       </div>` : ""}
     ${Wish.card(l)}
+    ${!pending ? Issue.block(l) : ""}
     ${l.user && !l.mine && l.status === "approved" && srv.ready ? `<p class="note"><button class="link" data-lgreport="${esc(l.id)}">⚑ ${t("reportBtn")}</button></p>` : ""}
     ${markMode && !l.user ? `<div class="card markbox"><b>${t("markMode")}</b>
        <span class="meta">${pins[l.id] ? t("pinSaved", { c: pins[l.id].lat.toFixed(5) + ", " + pins[l.id].lng.toFixed(5) }) : t("markHint")}</span>
@@ -868,6 +869,7 @@ document.addEventListener("click", async e => {
   else if (b.hasAttribute("data-cancel")) { ui.editing = false; render(); }
   // --- Желания и стена фонариков ---
   else if (Album.handles(d)) Album.click(b);
+  else if (Issue.handles(d)) Issue.click(b);
   else if (Wish.handles(d)) await Wish.click(b);
   // --- Владельцы мест ---
   else if (Owner.handles(d)) await Owner.click(b);

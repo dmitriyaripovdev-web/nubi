@@ -238,3 +238,34 @@ Object.assign(I18N.en, {
   errDayLimit:"That's plenty of stamps for today (30 a day). Come back tomorrow!", errDayLimitAdd:"You can't send more today. Please try again tomorrow.", nickBad:"Nicknames can't contain swear words, links or phone numbers.",
   privacyLink:"Privacy policy", privacyAgree:"By starting you agree to the"
 });
+// Сообщения о проблемах на месте
+Object.assign(I18N.en, {
+  issBtn:"Report a problem here",
+  issH:"Problem on site",
+  issIntro:"Noticed something wrong here? Tell us — we collect reports and pass them to the city. You can only send it while at the place.",
+  issCat_sign:"Sign is old or damaged",
+  issCat_path:"Trail or path",
+  issCat_history:"Mistake in the story",
+  issCat_trash:"Litter or hazard",
+  issCat_other:"Other",
+  issShoot:"Take a photo of the problem",
+  issShootOpt:"Add a photo (optional)",
+  issNote:"Comment (optional)",
+  issNotePh:"E.g. the text has faded and can't be read",
+  issNoteHist:"What's wrong in the story?",
+  issNoteHistPh:"What is wrong and what is correct (and how you know, if you can)",
+  issPrivacy:"Please don't photograph people's faces or car plates. Only the 누비 team sees reports.",
+  issSend:"Send",
+  issThanks:"Thank you! Your report went to the 누비 team.",
+  issNeedPhoto:"A photo of the problem is needed.",
+  issNeedNote:"Please describe what's wrong in the story.",
+  issTooFar:"Reports only work on the spot: you are {d} away (need within {r} m).",
+  issErr:"Couldn't send. Please try again.",
+  issErr_need_location:"Turn on location: reports only work on the spot.",
+  issErr_limit:"That's enough reports for today. Thank you!",
+  issErr_need_photo:"A photo of the problem is needed.",
+  issErr_need_note:"Please describe what's wrong in the story.",
+  issErr_banned:"Your account is blocked.",
+  issErr_no_place:"This place can't be reported yet.",
+  issErr_bad_photo:"The photo didn't upload. Please try again."
+});

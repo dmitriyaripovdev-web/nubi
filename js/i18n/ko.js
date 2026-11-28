@@ -238,3 +238,34 @@ Object.assign(I18N.ko, {
   errDayLimit:"오늘은 도장을 충분히 받았어요(하루 30개). 내일 다시 오세요!", errDayLimitAdd:"오늘은 더 보낼 수 없어요. 내일 다시 시도해 주세요.", nickBad:"닉네임에 욕설, 링크, 전화번호는 쓸 수 없어요.",
   privacyLink:"개인정보 처리방침", privacyAgree:"시작하면 다음에 동의하게 됩니다:"
 });
+// Сообщения о проблемах на месте
+Object.assign(I18N.ko, {
+  issBtn:"현장 불편 제보하기",
+  issH:"현장 불편 제보",
+  issIntro:"여기에 불편한 점이 있나요? 알려 주시면 모아서 지자체에 전달할게요. 현장에 있을 때만 보낼 수 있어요.",
+  issCat_sign:"안내판이 낡았거나 훼손됨",
+  issCat_path:"길·탐방로 정비",
+  issCat_history:"역사 내용 오류",
+  issCat_trash:"쓰레기·위험 요소",
+  issCat_other:"기타",
+  issShoot:"불편한 곳 사진 찍기",
+  issShootOpt:"사진 추가 (선택)",
+  issNote:"내용 (선택)",
+  issNotePh:"예: 글씨가 바래서 읽을 수 없어요",
+  issNoteHist:"역사 내용 중 무엇이 틀렸나요?",
+  issNoteHistPh:"잘못된 내용과 올바른 내용 (알고 있다면 출처도)",
+  issPrivacy:"사람 얼굴이나 차량 번호는 찍지 말아 주세요. 제보는 누비 팀만 볼 수 있어요.",
+  issSend:"보내기",
+  issThanks:"감사합니다! 누비 팀에 제보가 전달됐어요.",
+  issNeedPhoto:"불편한 곳의 사진이 필요해요.",
+  issNeedNote:"역사 내용 중 무엇이 틀렸는지 적어 주세요.",
+  issTooFar:"현장에서만 제보할 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).",
+  issErr:"보내지 못했어요. 다시 시도해 주세요.",
+  issErr_need_location:"위치 권한을 켜 주세요. 현장에서만 제보할 수 있어요.",
+  issErr_limit:"오늘은 충분히 제보해 주셨어요. 감사합니다!",
+  issErr_need_photo:"불편한 곳의 사진이 필요해요.",
+  issErr_need_note:"역사 내용 중 무엇이 틀렸는지 적어 주세요.",
+  issErr_banned:"계정이 차단되었습니다.",
+  issErr_no_place:"이 장소는 아직 제보할 수 없어요.",
+  issErr_bad_photo:"사진이 올라가지 않았어요. 다시 시도해 주세요."
+});

@@ -98,6 +98,23 @@ const ADM_TXT = {
     actMerge: "계정 이전", actDel: "계정 삭제됨"
   }
 };
+// Тексты раздела «Проблемы на месте»
+Object.assign(ADM_TXT.ru, {
+  issues: "Проблемы", iss_new: "Новые", iss_sent: "Переданы", iss_fixed: "Исправлены", iss_rejected: "Отклонены",
+  issCat: { sign: "🪧 Табличка", path: "🥾 Тропа / дорога", history: "📜 Ошибка в истории", trash: "⚠️ Мусор / опасность", other: "💬 Другое" },
+  issToSent: "Передано в мэрию", issToFixed: "Исправлено", issToNew: "Вернуть в новые", issToRej: "Отклонить", issDel: "Удалить",
+  issDelSure: "Удалить сообщение и фото навсегда?", issCsv: "⬇ Отчёт для мэрии (CSV, все статусы)", issNoteAdm: "Заметка команды",
+  issSaveNote: "Сохранить заметку", issMap: "Карта Kakao", issAll: "проблем на местах", issRegion: "Город",
+  issCsvCols: ["Дата", "Город", "Место", "Тип", "Описание", "Статус", "Широта", "Долгота", "Фото (ссылка на 7 дней)", "Заметка команды"]
+});
+Object.assign(ADM_TXT.ko, {
+  issues: "현장 제보", iss_new: "신규", iss_sent: "전달함", iss_fixed: "해결됨", iss_rejected: "반려",
+  issCat: { sign: "🪧 안내판", path: "🥾 길·탐방로", history: "📜 역사 오류", trash: "⚠️ 쓰레기·위험", other: "💬 기타" },
+  issToSent: "지자체에 전달함", issToFixed: "해결됨", issToNew: "신규로 되돌리기", issToRej: "반려", issDel: "삭제",
+  issDelSure: "제보와 사진을 완전히 삭제할까요?", issCsv: "⬇ 지자체용 보고서 (CSV, 전체 상태)", issNoteAdm: "팀 메모",
+  issSaveNote: "메모 저장", issMap: "카카오맵", issAll: "현장 제보", issRegion: "도시",
+  issCsvCols: ["날짜", "도시", "장소", "유형", "내용", "상태", "위도", "경도", "사진 (7일 링크)", "팀 메모"]
+});
 let admLang = (() => { try { return localStorage.getItem("nubi_admin_lang") || "ru"; } catch (e) { return "ru"; } })();
 const tx = k => ADM_TXT[admLang][k] || k;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -153,6 +170,18 @@ async function load() {
       for (const r of A.rows) if (r.photo_path) {
         const s = await db().storage.from("finds").createSignedUrl(r.photo_path, 3600);
         r.url = s.data && s.data.signedUrl;
+      }
+    } else if (A.tab === "issues") {
+      if (!["new", "sent", "fixed", "rejected"].includes(A.filter)) A.filter = "new";
+      const { data, error } = await db().from("site_issues").select("*").eq("status", A.filter)
+        .order("created_at", { ascending: false }).limit(300);
+      if (error) throw error; A.rows = data || [];
+      await issNicks(A.rows);
+      const paths = A.rows.filter(r => r.photo_path).map(r => r.photo_path);
+      if (paths.length) {
+        const s = await db().storage.from("issues").createSignedUrls(paths, 3600);
+        const m = Object.fromEntries((s.data || []).map(x => [x.path, x.signedUrl]));
+        for (const r of A.rows) r.url = m[r.photo_path];
       }
     } else if (A.tab === "pins") {
       const { data, error } = await db().from("pin_suggestions").select("*, profiles(nick)").eq("status", A.filter)
@@ -216,7 +245,7 @@ function draw() {
   A.maps.forEach(m => m.remove()); A.maps = [];
   const root = document.getElementById("adm");
   const p = (A.stats && A.stats.pending) || {};
-  const tabs = [["stats", ""], ["legends", p.legends], ["finds", p.finds], ["pins", p.pins], ["wishes", p.wishes],
+  const tabs = [["stats", ""], ["legends", p.legends], ["finds", p.finds], ["issues", p.issues], ["pins", p.pins], ["wishes", p.wishes],
     ["claims", p.claims], ["reports", p.reports], ["people", ""], ["places", ""], ["team", ""], ["log", ""]];
   const withFilter = ["legends", "finds", "pins", "wishes", "claims"].includes(A.tab);
   root.innerHTML = `
@@ -226,6 +255,9 @@ function draw() {
     ${A.tab === "people" || A.tab === "places" ? `<div class="search"><input id="aq" value="${esc(A.q)}" placeholder="${esc(tx(A.tab === "people" ? "userSearch" : "placeSearch"))}"><button data-aq>${tx("find")}</button></div>` : ""}
     ${withFilter ? `<div class="sub-tabs">${["pending", "approved", "rejected"].map(f =>
       `<button data-afilter="${f}" aria-pressed="${A.filter === f}">${tx(A.tab === "wishes" && f === "rejected" ? "hidden" : f)}</button>`).join("")}</div>` : ""}
+    ${A.tab === "issues" ? `<div class="sub-tabs">${["new", "sent", "fixed", "rejected"].map(f =>
+      `<button data-afilter="${f}" aria-pressed="${A.filter === f}">${tx("iss_" + f)}</button>`).join("")}</div>
+      <p class="center"><button class="btn" data-aiss-csv>${tx("issCsv")}</button></p>` : ""}
     ${A.tab === "team" ? `<p class="ameta">${tx("teamNote")}${isOwner() ? " " + tx("addHint") : ""}</p>` : ""}
     <div id="body">${A.tab === "stats" ? statsView() : A.rows.length ? A.rows.map(cardView).join("")
       : `<p class="center ameta">${A.tab === "log" ? tx("logEmpty") : A.tab === "places" && A.q.trim().length < 2 && A.q ? tx("typeMore") : tx("empty")}</p>`}</div>
@@ -241,11 +273,11 @@ function statsView() {
   return `<div class="kpis">
       ${k(s.users, tx("users"))}${k(s.kakao, tx("kakaoUsers"))}${k(s.new_week, tx("newWeek"))}${k(s.active_week, tx("activeWeek"))}
       ${k(s.visits, tx("visits"))}${k(s.visits_week, tx("visitsWeek"))}${k(s.lanterns, "🏮 " + tx("lanterns"))}${k(s.fulfilled, "✨ " + tx("fulfilled"))}
-      ${k(s.owners, "🏠 " + tx("owners"))}
+      ${k(s.owners, "🏠 " + tx("owners"))}${k(s.issues_all, "⚑ " + tx("issAll"))}
     </div>
     <h3 class="sub-h">${tx("waiting")}</h3>
     <div class="kpis">${k(s.pending.legends, tx("legends"))}${k(s.pending.finds, tx("finds"))}${k(s.pending.pins, tx("pins"))}${k(s.pending.wishes, tx("wishes"))}
-      ${k(s.pending.claims, tx("claims"))}${k(s.pending.reports, tx("reports"))}</div>
+      ${k(s.pending.claims, tx("claims"))}${k(s.pending.reports, tx("reports"))}${k(s.pending.issues, tx("issues"))}</div>
     <h3 class="sub-h">${tx("byDay")}</h3>
     <div class="card" style="padding-bottom:26px"><div class="bars">${days.length ? days.map(d =>
       `<div style="height:${Math.round(d.n / max * 100)}%" title="${d.d}: ${d.n}"><span>${String(d.d).slice(5)}</span></div>`).join("") : `<span class="ameta">—</span>`}</div></div>
@@ -295,6 +327,22 @@ function cardView(r) {
       <button class="btn no" data-areject="${r.id}">${tx("reject")}</button></div>${rej}` : ""}
   </div>`;
 
+  if (A.tab === "issues") {
+    const l = (window.LEGENDS || []).find(x => x.id === r.place_id);
+    const reg = l && window.REGIONS && REGIONS[l.region] ? REGIONS[l.region][admLang === "ko" ? "ko" : "ru"] : "";
+    const btn = (st, k, cls = "") => r.status === st ? "" : `<button class="btn ${cls}" data-aiss-st="${r.id}:${st}">${tx(k)}</button>`;
+    return `<div class="acard">
+    ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener"><img src="${esc(r.url)}" alt=""></a>` : ""}
+    <h3>${esc((ADM_TXT[admLang].issCat || {})[r.category] || r.category)}</h3>
+    <div><b>${esc(placeName(r.place_id))}</b>${reg ? ` · ${esc(reg)}` : ""}</div>
+    ${r.note ? `<p style="margin:0;white-space:pre-wrap">${esc(r.note)}</p>` : ""}
+    <div class="ameta">${tx("author")}: ${esc(r.nick || "?")} · ${dt(r.created_at)}${r.lat ? ` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(placeName(r.place_id))},${r.lat},${r.lng}" target="_blank" rel="noopener">${tx("issMap")}</a>` : ""}</div>
+    <label>${tx("issNoteAdm")}<input id="in-${r.id}" value="${esc(r.admin_note || "")}" maxlength="500"></label>
+    <div class="arow"><button class="btn" data-aiss-note="${r.id}">${tx("issSaveNote")}</button></div>
+    <div class="arow">${btn("sent", "issToSent", "ok")}${btn("fixed", "issToFixed", "ok")}${btn("new", "issToNew")}${btn("rejected", "issToRej", "no")}
+      <button class="btn no" data-aiss-del="${r.id}">${tx("issDel")}</button></div>
+  </div>`;
+  }
   if (A.tab === "finds") return `<div class="acard">
     ${r.url ? `<img src="${esc(r.url)}" alt="">` : ""}
     <div class="ameta">${tx("author")}: ${esc(r.profiles ? r.profiles.nick : "?")} · ${dt(r.shot_at || r.created_at)}</div>
@@ -481,6 +529,45 @@ async function act(fn) {
   catch (e) { toast(tx("err") + (e.message || e)); }
 }
 async function refreshStats() { const { data } = await db().rpc("admin_stats"); if (data) A.stats = data; }
+// Ники авторов сообщений (таблица ссылается на auth.users, поэтому берём ники отдельно)
+async function issNicks(rows) {
+  const ids = [...new Set(rows.map(r => r.user_id).filter(Boolean))];
+  if (!ids.length) return;
+  const { data } = await db().from("profiles").select("id, nick").in("id", ids);
+  const m = Object.fromEntries((data || []).map(p => [p.id, p.nick]));
+  for (const r of rows) r.nick = m[r.user_id];
+}
+// Отчёт для мэрии: все сообщения в CSV (открывается в Excel, корейский не ломается)
+async function issCsv() {
+  try {
+    const { data, error } = await db().from("site_issues").select("*").order("created_at", { ascending: false }).limit(5000);
+    if (error) throw error;
+    const rows = data || [];
+    const paths = rows.filter(r => r.photo_path).map(r => r.photo_path);
+    const urls = {};
+    for (let i = 0; i < paths.length; i += 100) {
+      const s = await db().storage.from("issues").createSignedUrls(paths.slice(i, i + 100), 7 * 24 * 3600);
+      for (const x of s.data || []) urls[x.path] = x.signedUrl;
+    }
+    const T = ADM_TXT[admLang];
+    const catKo = { sign: "안내판", path: "길·탐방로", history: "역사 오류", trash: "쓰레기·위험", other: "기타" };
+    const stKo = { new: "신규", sent: "전달함", fixed: "해결됨", rejected: "반려" };
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [T.issCsvCols.map(q).join(",")];
+    for (const r of rows) {
+      const l = (window.LEGENDS || []).find(x => x.id === r.place_id);
+      const reg = l && window.REGIONS && REGIONS[l.region] ? REGIONS[l.region].ko : "";
+      lines.push([new Date(r.created_at).toLocaleString("ko-KR"), reg, placeName(r.place_id),
+        admLang === "ko" ? catKo[r.category] : (T.issCat[r.category] || r.category).replace(/^\S+\s/, ""),
+        r.note, admLang === "ko" ? stKo[r.status] : T["iss_" + r.status], r.lat, r.lng, urls[r.photo_path] || "", r.admin_note].map(q).join(","));
+    }
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `nubi-issues-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { toast(tx("err") + (e.message || e)); }
+}
 const val = id => (document.getElementById(id) || {}).value || "";
 
 document.addEventListener("click", async e => {
@@ -492,6 +579,22 @@ document.addEventListener("click", async e => {
   else if (d.akakao !== undefined) { try { await Server.signInKakao(); } catch (err) { toast(tx("err") + err); } }
   else if (b.hasAttribute("data-logout")) { await db().auth.signOut(); location.reload(); }
   else if (d.asearch) kakaoSearch(d.asearch);
+  else if (d.aissSt) { const [id, st] = d.aissSt.split(":"); act(async () => {
+      const { error } = await db().from("site_issues").update({ status: st }).eq("id", id); if (error) throw error;
+      await db().rpc("log_admin", { p_action: "site_issues.update", p_target: id, p_details: { status: st } }).then(() => {}, () => {});
+    }); }
+  else if (d.aissNote) { const id = d.aissNote; act(async () => {
+      const { error } = await db().from("site_issues").update({ admin_note: val("in-" + id).trim() || null }).eq("id", id); if (error) throw error;
+    }); }
+  else if (d.aissDel) {
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = tx("issDelSure"); return; }
+    const r = A.rows.find(x => x.id === d.aissDel);
+    act(async () => {
+      if (r && r.photo_path) await db().storage.from("issues").remove([r.photo_path]);
+      const { error } = await db().from("site_issues").delete().eq("id", d.aissDel); if (error) throw error;
+    });
+  }
+  else if (b.hasAttribute("data-aiss-csv")) issCsv();
   else if (d.areject) { A.rejecting = d.areject; draw(); }
   else if (d.aopen) { A.open = d.aopen; draw(); }
   else if (d.aokLegend) {
