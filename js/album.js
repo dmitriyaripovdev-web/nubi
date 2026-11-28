@@ -66,9 +66,14 @@ window.Album = {
   placeBlock(l) {
     const mine = this.of(l.id);
     return `<div class="albox">
-      <button class="btn ghost share-btn" data-album-shoot="${esc(l.id)}">📷 ${t("albShoot")}</button>
+      <button class="btn ghost share-btn" data-album-shoot="${esc(l.id)}">${Ico("camera")} ${t("albShoot")}</button>
       ${mine.length ? `<div class="alstrip">${mine.slice(0, 8).map(x => `<button class="alth" data-album-view="${x.id}"><img data-alimg="${x.id}" alt=""></button>`).join("")}</div>` : ""}
       <p class="note">${t("albHint")}</p></div>`;
+  },
+  // Мои фото этого места — полоска под кнопками действий
+  strip(l) {
+    const mine = this.of(l.id);
+    return mine.length ? `<div class="alstrip">${mine.slice(0, 8).map(x => `<button class="alth" data-album-view="${x.id}"><img data-alimg="${x.id}" alt=""></button>`).join("")}</div>` : "";
   },
   // Блок «Мой альбом» в профиле
   profileBlock() {
@@ -220,9 +225,9 @@ window.Album = {
       <div class="aled-pic"><img alt=""></div>
       <div class="aled-f">${this.FILTERS.map(f => `<button data-f="${f}"><img alt=""><span>${t("albF_" + f)}</span></button>`).join("")}</div>
       <div class="aled-b">
-        <button class="btn ghost" data-a="save">💾 ${t("albSave")}</button>
-        <button class="btn ghost" data-a="share">📤 ${t("shareMini")}</button>
-        <button class="btn" data-a="done">✓ ${t("albDone")}</button>
+        <button class="btn ghost" data-a="save">${Ico("download")} ${t("albSave")}</button>
+        <button class="btn ghost" data-a="share">${Ico("share")} ${t("shareMini")}</button>
+        <button class="btn" data-a="done">${Ico("check")} ${t("albDone")}</button>
       </div>`;
     document.body.appendChild(box);
     const big = box.querySelector(".aled-pic img");
@@ -307,10 +312,10 @@ window.Album = {
       <div class="aled-pic"><img alt=""></div>
       <p class="meta aled-d">${new Date(item.t).toLocaleString(t("locale"))}</p>
       <div class="aled-b">
-        <button class="btn ghost" data-a="save">💾 ${t("albSave")}</button>
-        <button class="btn ghost" data-a="share">📤 ${t("shareMini")}</button>
-        ${l ? `<button class="btn ghost" data-a="place">📍 ${t("albToPlace")}</button>` : ""}
-        <button class="btn ghost danger" data-a="del">🗑 ${t("albDel")}</button>
+        <button class="btn ghost" data-a="save">${Ico("download")} ${t("albSave")}</button>
+        <button class="btn ghost" data-a="share">${Ico("share")} ${t("shareMini")}</button>
+        ${l ? `<button class="btn ghost" data-a="place">${Ico("pin")} ${t("albToPlace")}</button>` : ""}
+        <button class="btn ghost danger" data-a="del">${Ico("trash")} ${t("albDel")}</button>
       </div>`;
     document.body.appendChild(box);
     const src = await this.src(item);

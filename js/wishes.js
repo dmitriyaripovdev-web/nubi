@@ -140,7 +140,7 @@ window.Wish = {
     if (!srv.ready) form = `<p class="meta">${t("offlineBanner")}</p>`;
     else if (!v || v.test || v.offline) form = `<ol class="wsteps">
         <li>${t("wishStep1")}</li><li>${t("wishStep2")}</li><li>${t("wishStep3")}</li></ol>
-      <button class="btn lantern-btn" data-wish-goto>📍 ${t("wishGoStamp")}</button>`;
+      <button class="btn lantern-btn" data-wish-goto>${Ico("pin")} ${t("wishGoStamp")}</button>`;
     else {
       const fields = k === "lock"
         ? `<div class="lockrow"><input id="wish-a" maxlength="12" placeholder="${esc(t("lockA"))}"><span aria-hidden="true">♥</span>
@@ -161,9 +161,9 @@ window.Wish = {
       <p class="meta" style="margin:0 0 10px">${t("hint_" + k)}</p>
       ${this.last && this.last.place_id === l.id ? `<div class="wish-shared">
         <span>${wishIco(this.last.kind, "sm")} ${t("wishShareAsk")}</span>
-        <button class="btn share-btn" data-wshare-last="1">📤 ${t("shareMini")}</button></div>` : ""}
+        <button class="btn share-btn" data-wshare-last="1">${Ico("share")} ${t("shareMini")}</button></div>` : ""}
       ${this.care === l.id ? `<div class="wish-care"><b>${t("careH")}</b><p>${t("careText")}</p>
-        <div class="row"><a class="btn" href="tel:109">📞 109</a><a class="btn ghost" href="tel:1577-0199">📞 1577-0199</a></div>
+        <div class="row"><a class="btn" href="tel:109">${Ico("phone")} 109</a><a class="btn ghost" href="tel:1577-0199">${Ico("phone")} 1577-0199</a></div>
         <p class="note">${t("careNote")}</p><button class="link" data-wcare-close>${t("closeBtn")}</button></div>` : ""}
       ${kinds}
       ${form}
@@ -279,7 +279,7 @@ window.Wish = {
   // «Пожаловаться» — у чужих фонариков
   reportLink(w) {
     if (!w || w.mine || !Server.user) return "";
-    return w.reported ? `<p class="note">${t("reportOk")}</p>` : `<button class="link report" data-lreport="${w.id}">⚑ ${t("reportBtn")}</button>`;
+    return w.reported ? `<p class="note">${t("reportOk")}</p>` : `<button class="link report" data-lreport="${w.id}">${Ico("flag")} ${t("reportBtn")}</button>`;
   },
 
   // 6 фонариков под небом: 2 самых ярких, 2 «ещё никто не поддержал», 2 случайных
@@ -325,7 +325,7 @@ window.Wish = {
           <span class="meta">${l ? esc(tr(l.name)) : esc(w.place_id)} · ${dateFmt(w.created_at)} · ${esc(st[w.status] || w.status)}${w.status === "approved" ? " · 🙏 " + w.cheers : ""}</span>
           ${ask ? `<span class="dist">${t("fulfillAsk")}</span>` : ""}</div>
         <div class="tbtns">${w.fulfilled_at ? `<span class="ldone">${t("fulfilledTag")}</span><button class="wear" data-unfulfill="${w.id}">↩ ${t("unfulfillBtn")}</button>` : `<button class="wear" data-fulfill="${w.id}">${t("fulfillBtn")}</button>`}
-        <button class="wear share-mini" data-wshare="${w.id}" aria-label="${t("shareMini")}">📤</button></div>
+        <button class="wear share-mini" data-wshare="${w.id}" aria-label="${t("shareMini")}">${Ico("share")}</button></div>
       </div>`; }).join("")}</div>` : `<p class="meta">${t("noWishes")}</p>`}`;
   },
 

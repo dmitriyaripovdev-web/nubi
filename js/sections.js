@@ -71,7 +71,7 @@ function placesView() {
 
   return topBar() + secTop(s) + Meet.banner() + `
   <div class="msg">${t(s === "camp" ? "campNote" : "srcNote")}</div>
-  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${t("nearMe")}</button>`}</div>
+  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}</div>
   ${areaChips}
   ${chips}
   <div class="list">${list.length ? list.map(placeItem).join("") : `<p class="meta">${t("noneHere")}</p>`}</div>`;

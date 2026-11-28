@@ -104,9 +104,9 @@ window.Owner = {
       ${prices.length ? `<div><span class="meta">${t("pricesLbl")}</span><table class="prices">${prices.map(x =>
         `<tr><td>${esc(x.n)}</td><td>${esc(x.p || "")}</td></tr>`).join("")}</table></div>` : ""}</div>`);
     const links = [];
-    if (i.phone) links.push(`<a href="tel:${esc(i.phone.replace(/[^\d+]/g, ""))}">📞 ${t("call")}</a>`);
-    if (i.kakao) links.push(`<a href="${esc(i.kakao)}" target="_blank" rel="noopener">💬 ${t("kakaoCh")}</a>`);
-    if (i.book_url) links.push(`<a href="${esc(i.book_url)}" target="_blank" rel="noopener">📅 ${t("bookOwner")}</a>`);
+    if (i.phone) links.push(`<a href="tel:${esc(i.phone.replace(/[^\d+]/g, ""))}">${Ico("phone")} ${t("call")}</a>`);
+    if (i.kakao) links.push(`<a href="${esc(i.kakao)}" target="_blank" rel="noopener">${Ico("chat")} ${t("kakaoCh")}</a>`);
+    if (i.book_url) links.push(`<a href="${esc(i.book_url)}" target="_blank" rel="noopener">${Ico("calendar")} ${t("bookOwner")}</a>`);
     if (links.length) out.push(`<div class="links">${links.join("")}</div>`);
     return out.join("");
   },
@@ -116,7 +116,7 @@ window.Owner = {
     const i = this.get(p.id);
     if (this.isMine(p.id)) {
       if (this.edit === p.id) return this.editForm(p, i);
-      return `<div class="card soft"><h3>🏠 ${t("ownerYou")}</h3><p class="meta">${t("ownerYouText")}</p>
+      return `<div class="card soft"><h3>${Ico("home")} ${t("ownerYou")}</h3><p class="meta">${t("ownerYouText")}</p>
         <button class="btn" data-oedit="${esc(p.id)}">${t("ownerManage")}</button></div>`;
     }
     if (i && i.owner_id) return "";   // у места уже есть владелец
@@ -138,7 +138,7 @@ window.Owner = {
         <div class="coordbox"><b style="font-size:13px">${t("claimProof")}</b>
           <span class="meta">${t("claimProofHint")}</span>
           <img id="o-proof-img" class="lphoto" alt="" hidden>
-          <button type="button" class="ghostbtn" data-oproof-pick>📷 ${t("claimProofBtn")}</button>
+          <button type="button" class="ghostbtn" data-oproof-pick>${Ico("camera")} ${t("claimProofBtn")}</button>
           <input type="file" id="o-proof" accept="image/*" hidden></div>
         <div class="row"><button class="btn" data-oclaim-send="${esc(p.id)}" ${ui.busy ? "disabled" : ""}>${ui.busy ? t("sending") : t("claimSend")}</button>
           <button class="btn ghost" data-ocancel>${t("cancel")}</button></div>
@@ -149,7 +149,7 @@ window.Owner = {
   editForm(p, i) {
     const prices = (Array.isArray(i.prices) ? i.prices : []).map(x => `${x.n} — ${x.p || ""}`).join("\n");
     const acc = ["", "free", "booking", "residents"];
-    return `<div class="card soft"><h3>🏠 ${t("ownerManage")}</h3><div class="oform">
+    return `<div class="card soft"><h3>${Ico("home")} ${t("ownerManage")}</h3><div class="oform">
       <label>${t("noticeLbl")}<input id="o-notice" maxlength="200" value="${esc(i.notice || "")}" placeholder="${esc(t("noticePh"))}"></label>
       <label>${t("accLbl")}<select id="o-access">${acc.map(a => `<option value="${a}" ${(i.access || "") === a ? "selected" : ""}>${esc(a ? t("acc_" + a) : "—")}</option>`).join("")}</select></label>
       <label>${t("aboutLbl")}<textarea id="o-about" maxlength="1000" rows="4">${esc(i.about || "")}</textarea></label>

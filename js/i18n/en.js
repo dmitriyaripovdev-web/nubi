@@ -303,7 +303,7 @@ Object.assign(I18N.en, {
   mUpcoming:"Upcoming meetups",
   mEmpty:"No meetups yet. Be the first!",
   mHowH:"How to create a meetup",
-  mHow:"Open a place in the 'Places' tab and tap '➕ Create a meetup here'.",
+  mHow:"Open a place in the 'Places' tab and tap 'Create a meetup here'.",
   mToPlaces:"To places",
   mRulesShort:"Meetups only at public places in 누비, ages 19+.",
   mRulesBtn:"Meetup rules",

@@ -22,12 +22,12 @@ Object.assign(window.Server, {
 
 window.Issue = {
   CATS: ["sign", "path", "history", "trash", "other"],
-  ICON: { sign: "🪧", path: "🥾", history: "📜", trash: "⚠️", other: "💬" },
+  ICON: { sign: "sign", path: "map", history: "doc", trash: "alert", other: "chat" },
 
   // Кнопка в карточке места (только для мест из каталога, не для легенд игроков)
   block(l) {
     if (!srv.ready || l.user) return "";
-    return `<p class="note issue-row"><button class="link" data-issue="${esc(l.id)}">⚑ ${t("issBtn")}</button></p>`;
+    return `<button class="link issue-row" data-issue="${esc(l.id)}">${Ico("flag")} ${t("issBtn")}</button>`;
   },
 
   handles(d) { return !!d.issue; },
@@ -46,24 +46,24 @@ window.Issue = {
   // Окно сообщения поверх приложения
   open(l) {
     const st = { cat: null, shot: null, busy: false };
-    const box = document.createElement("div");
-    box.className = "aled iss";
+    // то же полноэкранное окно, что и у встреч: светлое, «назад» слева, действие внизу
+    const box = Meet.screen("iss");
     const draw = () => {
       const needPhoto = st.cat && st.cat !== "history";
-      box.innerHTML = `<div class="aled-top"><b>⚑ ${t("issH")}</b><button class="aled-x" data-a="x" aria-label="✕">✕</button></div>
-        <div class="iss-body">
-          <p class="iss-place">${esc(tr(l.name))}</p>
-          <p class="iss-hint">${t("issIntro")}</p>
-          <div class="iss-cats">${this.CATS.map(c => `<button data-c="${c}" aria-pressed="${st.cat === c}">${this.ICON[c]} ${t("issCat_" + c)}</button>`).join("")}</div>
+      box.innerHTML = `<div class="mtop"><button class="mx" data-a="x" aria-label="←">${Ico("back")}</button><b>${t("issH")}</b><span></span></div>
+        <div class="mbody">
+          <p class="mplace">${esc(tr(l.name))}</p>
+          <p class="meta">${t("issIntro")}</p>
+          <div class="optlist">${this.CATS.map(c => `<button data-c="${c}" aria-pressed="${st.cat === c}">${Ico(this.ICON[c])}<span>${t("issCat_" + c)}</span></button>`).join("")}</div>
           ${st.cat ? `
-            ${st.shot ? `<div class="iss-pic"><img src="${st.shot.photo}" alt=""></div>
-                <button class="btn ghost" data-a="shoot">📷 ${t("retake")}</button>`
-              : `<button class="btn ${needPhoto ? "" : "ghost"}" data-a="shoot">📷 ${t(needPhoto ? "issShoot" : "issShootOpt")}</button>`}
-            <label class="iss-note">${t(st.cat === "history" ? "issNoteHist" : "issNote")}
+            ${st.shot ? `<div class="mpic"><img src="${st.shot.photo}" alt=""></div>
+                <button class="btn ghost" data-a="shoot">${Ico("camera")} ${t("retake")}</button>`
+              : `<button class="btn ghost" data-a="shoot">${Ico("camera")} ${t(needPhoto ? "issShoot" : "issShootOpt")}</button>`}
+            <label>${t(st.cat === "history" ? "issNoteHist" : "issNote")}
               <textarea id="iss-note" maxlength="500" rows="3" placeholder="${esc(t(st.cat === "history" ? "issNoteHistPh" : "issNotePh"))}"></textarea></label>
-            <p class="iss-hint">${t("issPrivacy")}</p>` : ""}
+            <p class="meta">${t("issPrivacy")}</p>` : ""}
         </div>
-        <div class="aled-b">
+        <div class="mfoot">
           <button class="btn" data-a="send" ${st.cat && !st.busy ? "" : "disabled"}>${st.busy ? t("sending") : t("issSend")}</button>
         </div>`;
     };
@@ -71,13 +71,12 @@ window.Issue = {
     const keepNote = () => { const ta = box.querySelector("#iss-note"); return ta ? ta.value : ""; };
     const redraw = () => { const n = keepNote(); draw(); const ta = box.querySelector("#iss-note"); if (ta) ta.value = n; };
     draw();
-    document.body.appendChild(box);
 
     box.onclick = async e => {
       const b = e.target.closest("button"); if (!b || st.busy) return;
       if (b.dataset.c) { st.cat = b.dataset.c; return redraw(); }
       const a = b.dataset.a; if (!a) return;
-      if (a === "x") { box.remove(); return; }
+      if (a === "x") { box.close(); return; }
 
       if (a === "shoot") {
         let shot;
@@ -108,7 +107,7 @@ window.Issue = {
         try {
           const photo = st.shot ? await this.shrink(st.shot.photo) : null;
           await Server.reportIssue({ id: crypto.randomUUID(), place: l.id, cat: st.cat, note: n, lat: here.lat, lng: here.lng, acc: here.acc, photo });
-          box.remove();
+          box.close();
           toast(t("issThanks"), true);
         } catch (err) {
           st.busy = false; redraw();

@@ -671,3 +671,79 @@ body.noscroll{overflow:hidden}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .msos{background:#3a1a17;color:#f5c6c0}}
 :root[data-theme="dark"] .msos{background:#3a1a17;color:#f5c6c0}
 .mbody>*{flex-shrink:0}
+
+/* ============================================================
+   ЕДИНЫЙ СТИЛЬ 누비 (последний блок — переопределяет старое)
+   • Яркое — только печать (도장) и фонарики желаний. Всё остальное спокойное.
+   • Иконки — тонкие линии, как в нижнем меню (js/icons.js). Эмодзи — только категории мест.
+   • Кнопки: главная (залитая, одна на экран) → вторичная (обводка) → ссылка.
+   • Метки — одна форма-«пилюля», цвет говорит о смысле.
+   • Все полноэкранные действия — одно светлое окно: «назад» слева, действие внизу.
+   ============================================================ */
+:root{--ok:var(--pine);--warn-c:#A15C07;--r-lg:16px;--r-md:12px;--r-sm:8px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--warn-c:#E3A04A}}
+:root[data-theme="dark"]{--warn-c:#E3A04A}
+
+/* Иконки */
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.ico.gold{color:var(--gold)}
+.okmark{color:var(--ok)}
+.warn{color:var(--warn-c)}
+
+/* Кнопки: три уровня */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-md)}
+.btn .ico{width:1.2em;height:1.2em}
+.btn.ghost,.ghostbtn{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14.5px;padding:12px;border-radius:var(--r-md)}
+.ghostbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.ghost:hover,.ghostbtn:hover{border-color:var(--indigo)}
+.link{display:inline-flex;align-items:center;gap:6px}
+.links a,.links button{display:inline-flex;align-items:center;gap:6px}
+.btn:focus-visible,.link:focus-visible,.chip:focus-visible,.act:focus-visible,.item:focus-visible,.optlist button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* Действия на месте: три плитки в один ряд вместо стопки больших кнопок */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:14px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;line-height:1.3;text-align:center;cursor:pointer}
+.act .ico{width:24px;height:24px;color:var(--indigo)}
+.act:hover{border-color:var(--indigo)}
+
+/* Метки: одна форма */
+.tag,.book-tag,.user-tag,.testtag{display:inline-flex;align-items:center;gap:3px;font-family:var(--body);font-size:11px;font-weight:600;line-height:1.55;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);background:color-mix(in srgb,currentColor 9%,transparent);white-space:nowrap;vertical-align:2px;margin-left:6px}
+.meta .tag:first-child,.tag:first-child{margin-left:0}
+.book-tag{color:var(--gold)}
+.book-tag.priv{color:var(--muted)}
+.user-tag{color:var(--indigo)}
+.stype-legend{color:#7B4AA3}.stype-name{color:var(--pine)}.stype-history{color:#9A5B1E}.stype-custom{color:var(--seal)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stype-legend{color:#C49BE6}:root:not([data-theme="light"]) .stype-history{color:#E0A469}}
+:root[data-theme="dark"] .stype-legend{color:#C49BE6}:root[data-theme="dark"] .stype-history{color:#E0A469}
+
+/* Сообщения */
+.msg.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.msg .ico{margin-right:4px}
+
+/* Карточки-разделы на странице места */
+.card.soft h3{display:flex;align-items:center;gap:8px}
+.card.soft h3 .ico{color:var(--indigo)}
+.meet-block .btn{margin-top:10px}
+.issue-row{display:flex;margin:18px auto 0;font-size:13px;color:var(--muted)}
+
+/* Полноэкранное окно (встречи, сообщение о проблеме, правила) */
+.mx{display:grid;place-items:center;width:36px;height:36px;border-radius:10px}
+.mx .ico{width:22px;height:22px}
+.mx:hover{background:var(--soft)}
+.mplace{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:18px;color:var(--ink)}
+.mplace .ico{color:var(--indigo)}
+.mpic img{display:block;width:100%;max-height:40vh;object-fit:cover;border-radius:var(--r-md)}
+.minfo>div{display:flex;align-items:flex-start;gap:8px}
+.minfo .ico{margin-top:.25em;color:var(--muted)}
+.mmembers li .ico.gold{vertical-align:-.15em}
+.msend .btn{padding:0 14px}.msend .btn .ico{width:20px;height:20px}
+.msos a{display:inline-flex;align-items:center;gap:4px}
+.meet-banner .ico{width:22px;height:22px;color:var(--indigo)}
+.empty-feed .ico{width:40px;height:40px;color:var(--muted)}
+
+/* Список вариантов (тип проблемы и т.п.) */
+.optlist{display:flex;flex-direction:column;gap:6px}
+.optlist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.optlist button .ico{width:22px;height:22px;color:var(--muted)}
+.optlist button[aria-pressed="true"]{border-color:var(--indigo);background:var(--soft)}
+.optlist button[aria-pressed="true"] .ico{color:var(--indigo)}

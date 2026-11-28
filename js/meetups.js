@@ -95,7 +95,7 @@ window.Meet = {
       <span class="meet-when"><b>${esc(this.fmt(m.starts_at, { hour: "2-digit", minute: "2-digit", hour12: false }))}</b><small>${esc(this.fmt(m.starts_at, { month: "numeric", day: "numeric" }))}</small></span>
       <div><h3>${esc(m.title)}${m.mine === "going" || m.is_host ? `<span class="book-tag">${t(m.is_host ? "mHostTag" : "mGoingTag")}</span>` : m.mine === "wait" ? `<span class="book-tag priv">${t("mWaitTag")}</span>` : ""}</h3>
         <div class="meta">${esc(m.place_name)}${d != null ? " · " + Geo.format(d, lang) : ""}</div>
-        <div class="meta">${cancelled ? `<b class="warn">${t("mCancelled")}</b>` : `👥 ${m.going}/${m.max_people}${m.wait ? " · " + t("mWaitN", { n: m.wait }) : ""}${full ? " · " + t("mFull") : ""}`}
+        <div class="meta">${cancelled ? `<b class="warn">${t("mCancelled")}</b>` : `${Ico("users")} ${m.going}/${m.max_people}${m.wait ? " · " + t("mWaitN", { n: m.wait }) : ""}${full ? " · " + t("mFull") : ""}`}
           ${m.level !== "any" ? " · " + t("mLvl_" + m.level) : ""}${m.booking === "not_yet" ? ` · <span class="warn">${t("mNotBooked")}</span>` : ""}</div>
       </div><span></span></button>`;
   },
@@ -119,7 +119,7 @@ window.Meet = {
     const list = c ? c.list.filter(m => !myIds.has(m.id)) : [];
     const mine = ((this.mine && this.mine.list) || []).filter(m => m.sec === s);
     const blk = this.mine && this.mine.block;
-    return topBar() + secTop(s) + `<h2 class="sec-h">👥 ${t("mH")}</h2>
+    return topBar() + secTop(s) + `<h2 class="sec-h">${t("mH")}</h2>
     <p class="meta">${t("mIntro_" + s)}</p>
     ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
     ${srv.ready && !kakao ? `<div class="card soft"><p style="margin:0 0 8px">${t("mNeedKakao")}</p>
@@ -128,7 +128,7 @@ window.Meet = {
     ${mine.length ? `<h3 class="sub-h">${t("mMine")}</h3><div class="list">${mine.map(m => this.item(Object.assign({ going: "·", max_people: "·", level: "any", booking: "none", wait: 0 }, (c && c.list.find(x => x.id === m.id)) || m))).join("")}</div>` : ""}
     <h3 class="sub-h">${t("mUpcoming")}</h3>
     ${!c ? `<p class="meta">${t("loading")}</p>` : list.length ? `<div class="list">${this.groupByDay(list)}</div>`
-      : `<div class="empty-feed"><span>👥</span><p class="meta">${t("mEmpty")}</p></div>`}
+      : `<div class="empty-feed"><span>${Ico("users")}</span><p class="meta">${t("mEmpty")}</p></div>`}
     <div class="card soft"><h3>${t("mHowH")}</h3><p class="meta" style="margin:0">${t("mHow")}</p>
       <button class="btn ghost" data-tab="plist">${t("mToPlaces")}</button></div>
     <p class="note">${t("mRulesShort")} <button class="link" data-meet-rules>${t("mRulesBtn")}</button></p>`;
@@ -148,10 +148,10 @@ window.Meet = {
     this.load(s);
     const c = this.cache[s];
     const list = c ? c.list.filter(m => m.place_id === id) : [];
-    return `<div class="card soft meet-block"><h3>👥 ${t("mGoTogether")}</h3>
+    return `<div class="card soft meet-block"><h3>${Ico("users")} ${t("mGoTogether")}</h3>
       <p class="meta">${t("mPlaceHint_" + s)}</p>
       ${list.length ? `<div class="list">${list.map(m => this.item(m)).join("")}</div>` : c ? `<p class="meta">${t("mNoneHere")}</p>` : ""}
-      <button class="btn" data-meet-new="${esc(s)}:${esc(id)}">➕ ${t("mCreateHere")}</button></div>`;
+      <button class="btn ghost" data-meet-new="${esc(s)}:${esc(id)}">${Ico("plus")} ${t("mCreateHere")}</button></div>`;
   },
 
   // ---------- Баннер «у вас встреча» на главных списках ----------
@@ -164,7 +164,7 @@ window.Meet = {
     if (!show.length) return "";
     return show.map(m => {
       const n = m.last_msg && m.last_msg > this.seen(m.id);
-      return `<button class="meet-banner" data-meet-open="${esc(m.id)}">👥 <span><b>${esc(m.title)}</b> · ${esc(this.whenShort(m.starts_at))}<br>
+      return `<button class="meet-banner" data-meet-open="${esc(m.id)}">${Ico("users")}<span><b>${esc(m.title)}</b> · ${esc(this.whenShort(m.starts_at))}<br>
         <small>${esc(m.place_name)}${n ? " · " + t("mNewMsgs") : ""}</small></span><em>›</em></button>`;
     }).join("");
   },
@@ -197,7 +197,7 @@ window.Meet = {
 
   rulesSheet() {
     const box = this.screen("rules");
-    box.innerHTML = `<div class="mtop"><button class="mx" data-mx>←</button><b>${t("mRulesH")}</b><span></span></div>
+    box.innerHTML = `<div class="mtop"><button class="mx" data-mx aria-label="←">${Ico("back")}</button><b>${t("mRulesH")}</b><span></span></div>
       <div class="mbody"><ol class="mrules">${t("mRulesList").split("|").map(x => `<li>${x}</li>`).join("")}</ol></div>`;
     box.onclick = e => { if (e.target.closest("[data-mx]")) box.close(); };
   },
@@ -211,9 +211,9 @@ window.Meet = {
     const defTitle = () => ref.sec === "sport" ? (st.act ? kindName(st.act) + " · " : "") + t("mDefSport")
       : t("mDef_" + ref.sec, { p: ref.name });
     const draw = () => {
-      box.innerHTML = `<div class="mtop"><button class="mx" data-mx>←</button><b>${t("mCreateH")}</b><span></span></div>
+      box.innerHTML = `<div class="mtop"><button class="mx" data-mx aria-label="←">${Ico("back")}</button><b>${t("mCreateH")}</b><span></span></div>
       <div class="mbody">
-        <p class="mplace">📍 ${esc(ref.name)}</p>
+        <p class="mplace">${Ico("pin")} ${esc(ref.name)}</p>
         ${kinds.length > 1 ? `<label>${t("mActivity")}</label><div class="filters">${kinds.map(k =>
           `<button class="chip" data-ma="${k}" aria-pressed="${st.act === k}">${KIND_ICON[k]} ${esc(kindName(k))}</button>`).join("")}</div>` : ""}
         <label>${t("mTitle")}<input id="m-title" maxlength="60" value="${esc(defTitle())}"></label>
@@ -225,8 +225,8 @@ window.Meet = {
         ${ref.sec === "sport" ? `<label>${t("mLevel")}</label><div class="filters">${this.LEVELS.map(k =>
           `<button class="chip" data-ml="${k}" aria-pressed="${st.level === k}">${t("mLvl_" + k)}</button>`).join("")}</div>` : ""}
         ${ref.book ? `<label>${t("mBooking")}</label><div class="filters">
-          <button class="chip" data-mb="booked" aria-pressed="${st.booking === "booked"}">✅ ${t("mBooked")}</button>
-          <button class="chip" data-mb="not_yet" aria-pressed="${st.booking === "not_yet"}">⏳ ${t("mNotBooked")}</button></div>
+          <button class="chip" data-mb="booked" aria-pressed="${st.booking === "booked"}">${Ico("check")} ${t("mBooked")}</button>
+          <button class="chip" data-mb="not_yet" aria-pressed="${st.booking === "not_yet"}">${Ico("clock")} ${t("mNotBooked")}</button></div>
           ${st.booking === "not_yet" ? `<p class="note warn">${t("mBookWarn")}</p>` : ""}` : ""}
         <label>${t("mCost")}<input id="m-cost" maxlength="60" placeholder="${esc(t("mCostPh"))}"></label>
         <label>${t("mPoint")}<input id="m-point" maxlength="120" placeholder="${esc(t("mPointPh"))}"></label>
@@ -280,7 +280,7 @@ window.Meet = {
     if (this.cur) this.closeCur();
     const box = this.screen("meet");
     const cur = this.cur = { id, box, m: null, msgs: [], nicks: {}, unsub: null, timer: null, editing: false, cancelling: false };
-    box.innerHTML = `<div class="mtop"><button class="mx" data-mx>←</button><b>${t("mH")}</b><span></span></div><div class="mbody"><p class="meta">${t("loading")}</p></div>`;
+    box.innerHTML = `<div class="mtop"><button class="mx" data-mx aria-label="←">${Ico("back")}</button><b>${t("mH")}</b><span></span></div><div class="mbody"><p class="meta">${t("loading")}</p></div>`;
     box.onclick = e => this.onClick(e);
     await this.refresh(true);
     if (this.cur !== cur || !cur.m) return;
@@ -353,42 +353,42 @@ window.Meet = {
     else if (member && !m.is_host && future) act = `${m.mine === "wait" ? `<div class="msg">${t("mYouWait")}</div>` : `<div class="msg ok">${t("mYouGoing")}</div>`}
       <button class="btn ghost" data-mleave>${t("mLeave")}</button>`;
     if (open && m.mine === "going" && this.inWindow(m)) act += m.my_checkin
-      ? `<div class="msg ok">✅ ${t("mCheckedIn")}</div>`
-      : `<button class="btn" data-mcheckin>📍 ${t("mCheckin")}</button>`;
+      ? `<div class="msg ok">${Ico("check")} ${t("mCheckedIn")}</div>`
+      : `<button class="btn" data-mcheckin>${Ico("pin")} ${t("mCheckin")}</button>`;
     if (open && m.is_host) act += c.cancelling
       ? `<label>${t("mCancelWhy")}<input id="mc-why" maxlength="200"></label>
          <div class="mrow"><button class="btn no" data-mcancel-go>${t("mCancelGo")}</button><button class="btn ghost" data-mcancel-no>${t("cancel")}</button></div>`
-      : `<div class="mrow">${future ? `<button class="btn ghost" data-medit>✏️ ${t("mEdit")}</button><button class="btn ghost" data-mcancel>${t("mCancel")}</button>` : ""}</div>`;
+      : `<div class="mrow">${future ? `<button class="btn ghost" data-medit>${Ico("edit")} ${t("mEdit")}</button><button class="btn ghost" data-mcancel>${t("mCancel")}</button>` : ""}</div>`;
 
     const edit = c.editing ? `<div class="card soft">
         ${m.booking !== "none" ? `<div class="filters">
-          <button class="chip" data-meb="booked" aria-pressed="${(c.eb || m.booking) === "booked"}">✅ ${t("mBooked")}</button>
-          <button class="chip" data-meb="not_yet" aria-pressed="${(c.eb || m.booking) === "not_yet"}">⏳ ${t("mNotBooked")}</button></div>` : ""}
+          <button class="chip" data-meb="booked" aria-pressed="${(c.eb || m.booking) === "booked"}">${Ico("check")} ${t("mBooked")}</button>
+          <button class="chip" data-meb="not_yet" aria-pressed="${(c.eb || m.booking) === "not_yet"}">${Ico("clock")} ${t("mNotBooked")}</button></div>` : ""}
         <label>${t("mPoint")}<input id="me-point" maxlength="120" value="${esc(pv.meet_point || "")}"></label>
         <label>${t("mNote")}<textarea id="me-note" maxlength="300" rows="3">${esc(m.note || "")}</textarea></label>
         <label>${t("mOpenchat")}<input id="me-oc" maxlength="200" value="${esc(pv.openchat || "")}"></label>
         <div class="mrow"><button class="btn" data-msave>${t("save")}</button><button class="btn ghost" data-medit-no>${t("cancel")}</button></div></div>` : "";
 
-    const memberRow = x => `<li>${x.host ? "👑 " : ""}<b>${esc(x.nick || "?")}</b>${x.me ? ` <small>(${t("mMe")})</small>` : ""}
-        <small class="meta"> · ${esc(this.rel(x.rel))}</small>${x.checkin ? ` <span title="${esc(t("mCheckedIn"))}">📍✅</span>` : ""}
+    const memberRow = x => `<li>${x.host ? Ico("crown", "gold") + " " : ""}<b>${esc(x.nick || "?")}</b>${x.me ? ` <small>(${t("mMe")})</small>` : ""}
+        <small class="meta"> · ${esc(this.rel(x.rel))}</small>${x.checkin ? ` <span class="okmark" title="${esc(t("mCheckedIn"))}">${Ico("check")}</span>` : ""}
         ${this.canMark(m) && !x.host && x.status === "going" ? `<span class="matt">
           ${["yes", "no_show", "excused"].map(a => `<button class="chip ${x.att === a ? "on" : ""}" data-matt="${x.uid}:${a}" ${x.checkin && a !== "yes" ? "disabled" : ""}>${t("mAtt_" + a)}</button>`).join("")}</span>` : ""}</li>`;
 
     c.box.querySelector(".mbody").innerHTML = `
       <h2 class="mtitle">${esc(m.title)}</h2>
       <div class="minfo">
-        <div>📅 <b>${esc(this.fmt(m.starts_at, { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }))}</b> · ${t("mDurV", { h: m.dur_min / 60 })}</div>
-        <div>📍 ${esc(m.place_name)}${m.lat != null ? ` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(m.place_name)},${m.lat},${m.lng}" target="_blank" rel="noopener">${t("kakao")}</a>` : ""}</div>
-        <div>👥 ${t("mPeople", { g: going.length, max: m.max_people, min: m.min_people })}${waiting.length ? " · " + t("mWaitN", { n: waiting.length }) : ""}</div>
-        ${m.level !== "any" ? `<div>🎯 ${t("mLvl_" + m.level)}</div>` : ""}
-        ${m.cost ? `<div>💳 ${esc(m.cost)}</div>` : ""}
-        ${m.booking === "booked" ? `<div>✅ ${t("mBooked")}</div>` : m.booking === "not_yet" ? `<div class="warn">⏳ ${t("mNotBookedLong")}</div>` : ""}
-        <div>👑 ${esc(m.host_nick || "?")} · <small>${esc(this.rel(m.host_rel))}</small></div>
+        <div>${Ico("calendar")} <b>${esc(this.fmt(m.starts_at, { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }))}</b> · ${t("mDurV", { h: m.dur_min / 60 })}</div>
+        <div>${Ico("pin")} ${esc(m.place_name)}${m.lat != null ? ` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(m.place_name)},${m.lat},${m.lng}" target="_blank" rel="noopener">${t("kakao")}</a>` : ""}</div>
+        <div>${Ico("users")} ${t("mPeople", { g: going.length, max: m.max_people, min: m.min_people })}${waiting.length ? " · " + t("mWaitN", { n: waiting.length }) : ""}</div>
+        ${m.level !== "any" ? `<div>${Ico("target")} ${t("mLvl_" + m.level)}</div>` : ""}
+        ${m.cost ? `<div>${Ico("wallet")} ${esc(m.cost)}</div>` : ""}
+        ${m.booking === "booked" ? `<div>${Ico("check")} ${t("mBooked")}</div>` : m.booking === "not_yet" ? `<div class="warn">${Ico("alert")} ${t("mNotBookedLong")}</div>` : ""}
+        <div>${Ico("crown", "gold")} ${esc(m.host_nick || "?")} · <small>${esc(this.rel(m.host_rel))}</small></div>
       </div>
       ${m.note ? `<p class="mnote">${esc(m.note)}</p>` : ""}
       ${member && (pv.meet_point || pv.openchat) ? `<div class="card soft mpriv">
-        ${pv.meet_point ? `<div>🚩 <b>${t("mPoint")}:</b> ${esc(pv.meet_point)}</div>` : ""}
-        ${pv.openchat ? `<a class="btn ghost" href="${esc(pv.openchat)}" target="_blank" rel="noopener">💬 ${t("mOpenchatGo")}</a>` : ""}</div>`
+        ${pv.meet_point ? `<div>${Ico("flag")} <b>${t("mPoint")}:</b> ${esc(pv.meet_point)}</div>` : ""}
+        ${pv.openchat ? `<a class="btn ghost" href="${esc(pv.openchat)}" target="_blank" rel="noopener">${Ico("chat")} ${t("mOpenchatGo")}</a>` : ""}</div>`
         : !member && open ? `<p class="note">${t("mPrivHint")}</p>` : ""}
       <div class="mact">${act}</div>
       ${edit}
@@ -396,17 +396,17 @@ window.Meet = {
       <ul class="mmembers">${going.map(memberRow).join("")}</ul>
       ${waiting.length ? `<h4 class="meta">${t("mWaitList")}</h4><ul class="mmembers">${waiting.map(memberRow).join("")}</ul>` : ""}
       ${this.canMark(m) ? `<p class="note">${t("mMarkHint")}</p>` : ""}
-      ${member ? `<h3 class="sub-h">💬 ${t("mChat")}</h3><div class="mchat" id="mchat"></div>` : `<p class="note">🔒 ${t("mChatClosed")}</p>`}
-      ${open && this.inWindow(m) && member ? `<div class="msos">${t("mSos")} <a href="tel:112">📞 112</a> <a href="tel:119">📞 119</a></div>` : ""}
-      <div class="mfootlinks"><button class="link" data-mshare>📤 ${t("mShare")}</button>
-        ${!m.is_host ? (c.reported ? `<span class="note">${t("reportOk")}</span>` : `<button class="link report" data-mreport>⚑ ${t("mReport")}</button>`) : ""}</div>`;
+      ${member ? `<h3 class="sub-h">${t("mChat")}</h3><div class="mchat" id="mchat"></div>` : `<p class="note">${Ico("lock")} ${t("mChatClosed")}</p>`}
+      ${open && this.inWindow(m) && member ? `<div class="msos">${t("mSos")} <a href="tel:112">${Ico("phone")} 112</a> <a href="tel:119">${Ico("phone")} 119</a></div>` : ""}
+      <div class="mfootlinks"><button class="link" data-mshare>${Ico("share")} ${t("mShare")}</button>
+        ${!m.is_host ? (c.reported ? `<span class="note">${t("reportOk")}</span>` : `<button class="link report" data-mreport>${Ico("flag")} ${t("mReport")}</button>`) : ""}</div>`;
     // нижняя строка ввода — только участникам
     let foot = c.box.querySelector(".mfoot");
     if (member && new Date(m.starts_at).getTime() + 7 * 864e5 > Date.now() && !m.hidden) {
       if (!foot) {
         foot = document.createElement("div"); foot.className = "mfoot mcompose";
         foot.innerHTML = `<div class="mquick">${this.QUICK.map(q => `<button class="chip" data-mq="${q}">${t("mQ_" + q)}</button>`).join("")}</div>
-          <div class="msend"><input id="mc-text" maxlength="300" placeholder="${esc(t("mMsgPh"))}" enterkeyhint="send"><button class="btn" data-msend aria-label="${esc(t("send"))}">➤</button></div>`;
+          <div class="msend"><input id="mc-text" maxlength="300" placeholder="${esc(t("mMsgPh"))}" enterkeyhint="send"><button class="btn" data-msend aria-label="${esc(t("send"))}">${Ico("send")}</button></div>`;
         c.box.appendChild(foot);
         foot.querySelector("#mc-text").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); this.send(); } });
       }
@@ -421,7 +421,7 @@ window.Meet = {
     if (x.kind === "system") return `<div class="msys">${t("mSys_" + x.body, { n: nick })} · ${time}</div>`;
     const body = x.kind === "quick" ? `<b>${t("mQ_" + x.body)}</b>` : esc(x.body).replace(/(https:\/\/open\.kakao\.com\/o\/[A-Za-z0-9]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
     return `<div class="mmsg ${me ? "me" : ""}">${me ? "" : `<small>${nick}</small>`}<p>${body}</p>
-      <small class="mt">${time}${!me && x.kind === "text" ? ` <button class="link" data-mrmsg="${x.id}" aria-label="${esc(t("mReport"))}">⚑</button>` : ""}</small></div>`;
+      <small class="mt">${time}${!me && x.kind === "text" ? ` <button class="link" data-mrmsg="${x.id}" aria-label="${esc(t("mReport"))}">${Ico("flag")}</button>` : ""}</small></div>`;
   },
   drawChat() {
     const c = this.cur; if (!c) return;
@@ -450,9 +450,9 @@ window.Meet = {
   },
   careCard() {
     const box = this.screen("care");
-    box.innerHTML = `<div class="mtop"><button class="mx" data-mx>←</button><b>${t("careH")}</b><span></span></div>
+    box.innerHTML = `<div class="mtop"><button class="mx" data-mx aria-label="←">${Ico("back")}</button><b>${t("careH")}</b><span></span></div>
       <div class="mbody"><div class="wish-care"><p>${t("careText")}</p>
-        <div class="row"><a class="btn" href="tel:109">📞 109</a><a class="btn ghost" href="tel:1577-0199">📞 1577-0199</a></div>
+        <div class="row"><a class="btn" href="tel:109">${Ico("phone")} 109</a><a class="btn ghost" href="tel:1577-0199">${Ico("phone")} 1577-0199</a></div>
         <p class="note">${t("careNote")}</p></div></div>`;
     box.onclick = e => { if (e.target.closest("[data-mx]")) box.close(); };
   },
@@ -487,7 +487,7 @@ window.Meet = {
       b.disabled = true; b.textContent = t("locating");
       let here;
       try { here = await Geo.locate(); }
-      catch (err) { b.disabled = false; b.textContent = "📍 " + t("mCheckin"); return toast(t(err === "denied" ? "gpsDenied" : "gpsErr"), true); }
+      catch (err) { b.disabled = false; b.innerHTML = Ico("pin") + " " + t("mCheckin"); return toast(t(err === "denied" ? "gpsDenied" : "gpsErr"), true); }
       return run(() => Server.meetRpc("checkin_meetup", { p_meetup: c.id, p_lat: here.lat, p_lng: here.lng, p_acc: here.acc }), t("mCheckedInOk"));
     }
     if (d.mcancel !== undefined) { c.cancelling = true; return this.draw(); }
@@ -530,7 +530,7 @@ window.Meet = {
     }
     if (d.msend !== undefined) return this.send();
     if (d.mreport !== undefined) {
-      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "⚑ " + t("mReportSure"); return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = t("mReportSure"); return; }
       b.disabled = true;
       try { await Server.report("meetup", c.id); c.reported = true; toast(t("reportOk"), true); this.draw(); }
       catch (err) { b.disabled = false; toast(t("errServer")); }

@@ -209,9 +209,9 @@ window.Share = {
     box.innerHTML = `<div class="aled-top"><b>${t("shareMini")}</b><button class="aled-x" data-a="close" aria-label="✕">✕</button></div>
       <div class="aled-pic">${isImg ? `<img alt="" src="${url}">` : `<video src="${url}" controls playsinline></video>`}</div>
       <div class="aled-b">
-        ${isImg ? `<button class="btn kakao-btn" data-a="kakao" disabled>💬 ${t("shareKakao")}</button>` : ""}
-        <button class="btn ghost" data-a="go">📤 ${t("shareOther")}</button>
-        <button class="btn ghost" data-a="save">💾 ${t("albSave")}</button>
+        ${isImg ? `<button class="btn kakao-btn" data-a="kakao" disabled>${Ico("chat")} ${t("shareKakao")}</button>` : ""}
+        <button class="btn ghost" data-a="go">${Ico("share")} ${t("shareOther")}</button>
+        <button class="btn ghost" data-a="save">${Ico("download")} ${t("albSave")}</button>
       </div>`;
     document.body.appendChild(box);
     const done = () => { box.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };

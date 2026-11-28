@@ -97,6 +97,6 @@ window.StoryType = {
   // бирка для карточки и списка
   tag(l) {
     const k = this.of(l); if (!k) return "";
-    return `<span class="stype stype-${k}" title="${esc(t("stypeHint_" + k))}">${this.ICON[k]} ${t("stype_" + k)}</span>`;
+    return `<span class="tag stype-${k}" title="${esc(t("stypeHint_" + k))}">${t("stype_" + k)}</span>`;
   }
 };

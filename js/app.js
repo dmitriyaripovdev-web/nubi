@@ -101,7 +101,7 @@ const PROVINCES = [
 function cityButton(kind, field) {
   const cur = ui[field];
   const label = cur && cur !== "all" && cur !== "wish" ? regionName(cur) : t("cityNear");
-  return `<button class="chip city-btn ${cur && cur !== "all" && cur !== "wish" ? "on" : ""}" data-city-open="${kind}" data-field="${field}">📍 ${esc(label)} <span aria-hidden="true">▾</span></button>`;
+  return `<button class="chip city-btn ${cur && cur !== "all" && cur !== "wish" ? "on" : ""}" data-city-open="${kind}" data-field="${field}">${Ico("pin")} ${esc(label)} <span aria-hidden="true">▾</span></button>`;
 }
 function citySheet() {
   const s = ui.citySheet;
@@ -121,7 +121,7 @@ function citySheet() {
   <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t("cityPick"))}">
     <div class="sheet-h"><b>${t("cityPick")}</b><button class="link" data-city-close>${t("closeBtn")}</button></div>
     <input id="city-q" type="search" placeholder="${esc(t("citySearch"))}" autocomplete="off">
-    <button class="city-item near" data-city="all" aria-pressed="${ui[field] === "all" || ui[field] === "wish"}"><span>📍 ${t("cityNear")}</span></button>
+    <button class="city-item near" data-city="all" aria-pressed="${ui[field] === "all" || ui[field] === "wish"}"><span>${Ico("pin")} ${t("cityNear")}</span></button>
     ${recent.length ? `<div class="city-recent"><h4>${t("cityRecent")}</h4>${recent.map(item).join("")}</div>` : ""}
     <div class="city-groups">${groups}</div>
     <p class="meta city-none" hidden>${t("cityNone")}</p>
@@ -326,7 +326,7 @@ function chCard(c) {
     <div class="steps">${Array.from({ length: p.total }, (_, i) => `<span class="${i < p.got ? "on" : ""}"></span>`).join("")}</div>
     <p>${p.done ? t("chDone") : esc(tr(c.desc)) + ` (${p.got}/${p.total})`}</p>
     <div class="reward">${t("reward", { t: esc(tr(titleById(c.reward).name)) })}</div>
-    ${p.done ? `<button class="wear share-mini" data-share-ch="${esc(c.id)}">📤 ${t("shareMini")}</button>` : ""}
+    ${p.done ? `<button class="wear share-mini" data-share-ch="${esc(c.id)}">${Ico("share")} ${t("shareMini")}</button>` : ""}
   </section>`;
 }
 
@@ -375,7 +375,7 @@ function walkView() {
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   <div class="filters">${cityButton("legends", "region")}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
-  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${t("nearMe")}</button>`}<button class="link" data-find>📋 ${t("findBtn")}</button><button class="link" data-add>${t("addBtn")}</button></div>
+  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}<button class="link" data-find>${Ico("camera")} ${t("findBtn")}</button><button class="link" data-add>${Ico("plus")} ${t("addBtn").replace(/^\+\s*/, "")}</button></div>
   <div class="list">${list.map(l => {
     const d = distTo(l);
     return `<button class="item" data-open="${esc(l.id)}">
@@ -437,24 +437,24 @@ function detailView(l) {
     <div class="story">${body}</div>
     ${v ? `<div class="bigseal">${esc(tr(l.name))}<br>${t("sealBig")}</div>
        <p class="note">${t("visited", { d: dateFmt(v.t) })}${v.test ? ` <span class="testtag">${t("testStamp")}</span>` : ""}${v.offline ? ` <span class="testtag">${t("offlineTag")}</span>` : ""}</p>
-       <div class="sharerow">
-         <button class="btn share-btn" data-share-stamp="${esc(l.id)}">📤 ${t("shareStampBtn")}</button>
-         <button class="btn ghost share-btn" data-share-pick>📸 ${t("sharePhotoBtn")}</button>
-       </div>
-       <input type="file" id="share-pick" accept="image/*,video/*" hidden>
-       <p class="note">${t("shareHint")}</p>` : ""}
+       <input type="file" id="share-pick" accept="image/*,video/*" hidden>` : ""}
     ${checkBtn}
     ${ui.checkMsg ? `<div class="msg ${ui.checkMsg.err ? "err" : ""}">${ui.checkMsg.text}</div>` : ""}
-    ${!pending && !l.user ? Album.placeBlock(l) : ""}
+    ${!pending && (v || !l.user) ? `<div class="acts">
+        ${!l.user ? `<button class="act" data-album-shoot="${esc(l.id)}">${Ico("camera")}<span>${t("albShoot")}</span></button>` : ""}
+        ${v ? `<button class="act" data-share-stamp="${esc(l.id)}">${Ico("share")}<span>${t("shareStampBtn")}</span></button>
+          <button class="act" data-share-pick>${Ico("image")}<span>${t("sharePhotoBtn")}</span></button>` : ""}
+      </div>${!l.user ? Album.strip(l) : ""}
+      <p class="note">${t(v ? "shareHint" : "albHint")}</p>` : ""}
     ${!pending && !visitedToday(l.id) ? `<p class="note">${testMode ? t("testHint") : t("checkinHint", { r: radius(l) })}</p>` : ""}
     ${canAscent ? `<div class="card ascent">
         ${ascentHere ? `<b>🥾 ${t("ascentOn", { t: timeFmt(ascent.at) })}</b><span class="meta">${t("ascentGo")}</span>`
-          : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>🥾 ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
+          : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>${Ico("route")} ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
       </div>` : ""}
     ${Wish.card(l)}
     ${!pending && !l.user ? Meet.placeBlock("walk", l.id) : ""}
     ${!pending ? Issue.block(l) : ""}
-    ${l.user && !l.mine && l.status === "approved" && srv.ready ? `<p class="note"><button class="link" data-lgreport="${esc(l.id)}">⚑ ${t("reportBtn")}</button></p>` : ""}
+    ${l.user && !l.mine && l.status === "approved" && srv.ready ? `<p class="note"><button class="link" data-lgreport="${esc(l.id)}">${Ico("flag")} ${t("reportBtn")}</button></p>` : ""}
     ${markMode && !l.user ? `<div class="card markbox"><b>${t("markMode")}</b>
        <span class="meta">${pins[l.id] ? t("pinSaved", { c: pins[l.id].lat.toFixed(5) + ", " + pins[l.id].lng.toFixed(5) }) : t("markHint")}</span>
        <button class="ghostbtn" data-pin="${esc(l.id)}">${t("pinHere")}</button></div>` : ""}
@@ -484,7 +484,7 @@ function addView() {
         <span class="meta">${t("photoCoords", { d: dateFmt(c.time), c: c.lat.toFixed(5) + ", " + c.lng.toFixed(5) })}</span>
         ${qualityNote(c.quality)}
         <button type="button" class="ghostbtn" data-shoot>${t("retake")}</button>`
-      : `<button type="button" class="ghostbtn" data-shoot>📷 ${t("takePhoto")}</button>
+      : `<button type="button" class="ghostbtn" data-shoot>${Ico("camera")} ${t("takePhoto")}</button>
         <span class="meta">${t("photoNeed")}</span>`}
       ${ui.camMsg ? `<div class="msg err">${ui.camMsg}</div>` : ""}</div>
     <button class="btn" type="submit" ${ui.busy ? "disabled" : ""}>${ui.busy ? t("sending") : t("fSubmit")}</button>
@@ -506,7 +506,7 @@ function findView() {
        <div class="row"><button class="btn" type="submit" ${ui.busy ? "disabled" : ""}>${ui.busy ? t("sending") : t("save")}</button>
        <button class="btn ghost" type="button" data-shootfind>${t("retake")}</button></div>
      </form>`
-   : `<button class="btn" data-shootfind>📷 ${t("findShoot")}</button>
+   : `<button class="btn" data-shootfind>${Ico("camera")} ${t("findShoot")}</button>
       <ul class="tips"><li>${t("findTip1")}</li><li>${t("findTip2")}</li><li>${t("findTip3")}</li></ul>`}
   ${ui.camMsg ? `<div class="msg err">${ui.camMsg}</div>` : ""}`;
 }
@@ -637,7 +637,7 @@ function accountCard() {
   if (!srv.ready) return `<p class="meta">${t("offlineBanner")}</p>`;
   if (Server.isKakao()) return (srv.role === "owner" || srv.role === "admin" ? `<h3 class="sub-h">${t("adminH")}</h3>
     <div class="card"><p class="meta" style="margin:0">${t(srv.role === "owner" ? "adminOwnerNote" : "adminNote")}</p>
-      <a class="btn" href="admin.html">🛠 ${t("adminOpen")}</a></div>` : "") + `<h3 class="sub-h">${t("accountH")}</h3>
+      <a class="btn" href="admin.html">${Ico("edit")} ${t("adminOpen")}</a></div>` : "") + `<h3 class="sub-h">${t("accountH")}</h3>
     <div class="card"><p style="margin:0"><b>✅ ${t("kakaoLinked")}</b></p><p class="meta" style="margin:0">${t("accountKakao")}</p>
     ${ui.confirmLogout
       ? `<p class="meta" style="margin:0">${t("logoutQ")}</p>
