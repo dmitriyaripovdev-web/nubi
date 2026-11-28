@@ -22,6 +22,12 @@ const KIND_MAIN = ["pool", "center", "soccer", "base", "tennis", "futsal", "bask
 const secPlaces = s => s === "sport" ? SPORT : s === "fish" ? FISH : s === "camp" ? CAMP : [];
 // Район места — по началу id («hs_s12» → hs)
 const placeArea = p => Data.areaOf(p.id);
+// Картинка места в едином стиле (народная живопись): по главному виду спорта, типу рыбалки или кемпинг
+const KIND_ART = { soccer: "soccer", futsal: "soccer", tennis: "tennis", squash: "tennis", basket: "basket", badm: "badm", base: "base",
+  pool: "pool", pingpong: "pingpong", climb: "climb", gym: "gym", center: "gym", bowl: "bowl", golf: "golf", pgolf: "golf",
+  indoor: "indoor", multi: "indoor", jokgu: "jokgu", gate: "gate", inline: "inline", xgame: "inline", archery: "archery" };
+const placeArt = (p, s = sec) => s === "fish" ? "img/ui/f-" + (["r", "s", "i"].includes(p.type) ? p.type : "r")
+  : s === "camp" ? "img/ui/camp" : "img/ui/k-" + (KIND_ART[mainKind(p)] || "etc");
 const placeById = id => SPORT.find(p => p.id === id) || FISH.find(p => p.id === id) || CAMP.find(p => p.id === id);
 const placeDist = p => Geo.last && p.lat != null ? Geo.distance(Geo.last, p) : null;
 const num = n => Number(n).toLocaleString(t("locale"));
@@ -88,7 +94,7 @@ function placeItem(p) {
     meta = `${I18N[lang].fishTypes[p.type]} · ${p.fish} · ${t("feeV", { p: num(p.fee) })}`;
   } else { icon = "⛺"; meta = p.guests != null ? t("guests", { n: num(p.guests) }) : t("campReg"); } // нет числа гостей — частный кемпинг из реестра
   return `<button class="item" data-place="${esc(p.id)}">
-    <span class="kthumb ${sec}">${icon}</span>
+    <span class="kthumb ${sec}"><img src="${placeArt(p)}-thumb.webp" alt="" loading="lazy" onerror="this.remove()"><em>${icon}</em></span>
     <div><h3>${esc(p.name)}${p.book ? `<span class="book-tag">${t("bookTag")}</span>` : ""}${p.priv ? `<span class="book-tag priv">${t("privTag")}</span>` : ""}${Owner.tags(p)}</h3>
       <div class="meta">${esc(meta)}</div>
       <div class="meta">${esc(p.addr)}</div>
@@ -117,7 +123,7 @@ function placeView(p) {
 
   return topBar() + `<button class="back" data-back-place>${t("back")}</button>
   <div class="detail">
-    <div class="phero ${sec}">${sec === "sport" ? KIND_ICON[mainKind(p)] : sec === "fish" ? "🎣" : "⛺"}</div>
+    <div class="phero ${sec}"><img src="${placeArt(p)}.webp" alt="" onerror="this.remove()"><span>${sec === "sport" ? KIND_ICON[mainKind(p)] : sec === "fish" ? "🎣" : "⛺"}</span></div>
     <h2>${esc(p.name)}</h2>
     ${d != null ? `<div class="dist">${t("distAway", { d: Geo.format(d, lang) })}</div>` : ""}
     ${rows.join("")}
@@ -187,7 +193,7 @@ function sectionsView() {
   const cnt = k => k === "walk" ? t("legendsN", { n: all().length }) : k === "cult" ? "" : t("placesN", { n: secPlaces(k).length });
   return topBar() + `<h2 class="sec-h">${t("moreH")}</h2>
   <div class="secs">${SECTIONS.map(k => `<button class="secbtn ${k === sec ? "on" : ""}" ${SEC_LIVE[k] ? `data-sec="${k}"` : "disabled"}>
-      <span class="sicon ${k}">${SEC_ICON[k]}</span>
+      <span class="sicon ${k}"><img src="img/ui/sec-${k}.webp" alt="" onerror="this.replaceWith('${SEC_ICON[k]}')"></span>
       <span class="stxt"><b>${esc(s[k][0])}</b><span class="meta">${esc(s[k][1])}</span>${cnt(k) ? `<span class="meta">${cnt(k)}</span>` : ""}</span>
       <em>${k === sec ? t("nubiNow") : !SEC_LIVE[k] ? t("soon") : k === "walk" ? t("inUse") : t("demo")}</em>
     </button>`).join("")}</div>

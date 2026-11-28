@@ -374,7 +374,12 @@ window.Meet = {
         ${this.canMark(m) && !x.host && x.status === "going" ? `<span class="matt">
           ${["yes", "no_show", "excused"].map(a => `<button class="chip ${x.att === a ? "on" : ""}" data-matt="${x.uid}:${a}" ${x.checkin && a !== "yes" ? "disabled" : ""}>${t("mAtt_" + a)}</button>`).join("")}</span>` : ""}</li>`;
 
+    // картинка места в том же стиле, что и всё приложение
+    const pl = m.sec !== "walk" ? placeById(m.place_id) : null;
+    const hero = m.sec === "walk" ? `img/legends/${m.place_id}.webp` : pl ? placeArt(pl, m.sec) + ".webp"
+      : m.sec === "sport" ? "img/ui/k-etc.webp" : m.sec === "fish" ? "img/ui/f-r.webp" : "img/ui/camp.webp";
     c.box.querySelector(".mbody").innerHTML = `
+      <img class="mhero" src="${esc(hero)}" alt="" onerror="this.remove()">
       <h2 class="mtitle">${esc(m.title)}</h2>
       <div class="minfo">
         <div>${Ico("calendar")} <b>${esc(this.fmt(m.starts_at, { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }))}</b> · ${t("mDurV", { h: m.dur_min / 60 })}</div>
