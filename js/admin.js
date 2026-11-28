@@ -220,7 +220,12 @@ async function load() {
       const lIds = A.rows.filter(g => g.kind === "legend").map(g => g.target);
       const w = wIds.length ? await db().from("wishes").select("id, text, place_id, status, flag").in("id", wIds) : { data: [] };
       const l = lIds.length ? await db().from("user_legends").select("id, name, story, status").in("id", lIds) : { data: [] };
-      for (const g of A.rows) g.item = (g.kind === "wish" ? w.data : l.data).find(x => x.id === g.target) || null;
+      const mIds = A.rows.filter(g => g.kind === "meetup").map(g => g.target);
+      const sIds = A.rows.filter(g => g.kind === "mmsg").map(g => +g.target);
+      const mt = mIds.length ? await db().from("meetups").select("id, title, place_name, starts_at, note, hidden, status").in("id", mIds) : { data: [] };
+      const ms = sIds.length ? await db().from("meetup_messages").select("id, body, hidden, meetup_id, created_at").in("id", sIds) : { data: [] };
+      const src = { wish: w.data, legend: l.data, meetup: mt.data, mmsg: ms.data };
+      for (const g of A.rows) g.item = (src[g.kind] || []).find(x => String(x.id) === g.target) || null;
     } else if (A.tab === "team") {
       const { data, error } = await db().rpc("admin_staff");
       if (error) throw error; A.rows = data || [];
@@ -425,7 +430,10 @@ function cardView(r) {
   if (A.tab === "reports") {
     const it = r.item;
     return `<div class="acard">
-    <div class="wishtxt">${r.kind === "wish" ? "🏮 " + esc(it ? it.text : "—") : "📜 " + esc(it ? it.name : "—")}</div>
+    <div class="wishtxt">${r.kind === "wish" ? "🏮 " + esc(it ? it.text : "—") : r.kind === "meetup" ? "👥 " + esc(it ? it.title + " · " + it.place_name : "—")
+      : r.kind === "mmsg" ? "💬 " + esc(it ? it.body : "—") : "📜 " + esc(it ? it.name : "—")}</div>
+    ${r.kind === "meetup" && it ? `<p class="ameta" style="margin:0">${dt(it.starts_at)}${it.note ? " · " + esc(it.note) : ""}${it.hidden ? " · 🙈" : ""}</p>` : ""}
+    ${r.kind === "mmsg" && it && it.hidden ? `<p class="ameta" style="margin:0">🙈</p>` : ""}
     ${r.kind === "legend" && it ? `<p class="ameta" style="margin:0">${esc(String(it.story || "").slice(0, 300))}</p>` : ""}
     <div class="ameta">${r.kind === "wish" && it ? esc(placeName(it.place_id)) + " · " : ""}${tx("reportsN")}: <b>${r.n}</b></div>
     ${r.reasons.length ? `<div class="ameta">${tx("reasons")}: ${r.reasons.map(esc).join(" · ")}</div>` : ""}
@@ -692,11 +700,18 @@ document.addEventListener("click", async e => {
     const g = A.rows.find(x => x.id === d.arep); if (!g) return;
     if (d.act === "hide") {
       const q = g.kind === "wish" ? db().from("wishes").update({ status: "hidden" }).eq("id", g.target)
+        : g.kind === "meetup" ? db().from("meetups").update({ hidden: true }).eq("id", g.target)
+        : g.kind === "mmsg" ? db().from("meetup_messages").update({ hidden: true }).eq("id", +g.target)
         : db().from("user_legends").update({ status: "rejected", reject_reason: "reports", reviewed_at: new Date().toISOString() }).eq("id", g.target);
       const { error } = await q; if (error) throw error;
     } else if (g.kind === "wish" && g.item && g.item.status === "pending" && g.item.flag === "reports") {
       // фонарик погас из-за жалоб — зажигаем обратно
       const { error } = await db().from("wishes").update({ status: "approved", flag: null }).eq("id", g.target);
+      if (error) throw error;
+    } else if (g.kind === "meetup" || g.kind === "mmsg") {
+      // скрыто автоматически по жалобам, а админ решил оставить — возвращаем
+      const { error } = g.kind === "meetup" ? await db().from("meetups").update({ hidden: false }).eq("id", g.target)
+        : await db().from("meetup_messages").update({ hidden: false }).eq("id", +g.target);
       if (error) throw error;
     }
     const { error } = await db().from("reports").update({ status: "done" }).eq("kind", g.kind).eq("target", g.target).eq("status", "open");

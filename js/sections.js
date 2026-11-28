@@ -69,7 +69,7 @@ function placesView() {
   if (Geo.last) list.sort((a, b) => (placeDist(a) ?? 1e9) - (placeDist(b) ?? 1e9));
   else list.sort((a, b) => (b.lat != null) - (a.lat != null) || (b.book ? 1 : 0) - (a.book ? 1 : 0));
 
-  return topBar() + secTop(s) + `
+  return topBar() + secTop(s) + Meet.banner() + `
   <div class="msg">${t(s === "camp" ? "campNote" : "srcNote")}</div>
   <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${t("nearMe")}</button>`}</div>
   ${areaChips}
@@ -130,9 +130,7 @@ function placeView(p) {
     </div>
     ${p.book ? `<div class="card soft"><h3>${t("bookingH")}</h3><p class="meta">${t("bookText")}</p>
       <a class="btn linkbtn" href="https://www.eshare.go.kr/" target="_blank" rel="noopener">${t("bookBtn")}</a></div>` : ""}
-    <div class="card soft"><h3>${t(sec === "sport" ? "gameH" : sec === "fish" ? "fishGoH" : "campGoH")}</h3>
-      <p class="meta">${t(sec === "sport" ? "gameText" : "goText")}</p>
-      <button class="btn ghost" data-tab="talk">${t("toTalk")}</button></div>
+    ${Meet.placeBlock(sec, p.id)}
     ${Owner.card(p)}
     <p class="note">${t("srcShort")}</p>
   </div>`;
@@ -169,6 +167,9 @@ function initPlacesMap() {
 // ===== Вкладка «Общение» =====
 // Пока демо: показываем, как будет устроено. Писать можно будет после входа через Kakao.
 function talkView() {
+  return Meet.listView();
+}
+function talkViewOld() {
   const topics = I18N[lang].talkTopics[sec] || [];
   return topBar() + secTop(sec) + `<h2 class="sec-h">${t("talkH")}</h2>
   <div class="filters">${topics.map((x, i) => `<button class="chip" aria-pressed="${i === 0}" disabled>${esc(x)}</button>`).join("")}</div>

@@ -41,6 +41,8 @@
     <li><b>계정:</b> 닉네임, 서비스 내부 회원 식별자. 카카오 로그인 시 카카오 회원번호와 이용자가 카카오에서 제공에 동의한 프로필 정보(예: 닉네임).</li>
     <li><b>위치:</b> 도장 찍기·장소 위치 제안 시 그 순간의 위치(위도·경도·정확도)와 시각.</li>
     <li><b>이용자가 올린 내용:</b> 전설 글과 사진, 안내판 사진과 메모, 소원 글, 신고 사유.</li>
+    <li><b>현장 불편 제보:</b> 사진, 내용, 제보한 순간의 위치. 누비 팀만 보며, 지자체에 전달하는 보고서에는 닉네임 없이 장소·사진·내용만 들어갑니다.</li>
+    <li><b>모임:</b> 만든 모임의 정보, 참여·취소·출석 기록(현장 확인 시의 위치), 모임 채팅 메시지.</li>
     <li><b>장소 주인 인증 신청 시:</b> 상호, 연락처(전화번호), 이 장소와의 관계, 증빙 사진.</li>
     <li><b>이용 기록:</b> 도장, 점수, 칭호, 응원 기록, 접속 시각.</li>
   </ul>
@@ -54,7 +56,7 @@
   </ul>
 
   <h2>3. 보유 및 이용 기간</h2>
-  <p>회원 탈퇴(삭제 요청) 시까지 보유하며, 요청을 받으면 지체 없이 파기합니다. 다만 법령에서 보존을 요구하는 경우에는 그 기간 동안 보관합니다. 장소 주인 인증 증빙 사진은 확인 목적이 끝나면 삭제를 요청할 수 있습니다.</p>
+  <p>회원 탈퇴(삭제 요청) 시까지 보유하며, 요청을 받으면 지체 없이 파기합니다. 다만 법령에서 보존을 요구하는 경우에는 그 기간 동안 보관합니다. 모임 채팅 메시지는 모임 후 30일이 지나면 삭제되며, 신고된 메시지는 처리가 끝날 때까지 보관합니다. 장소 주인 인증 증빙 사진은 확인 목적이 끝나면 삭제를 요청할 수 있습니다.</p>
 
   <h2>4. 공개되는 정보</h2>
   <ul>
@@ -62,6 +64,7 @@
     <li>승인된 전설과 사진(작성자 닉네임과 함께)</li>
     <li>소원등은 <b>이름 없이</b> 공개됩니다(공개를 선택한 경우에만).</li>
     <li>장소 주인이 직접 입력한 장소 정보(공지, 소개, 운영 시간, 요금, 공개 연락처)</li>
+    <li>모임: 모임 정보와 모임장 닉네임은 로그인한 이용자에게, 참여자 닉네임·출석률·만남 장소·채팅은 그 모임 참여자에게만 보입니다.</li>
   </ul>
 
   <h2>5. 제3자 제공</h2>
@@ -105,15 +108,17 @@
     <li><b>Аккаунт:</b> ник, внутренний номер пользователя. При входе через Kakao — номер аккаунта Kakao и сведения профиля, которые вы разрешили передать (например, имя).</li>
     <li><b>Местоположение:</b> координаты, точность и время в момент, когда вы ставите печать или предлагаете точку места.</li>
     <li><b>Ваши материалы:</b> легенды и фото, фото табличек и заметки, желания, причины жалоб.</li>
+    <li><b>Сообщения о проблемах на месте:</b> фото, текст, место в момент отправки. Видит только команда 누비; в отчёт для города попадают место, фото и текст — без ника.</li>
+    <li><b>Встречи:</b> созданные вами встречи, запись, отмены и явка (координаты при отметке на месте), сообщения в чате встречи.</li>
     <li><b>Заявка владельца места:</b> название заведения, телефон, кто вы этому месту, фото-доказательство.</li>
     <li><b>История:</b> печати, очки, звания, поддержки, время входа.</li>
   </ul>
   <h2>2. Зачем</h2>
   <ul><li>Работа приложения: печати, очки, рейтинг, звания.</li><li>Публикация и проверка легенд, сведений о местах, желаний.</li><li>Проверка владельцев мест и связь с ними.</li><li>Защита от обмана (подмена GPS, спам, мат) и разбор жалоб.</li></ul>
   <h2>3. Сколько храним</h2>
-  <p>Пока вы не попросите удалить аккаунт. После запроса удаляем без задержки, кроме случаев, когда закон требует хранить.</p>
+  <p>Пока вы не попросите удалить аккаунт. После запроса удаляем без задержки, кроме случаев, когда закон требует хранить. Сообщения чата встречи удаляются через 30 дней после встречи; сообщения, на которые пожаловались, — после разбора жалобы.</p>
   <h2>4. Что видят другие</h2>
-  <ul><li>Ник, место в рейтинге, звания.</li><li>Одобренные легенды и фото (с ником автора).</li><li>Фонарики желаний — <b>без имени</b> и только если вы выбрали «повесить на небо».</li><li>Сведения о месте, которые ввёл его владелец.</li></ul>
+  <ul><li>Ник, место в рейтинге, звания.</li><li>Одобренные легенды и фото (с ником автора).</li><li>Фонарики желаний — <b>без имени</b> и только если вы выбрали «повесить на небо».</li><li>Сведения о месте, которые ввёл его владелец.</li><li>Встречи: описание и ник организатора видят вошедшие пользователи; ники участников, процент явки, точку встречи и чат — только участники этой встречи.</li></ul>
   <h2>5. Передача третьим лицам</h2>
   <p>Не передаём, кроме требований закона.</p>
   <h2>6. Подрядчики и передача за рубеж</h2>
@@ -137,15 +142,17 @@
     <li><b>Account:</b> nickname, internal user ID. With Kakao login — your Kakao account ID and the profile data you agreed to share (e.g. nickname).</li>
     <li><b>Location:</b> coordinates, accuracy and time at the moment you get a stamp or suggest a place pin.</li>
     <li><b>Your content:</b> legends and photos, signboard photos and notes, wishes, report reasons.</li>
+    <li><b>On-site problem reports:</b> photo, text and location at the moment of sending. Only the 누비 team sees them; city reports include place, photo and text without nicknames.</li>
+    <li><b>Meetups:</b> meetups you create, joins, cancellations and attendance (location at check-in), meetup chat messages.</li>
     <li><b>Place owner request:</b> business name, phone, your role, proof photo.</li>
     <li><b>Usage:</b> stamps, points, titles, cheers, sign-in time.</li>
   </ul>
   <h2>2. Purposes</h2>
   <ul><li>Core features: stamps, points, ranking, titles.</li><li>Publishing and reviewing legends, place details and wishes.</li><li>Verifying and contacting place owners.</li><li>Preventing abuse (GPS spoofing, spam, insults) and handling reports.</li></ul>
   <h2>3. Retention</h2>
-  <p>Until you ask us to delete your account; then deleted without delay, unless the law requires keeping it.</p>
+  <p>Until you ask us to delete your account; then deleted without delay, unless the law requires keeping it. Meetup chat messages are deleted 30 days after the meetup; reported messages are kept until the report is handled.</p>
   <h2>4. What others see</h2>
-  <ul><li>Nickname, ranking, titles.</li><li>Approved legends and photos (with author's nickname).</li><li>Wish lanterns — <b>without your name</b>, only if you chose to hang them in the sky.</li><li>Place details entered by the place owner.</li></ul>
+  <ul><li>Nickname, ranking, titles.</li><li>Approved legends and photos (with author's nickname).</li><li>Wish lanterns — <b>without your name</b>, only if you chose to hang them in the sky.</li><li>Place details entered by the place owner.</li><li>Meetups: details and the host's nickname are visible to signed-in users; participants' nicknames, show-up rate, meeting point and chat only to that meetup's participants.</li></ul>
   <h2>5. Third parties</h2>
   <p>We don't share your data, except where required by law.</p>
   <h2>6. Processors and transfer abroad</h2>

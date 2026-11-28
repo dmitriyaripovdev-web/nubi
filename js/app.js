@@ -371,6 +371,7 @@ function walkView() {
   <div class="top"><div class="brand">누비<small>${t("sub")}</small></div>
     <div class="stampcount">${t("stamps")} <b>${count()}</b> / ${totalLegends()}</div></div>
   ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
+  ${Meet.banner()}
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   <div class="filters">${cityButton("legends", "region")}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
@@ -451,6 +452,7 @@ function detailView(l) {
           : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>🥾 ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
       </div>` : ""}
     ${Wish.card(l)}
+    ${!pending && !l.user ? Meet.placeBlock("walk", l.id) : ""}
     ${!pending ? Issue.block(l) : ""}
     ${l.user && !l.mine && l.status === "approved" && srv.ready ? `<p class="note"><button class="link" data-lgreport="${esc(l.id)}">⚑ ${t("reportBtn")}</button></p>` : ""}
     ${markMode && !l.user ? `<div class="card markbox"><b>${t("markMode")}</b>
@@ -870,6 +872,7 @@ document.addEventListener("click", async e => {
   // --- Желания и стена фонариков ---
   else if (Album.handles(d)) Album.click(b);
   else if (Issue.handles(d)) Issue.click(b);
+  else if (Meet.handles(d, b)) Meet.click(b);
   else if (Wish.handles(d)) await Wish.click(b);
   // --- Владельцы мест ---
   else if (Owner.handles(d)) await Owner.click(b);
@@ -1124,6 +1127,13 @@ async function boot() {
     if (profile && byId(deep)) { ui = { ...ui, tab: "walk", openId: deep }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } }
   }
   render();
+  // Мои встречи (для баннера и непрочитанных) и ссылка на встречу вида ?m=<id>
+  const meetDeep = new URLSearchParams(location.search).get("m");
+  if (meetDeep) history.replaceState(null, "", location.pathname);
+  if (profile && srv.ready) {
+    Meet.loadMine().then(() => render());
+    if (meetDeep && /^[0-9a-f-]{36}$/.test(meetDeep)) Meet.open(meetDeep);
+  }
   // Тихо узнаём местоположение, если доступ уже разрешён, — чтобы показать расстояния
   if (profile && navigator.permissions) {
     navigator.permissions.query({ name: "geolocation" }).then(p => {
