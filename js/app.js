@@ -374,13 +374,13 @@ function walkView() {
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   <div class="filters">${cityButton("legends", "region")}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
-  <div class="addrow"><button class="link" data-find>📋 ${t("findBtn")}</button><button class="link" data-add>${t("addBtn")}</button></div>
+  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${t("nearMe")}</button>`}<button class="link" data-find>📋 ${t("findBtn")}</button><button class="link" data-add>${t("addBtn")}</button></div>
   <div class="list">${list.map(l => {
     const d = distTo(l);
     return `<button class="item" data-open="${esc(l.id)}">
       ${thumbHtml(l, "thumb")}
       <div><h3>${esc(tr(l.name))}${Wish.tag(l.id)}${lang !== "ko" && !l.user ? `<span class="orig">${esc(l.name.ko)}</span>` : ""}${l.user ? `<span class="user-tag">${l.status === "pending" ? t("pendingTag") : t("tagUser")}</span>` : ""}</h3>
-      <div class="meta">${esc(regionName(l.region))} · ${esc(tr(l.place))}</div>
+      <div class="meta">${StoryType.tag(l)} ${esc(regionName(l.region))} · ${esc(tr(l.place))}</div>
       ${d != null ? `<div class="dist">${t("distAway", { d: Geo.format(d, lang) })}</div>` : !pos(l) ? `<div class="meta">${t("noPin")}</div>` : ""}</div>
       <div class="seal ${visits[l.id] ? "got" : ""}">${visits[l.id] ? t("sealGot") : "?"}</div>
     </button>`;
@@ -416,7 +416,7 @@ function detailView(l) {
   return topBar() + `<button class="back" data-back>${t("back")}</button>
   ${l.artUrl ? `<img class="art hero" src="${esc(l.artUrl)}" alt="">` : Art.has(l.id) ? Art.html(l.id, "hero") : ""}
   <article class="detail">
-    <div class="meta">${esc(regionName(l.region))}${l.user ? " · " + t("userLegend", { n: esc(l.author || "?") }) : ""}</div>
+    <div class="meta">${esc(regionName(l.region))}${l.user ? " · " + t("userLegend", { n: esc(l.author || "?") }) : ""} ${StoryType.tag(l)}</div>
     ${Wish.is(l.id) ? `<div class="wishtag">🏮 ${t("wishPlace")}</div>` : ""}
     <h2>${esc(tr(l.name))}</h2>
     ${lang !== "ko" && !l.user ? `<div class="ko">${esc(l.name.ko)}</div>` : ""}
@@ -1135,6 +1135,19 @@ async function boot() {
   }
 }
 boot();
+
+// Вернулись в приложение — тихо обновляем местоположение (если доступ уже есть), чтобы ближайшие места были сверху
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !profile || !navigator.permissions) return;
+  if (Geo.last && Date.now() - Geo.last.time < 120000) return;   // не чаще раза в 2 минуты
+  navigator.permissions.query({ name: "geolocation" }).then(p => {
+    if (p.state !== "granted") return;
+    Geo.locate().then(() => {
+      if (ui.tab === "map" || ui.tab === "pmap") { drawMe(); return; }
+      if (!document.querySelector("input:focus, textarea:focus, .aled")) render();   // не мешаем, если человек что-то пишет
+    }).catch(() => {});
+  }).catch(() => {});
+});
 
 // Service worker — нужен, чтобы приложение можно было установить на телефон и открывать без интернета
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

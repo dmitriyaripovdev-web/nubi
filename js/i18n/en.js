@@ -269,3 +269,14 @@ Object.assign(I18N.en, {
   issErr_no_place:"This place can't be reported yet.",
   issErr_bad_photo:"The photo didn't upload. Please try again."
 });
+// Тип истории
+Object.assign(I18N.en, {
+  stype_legend:"Legend",
+  stype_name:"Name origin",
+  stype_history:"History",
+  stype_custom:"Custom",
+  stypeHint_legend:"A folk tale with wonders or fiction. Verified facts are under 'What really happened'.",
+  stypeHint_name:"Where the place name comes from",
+  stypeHint_history:"Events and people recorded in chronicles",
+  stypeHint_custom:"A living custom, a place of worship and prayer"
+});

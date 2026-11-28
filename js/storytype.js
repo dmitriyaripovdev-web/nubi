@@ -1,0 +1,102 @@
+// ============================================================
+// Тип каждой истории — чтобы честно показывать, что перед человеком:
+//   legend  — 전설 (предание, в нём есть чудо или вымысел)
+//   name    — 지명유래 (откуда взялось название места)
+//   history — 역사 (исторические события и люди, есть в летописях)
+//   custom  — 풍습 (обычай, место почитания и молитв)
+// Проверяемые факты у каждой истории — в отдельном блоке «Факт».
+// Легенды игроков без типа: их проверяет админ.
+// ============================================================
+window.STORY_TYPE = {
+  "aegineung": "legend",
+  "akgogae": "name",
+  "arang": "legend",
+  "bakjangcheol": "legend",
+  "bangamot": "legend",
+  "bonghyeol": "legend",
+  "bugyang": "history",
+  "chamseong": "legend",
+  "cheondeungsan": "legend",
+  "chilbosan": "name",
+  "choerubaek": "history",
+  "dangseong": "legend",
+  "emille": "legend",
+  "geolleung": "history",
+  "geondalsan": "name",
+  "geumbul": "legend",
+  "geumdang": "name",
+  "hongnang": "legend",
+  "hwaseong": "history",
+  "hyeongdo": "legend",
+  "hyoja-tiger": "legend",
+  "igon": "legend",
+  "jebudo": "name",
+  "jeunggeo": "custom",
+  "jinesan": "legend",
+  "joam": "name",
+  "mubongsan": "name",
+  "nangseom": "name",
+  "norugogae": "name",
+  "nunmul": "legend",
+  "pj_bangujeong": "history",
+  "pj_bogwangsa": "history",
+  "pj_bongseosan": "name",
+  "pj_cheosabawi": "name",
+  "pj_dujiri": "legend",
+  "pj_gamaksan": "legend",
+  "pj_geummubong": "name",
+  "pj_gongsumul": "name",
+  "pj_gungteo": "legend",
+  "pj_hodaegam": "legend",
+  "pj_hongrang": "history",
+  "pj_hwaseokjeong": "legend",
+  "pj_hyeeumryeong": "legend",
+  "pj_hyeeumwon": "history",
+  "pj_imjinnaru": "history",
+  "pj_jangjamot": "legend",
+  "pj_jangmyeongsan": "custom",
+  "pj_odusan": "history",
+  "pj_ogeumri": "name",
+  "pj_okdollae": "name",
+  "pj_okseokdong": "name",
+  "pj_palhakgol": "name",
+  "pj_simhaksan": "name",
+  "pj_soryeongwon": "legend",
+  "pj_sureneomi": "name",
+  "pj_yangmigol": "history",
+  "pj_yeoeumtan": "name",
+  "pj_yongmi": "legend",
+  "pj_yongsangsa": "legend",
+  "pj_yongyeon": "legend",
+  "pj_yungwan": "history",
+  "salgoji": "legend",
+  "samcheon": "name",
+  "samjokri": "legend",
+  "seobongsan": "name",
+  "ssangbongsan": "legend",
+  "sw_cheongmyeong": "name",
+  "sw_gwanggyo": "name",
+  "sw_igo": "history",
+  "sw_manseok": "history",
+  "sw_nosaegol": "legend",
+  "sw_nosong": "history",
+  "sw_paldalsan": "name",
+  "sw_seoho": "history",
+  "sw_sinbal": "legend",
+  "sw_yongyeon": "legend",
+  "swingil": "legend",
+  "yeogae": "legend",
+  "yongju": "history",
+  "yongsudong": "legend",
+  "yukgyodong": "legend",
+  "yungneung": "history"
+};
+window.StoryType = {
+  ICON: { legend: "🐉", name: "🏷️", history: "📜", custom: "🙏" },
+  of(l) { return l && !l.user ? (l.type || STORY_TYPE[l.id] || null) : null; },
+  // бирка для карточки и списка
+  tag(l) {
+    const k = this.of(l); if (!k) return "";
+    return `<span class="stype stype-${k}" title="${esc(t("stypeHint_" + k))}">${this.ICON[k]} ${t("stype_" + k)}</span>`;
+  }
+};
