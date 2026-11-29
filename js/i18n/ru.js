@@ -644,3 +644,23 @@ Object.assign(I18N.ru, {
   amErr_no_coords:"У места нет точки на карте.", amErr_just_left:"Вы только что оставили его здесь — пусть понесёт кто-то другой.",
   amErr_wrong_place:"Это место не подходит для этого оберега.", amErr_too_close:"Нужно отнести дальше — от 2 км.", amErr_not_yours:"Этот оберег несёте не вы."
 });
+
+// Подобрать место (фильтры)
+Object.assign(I18N.ru, {
+  pkBtn:"Подобрать", pkEdit:"Подбор", pkReset:"Сбросить", pkH:"Подобрать место",
+  pkLead:"Выберите, что важно сейчас — можно один пункт. Подбор действует до конца дня.",
+  pkQ_want:"Чего хочется?", pkQ_time:"Сколько есть времени?", pkQ_how:"Как добираетесь?", pkQ_who:"С кем?", pkQ_topic:"О чём желание?",
+  pk_want_wish:"Загадать желание", pk_want_history:"История и легенды", pk_want_nature:"Природа и горы", pk_want_sport:"Спорт", pk_want_fish:"Рыбалка", pk_want_camp:"Кемпинг",
+  pk_time_h1:"Час", pk_time_half:"Полдня", pk_time_day:"Весь день",
+  pk_how_walk:"Пешком", pk_how_bus:"Автобус", pk_how_car:"Машина",
+  pk_who_solo:"Один", pk_who_two:"Вдвоём", pk_who_kids:"С детьми", pk_who_friends:"С друзьями",
+  pk_topic_study:"Учёба и экзамены", pk_topic_health:"Здоровье", pk_topic_love:"Любовь", pk_topic_children:"Дети", pk_topic_work:"Работа и успех", pk_topic_family:"Семья",
+  pkShow:"Показать {n} {n:место|места|мест}", pkGoSec:"Открыть раздел «{s}»",
+  pkBest:"Лучше всего подходит", pkGo:"Маршрут", pkShare:"Поделиться", pkMore:"Ещё {n} {n:место|места|мест}",
+  pkNone:"По этим условиям рядом ничего нет. Уберите какой-нибудь фильтр.",
+  pkNeedGps:"Чтобы подобрать места рядом, нужно знать, где вы.",
+  pkShareText:"Мне выпало место «{p}» в 누비 — а тебе?", pkCopied:"Ссылка скопирована",
+  pkWhy_study:"здесь просили об учёбе", pkWhy_health:"место о здоровье и исцелении", pkWhy_love:"история о любви",
+  pkWhy_children:"здесь молились о детях", pkWhy_work:"место удачи и силы", pkWhy_family:"история о семье",
+  pkWhyWish:"место желаний", pkWhyFlat:"без подъёма", pkWhyMount:"подъём в гору", pkWhyWater:"у воды", pkWhyNew:"вы здесь ещё не были", pkWhyCoupon:"рядом кафе с купоном"
+});

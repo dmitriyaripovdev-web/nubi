@@ -644,3 +644,23 @@ Object.assign(I18N.ko, {
   amErr_no_coords:"이 장소는 지도 위치가 없어요.", amErr_just_left:"방금 여기에 두었어요. 다른 사람이 옮기게 해 주세요.",
   amErr_wrong_place:"이 부적에 맞는 장소가 아니에요.", amErr_too_close:"2km 이상 더 멀리 옮겨야 해요.", amErr_not_yours:"내가 옮기는 부적이 아니에요."
 });
+
+// 장소 추천받기 (필터)
+Object.assign(I18N.ko, {
+  pkBtn:"추천받기", pkEdit:"추천 조건", pkReset:"초기화", pkH:"장소 추천받기",
+  pkLead:"지금 중요한 것만 골라 주세요. 하나만 골라도 돼요. 조건은 오늘 하루만 유지돼요.",
+  pkQ_want:"뭐 하고 싶으세요?", pkQ_time:"시간이 얼마나 있나요?", pkQ_how:"어떻게 가세요?", pkQ_who:"누구와 가세요?", pkQ_topic:"어떤 소원인가요?",
+  pk_want_wish:"소원 빌기", pk_want_history:"역사·전설", pk_want_nature:"자연·산", pk_want_sport:"운동", pk_want_fish:"낚시", pk_want_camp:"캠핑",
+  pk_time_h1:"1시간", pk_time_half:"반나절", pk_time_day:"하루",
+  pk_how_walk:"걸어서", pk_how_bus:"버스", pk_how_car:"차",
+  pk_who_solo:"혼자", pk_who_two:"둘이", pk_who_kids:"아이와", pk_who_friends:"친구와",
+  pk_topic_study:"공부·시험", pk_topic_health:"건강", pk_topic_love:"사랑", pk_topic_children:"아이", pk_topic_work:"일·성공", pk_topic_family:"가족",
+  pkShow:"{n}곳 보기", pkGoSec:"‘{s}’ 열기",
+  pkBest:"가장 잘 맞는 곳", pkGo:"길찾기", pkShare:"공유하기", pkMore:"다른 {n}곳",
+  pkNone:"이 조건으로는 근처에 장소가 없어요. 조건을 하나 빼 보세요.",
+  pkNeedGps:"근처 장소를 추천하려면 현재 위치가 필요해요.",
+  pkShareText:"누비에서 ‘{p}’이(가) 나왔어요 — 너는?", pkCopied:"링크를 복사했어요",
+  pkWhy_study:"공부를 빌던 곳", pkWhy_health:"건강·치유의 장소", pkWhy_love:"사랑 이야기",
+  pkWhy_children:"아이를 빌던 곳", pkWhy_work:"행운과 힘의 장소", pkWhy_family:"가족 이야기",
+  pkWhyWish:"소원 비는 곳", pkWhyFlat:"오르막 없음", pkWhyMount:"산행", pkWhyWater:"물가", pkWhyNew:"아직 안 가 본 곳", pkWhyCoupon:"근처에 쿠폰 카페"
+});

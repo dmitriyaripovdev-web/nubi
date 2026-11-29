@@ -946,3 +946,16 @@ body.noscroll{overflow:hidden}
 .am-legs li span{display:block}
 .am-card{margin-top:12px}
 .am-card p{margin:6px 0}
+
+/* Подобрать место */
+.pick-chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.pick-chip b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:2px;border-radius:9px;background:#fff;color:var(--indigo);font-size:11px}
+.pick-row{align-items:center}
+.pick-row .link{margin-left:4px}
+.pick-top{display:flex;flex-direction:column;gap:8px;border-color:var(--indigo)}
+.pick-top .eyebrow{color:var(--indigo)}
+.pick-hit{display:flex;align-items:center;gap:12px;width:100%;padding:0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pick-hit .thumb{width:64px;height:64px;border-radius:12px;flex:none}
+.pick-hit b{font-family:var(--display);font-size:18px}
+.pick-top .row{display:flex;gap:8px}.pick-top .row .btn{flex:1;margin:0}
+.filters.wrap{flex-wrap:wrap}

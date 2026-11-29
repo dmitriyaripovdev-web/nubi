@@ -378,7 +378,12 @@ function walkView() {
   if (ui.openId) return detailView(byId(ui.openId));
   if (ui.routeId) return Routes.view(ui.routeId);
   let list = all().filter(l => ui.region === "all" || (ui.region === "wish" ? Wish.is(l.id) : l.region === ui.region));
-  if (Geo.last) list = list.slice().sort((a, b) => (distTo(a) ?? 1e9) - (distTo(b) ?? 1e9));
+  // «Подобрать»: фильтры как в магазине; лучшее место — отдельной карточкой сверху
+  const picking = Pick.on();
+  if (picking) list = Pick.apply(list);
+  else if (Geo.last) list = list.slice().sort((a, b) => (distTo(a) ?? 1e9) - (distTo(b) ?? 1e9));
+  const pickTop = picking ? Pick.top(list) : "";
+  if (picking && Geo.last) list = list.slice(1);
   const next = CHALLENGES.filter(c => !progress(c).done)
     .sort((a, b) => progress(b).got / progress(b).total - progress(a).got / progress(a).total)[0];
   return topBar() + `
@@ -388,8 +393,10 @@ function walkView() {
   ${Meet.banner()}
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   <div class="filters">${cityButton("legends", "region")}
+    ${Pick.bar()}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
-  ${Routes.strip()}
+  ${Pick.chips()}
+  ${picking ? pickTop : Routes.strip()}
   <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}<button class="link" data-find>${Ico("camera")} ${t("findBtn")}</button><button class="link" data-add>${Ico("plus")} ${t("addBtn").replace(/^\+\s*/, "")}</button></div>
   <div class="list">${list.map(l => {
     const d = distTo(l);
@@ -921,6 +928,7 @@ document.addEventListener("click", async e => {
   else if (Nearby.handles(d)) await Nearby.click(b);
   else if (Routes.handles(d, b)) Routes.click(b);
   else if (Amulet.handles(d)) await Amulet.click(b);
+  else if (Pick.handles(d, b)) Pick.click(b);
   else if (d.listen) Listen.toggle(d.listen);
   else if (b.hasAttribute("data-install")) Install.go();
   else if (OwnerDesk.handles(d)) OwnerDesk.click(b);

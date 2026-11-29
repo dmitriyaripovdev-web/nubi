@@ -644,3 +644,23 @@ Object.assign(I18N.en, {
   amErr_no_coords:"This place has no map point.", amErr_just_left:"You just left it here — let someone else carry it.",
   amErr_wrong_place:"This place doesn't fit this amulet.", amErr_too_close:"Carry it further — at least 2 km.", amErr_not_yours:"You're not carrying this amulet."
 });
+
+// Find a place (filters)
+Object.assign(I18N.en, {
+  pkBtn:"Suggest", pkEdit:"Filters", pkReset:"Reset", pkH:"Find me a place",
+  pkLead:"Pick what matters right now — even one thing is fine. Filters last until the end of the day.",
+  pkQ_want:"What do you feel like?", pkQ_time:"How much time?", pkQ_how:"Getting there by", pkQ_who:"Who with?", pkQ_topic:"What's the wish about?",
+  pk_want_wish:"Make a wish", pk_want_history:"History & legends", pk_want_nature:"Nature & mountains", pk_want_sport:"Sport", pk_want_fish:"Fishing", pk_want_camp:"Camping",
+  pk_time_h1:"An hour", pk_time_half:"Half a day", pk_time_day:"All day",
+  pk_how_walk:"On foot", pk_how_bus:"Bus", pk_how_car:"Car",
+  pk_who_solo:"Alone", pk_who_two:"As a couple", pk_who_kids:"With kids", pk_who_friends:"With friends",
+  pk_topic_study:"Study & exams", pk_topic_health:"Health", pk_topic_love:"Love", pk_topic_children:"Children", pk_topic_work:"Work & success", pk_topic_family:"Family",
+  pkShow:"Show {n} {n:place|places}", pkGoSec:"Open “{s}”",
+  pkBest:"Best match", pkGo:"Directions", pkShare:"Share", pkMore:"{n} more {n:place|places}",
+  pkNone:"Nothing nearby fits. Try removing a filter.",
+  pkNeedGps:"To suggest places nearby we need your location.",
+  pkShareText:"누비 gave me “{p}” — what about you?", pkCopied:"Link copied",
+  pkWhy_study:"people prayed here for study", pkWhy_health:"a place of health and healing", pkWhy_love:"a love story",
+  pkWhy_children:"people prayed here for children", pkWhy_work:"a place of luck and strength", pkWhy_family:"a family story",
+  pkWhyWish:"wish place", pkWhyFlat:"no climb", pkWhyMount:"mountain climb", pkWhyWater:"by the water", pkWhyNew:"you haven't been here", pkWhyCoupon:"café with a coupon nearby"
+});
