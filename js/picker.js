@@ -6,15 +6,15 @@
 // ============================================================
 window.PICK_TAGS = {
   // о чём желание → места, где по преданию об этом молились или история об этом
-  study:    ["pj_palhakgol", "sw_igo", "pj_hwaseokjeong", "sw_paldalsan", "chamseong"],
-  health:   ["geumbul", "sw_nosaegol", "pj_jangmyeongsan", "yeogae", "jeunggeo"],
-  love:     ["hongnang", "pj_hongrang", "swingil", "nunmul", "jebudo"],
-  children: ["pj_jangmyeongsan", "pj_yongmi", "aegineung", "yongju"],
-  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong"],
-  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon"],
+  study:    ["pj_palhakgol", "sw_igo", "pj_hwaseokjeong", "sw_paldalsan", "chamseong", "os_gwollisa", "os_pilbongsan", "as_seongho", "yi_munsusan", "as_danwon"],
+  health:   ["geumbul", "sw_nosaegol", "pj_jangmyeongsan", "yeogae", "jeunggeo", "yi_mipyeong"],
+  love:     ["hongnang", "pj_hongrang", "swingil", "nunmul", "jebudo", "as_byeolmang"],
+  children: ["pj_jangmyeongsan", "pj_yongmi", "aegineung", "yongju", "as_jeolgol"],
+  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong", "os_omijang", "yi_yangji"],
+  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon", "yi_seokdam", "yi_saenggeo", "as_jinejangteo", "as_byeolmang", "yi_halmisanseong"],
   // у воды: реки, пруды, колодцы, море
   water:    ["bangamot", "yongsudong", "nangseom", "yukgyodong", "hyeongdo", "jebudo", "geumbul", "yeogae", "salgoji",
-             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon"]
+             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon", "as_jaetmeori", "as_byeolmang", "as_soreung", "as_wangjumul", "as_gubongdo", "yi_yongdeoksa", "as_jinejangteo"]
 };
 
 window.Pick = {

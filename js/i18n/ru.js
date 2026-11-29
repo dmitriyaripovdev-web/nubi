@@ -626,7 +626,7 @@ Object.assign(I18N.ru, { visitedTodayNote:"Сегодня вы уже отмеч
 
 // Эстафета оберега
 Object.assign(I18N.ru, {
-  amGoal_water:"к воде (река, пруд, колодец, море)", amGoal_mountain:"на другую гору", amGoal_jeongjo:"к другому месту Чонджо", amGoal_temple:"к другому храму",
+  amGoal_water:"к воде (река, пруд, колодец, море)", amGoal_mountain:"на другую гору", amGoal_jeongjo:"к другому месту Чонджо", amGoal_temple:"к другому храму", amGoal_study:"к месту учёбы и мудрости",
   amStats:"Несли {p} {p:человек|человека|человек} · {l} {l:место|места|мест} · {k} км",
   amLiesHere:"Здесь лежит оберег", amYouCarry:"Вы несёте этот оберег",
   amCarryTo:"Отнести {g}", amRules:"за 7 дней, не ближе 2 км",

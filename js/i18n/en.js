@@ -626,7 +626,7 @@ Object.assign(I18N.en, { visitedTodayNote:"You already checked in here today. Co
 
 // Amulet relay
 Object.assign(I18N.en, {
-  amGoal_water:"to water (river, pond, well, sea)", amGoal_mountain:"to another mountain", amGoal_jeongjo:"to another Jeongjo place", amGoal_temple:"to another temple",
+  amGoal_water:"to water (river, pond, well, sea)", amGoal_mountain:"to another mountain", amGoal_jeongjo:"to another Jeongjo place", amGoal_temple:"to another temple", amGoal_study:"to a place of learning and wisdom",
   amStats:"Carried by {p} {p:person|people} · {l} {l:place|places} · {k} km",
   amLiesHere:"An amulet rests here", amYouCarry:"You're carrying this amulet",
   amCarryTo:"Carry it {g}", amRules:"within 7 days, at least 2 km",

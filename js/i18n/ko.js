@@ -626,7 +626,7 @@ Object.assign(I18N.ko, { visitedTodayNote:"오늘은 이미 이곳에서 도장�
 
 // 부적 릴레이
 Object.assign(I18N.ko, {
-  amGoal_water:"물가로 (강·연못·우물·바다)", amGoal_mountain:"다른 산으로", amGoal_jeongjo:"다른 정조의 장소로", amGoal_temple:"다른 절로",
+  amGoal_water:"물가로 (강·연못·우물·바다)", amGoal_mountain:"다른 산으로", amGoal_jeongjo:"다른 정조의 장소로", amGoal_temple:"다른 절로", amGoal_study:"배움과 지혜의 장소로",
   amStats:"{p}명이 {l}곳, {k}km를 옮김",
   amLiesHere:"이곳에 부적이 있어요", amYouCarry:"지금 옮기고 있는 부적",
   amCarryTo:"{g} 옮겨 주세요", amRules:"7일 안에, 2km 이상",

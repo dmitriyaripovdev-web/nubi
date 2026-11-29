@@ -34,7 +34,25 @@ window.ROUTES = [
     desc: { ko: "바위에 새긴 두 부처와 고려 명장의 묘.", ru: "Два Будды, высеченные в скале, и могила великого полководца Корё.", en: "Two Buddhas carved in rock and the tomb of a great Goryeo general." } },
   { id: "r_pj_hyeeum", region: "pj", stops: ["pj_hyeeumryeong", "pj_hyeeumwon"],
     name: { ko: "혜음령 고갯길", ru: "Перевал Хеымнён", en: "Hyeeumnyeong Pass" },
-    desc: { ko: "도적을 피해 넘던 고개와 나그네를 지켜 준 고려 혜음원 터.", ru: "Перевал, где путники боялись разбойников, и руины приюта Хеымвон эпохи Корё.", en: "The pass travellers feared for bandits and the ruins of Goryeo's Hyeeumwon inn." } }
+    desc: { ko: "도적을 피해 넘던 고개와 나그네를 지켜 준 고려 혜음원 터.", ru: "Перевал, где путники боялись разбойников, и руины приюта Хеымвон эпохи Корё.", en: "The pass travellers feared for bandits and the ruins of Goryeo's Hyeeumwon inn." } },
+  { id: "r_yi_halmi", region: "yi", stops: ["yi_halmisanseong", "yi_seokseongsan"],
+    name: { ko: "할미성과 석성산 봉수", ru: "Бабушкина крепость и сигнальный огонь", en: "Grandmother's Fortress and the Beacon" },
+    desc: { ko: "마고할미가 하룻밤에 쌓았다는 성에서 능선을 따라 봉수대가 있던 석성산 꼭대기까지.", ru: "От крепости, которую бабушка Маго построила за ночь, по хребту к сигнальному посту на вершине Соксонсан.", en: "From the fortress Grandmother Mago built in a night along the ridge to the beacon on Seokseongsan." } },
+  { id: "r_yi_wonsam", region: "yi", stops: ["yi_yagwangju", "yi_munsusan"],
+    name: { ko: "원삼 들판과 문수산", ru: "Поля Вонсама и гора Мунсусан", en: "Wonsam Fields and Munsusan" },
+    desc: { ko: "무학대사가 본 '빛나는 구슬'의 들판에서 지혜의 보살이 새겨진 문수산 바위까지.", ru: "От полей «светящейся жемчужины» монаха Мухака к скале с бодхисаттвами мудрости на Мунсусане.", en: "From the 'shining pearl' fields Muhak saw to the rock bodhisattvas of wisdom on Munsusan." } },
+  { id: "r_as_sea", region: "as", stops: ["as_byeolmang", "as_soreung", "as_jaetmeori"],
+    name: { ko: "바다를 바라보던 언덕들", ru: "Холмы, что смотрели на море", en: "Hills That Watched the Sea" },
+    desc: { ko: "기다린 아내의 별망산, 관우물 이야기, 서희의 꿈이 깃든 잿머리 성황당 — 옛 바닷가를 따라 걷습니다.", ru: "Пёльмансан ждавшей жены, «колодец гроба» и святилище Джэтмори из сна посла Со Хи — вдоль старого берега.", en: "The waiting wife's hill, the coffin well and Jaetmeori shrine from Seo Hui's dream — along the old shore." } },
+  { id: "r_as_danwon", region: "as", stops: ["as_danwon", "as_jinejangteo", "as_jeolgol"],
+    name: { ko: "단원과 성포·고잔 옛이야기", ru: "Тханвон и сказки Сонпхо и Коджана", en: "Danwon and the Tales of Seongpo and Gojan" },
+    desc: { ko: "김홍도가 그림을 배운 고장, 두꺼비가 은혜를 갚은 지네장터, 대를 잇게 해 준 절골.", ru: "Край, где учился Ким Хондо, благодарная жаба из Чине-джантхо и долина храма Чольголь.", en: "Where Kim Hong-do learned to paint, the grateful toad of Jinejangteo and the temple valley of Jeolgol." } },
+  { id: "r_os_doksan", region: "os", stops: ["os_semadae", "os_geumam"],
+    name: { ko: "세마대와 고인돌 길", ru: "Семадэ и дольмены", en: "Semadae and the Dolmens" },
+    desc: { ko: "쌀로 말을 씻긴 독산성에서 숲길을 내려와 금암동 고인돌공원까지 — 경기옛길 독산성길 구간입니다.", ru: "От крепости Токсан, где «мыли коня рисом», лесом вниз к парку дольменов Кымам — часть старой тропы Токсансон.", en: "From Doksan fortress, where the horse was 'washed' with rice, down through the woods to the Geumam dolmens." } },
+  { id: "r_os_town", region: "os", stops: ["os_gwollisa", "os_omijang", "os_pilbongsan"],
+    name: { ko: "궐리사에서 필봉산까지", ru: "От Квольриса к Пхильбонсану", en: "From Gwollisa to Pilbongsan" },
+    desc: { ko: "공자를 모신 궐리사의 은행나무, 오미장의 옛 장터, 정조가 이름 지은 붓 봉우리.", ru: "Гинкго святилища Конфуция, старый рынок Оми и «вершина-кисть», названная Чонджо.", en: "Gwollisa's ginkgo, the old Omi market and the brush peak Jeongjo named." } }
 ];
 
 window.Routes = {
