@@ -77,8 +77,8 @@ I18N.en = {
   stColl:"Collection", stHikes:"Hikes (month)", boardColl:"Collection · month", boardHikes:"Hikes · month", boardAll:"Collection · all time", boardLoading:"Loading…", boardEmpty:"Nobody yet. Be the first!",
   rankNoteServer:"Rankings are calculated by the server. Test stamps don't count.",
   pendingTag:"in review", pendingNote:"This legend is in review. Once approved, everyone can see it and check in here.",
-  fNoteServer:"Your legend and photo go to the server. After review everyone sees it and you get 100 points.", toastSubmitted:"Legend sent for review",
-  findsHintServer:"Sign photos upload to the server automatically. 30 points after review.", findOnServer:"on server", findUploaded:"Sign photo uploaded",
+  fNoteServer:"Your legend and photo go to the server. After review everyone sees it and you get 10 points.", toastSubmitted:"Legend sent for review",
+  findsHintServer:"Sign photos upload to the server automatically. 3 points after review.", findOnServer:"on server", findUploaded:"Sign photo uploaded",
   pinOkServer:"Location saved and sent for review",
   accountAnon:"You have a temporary account tied to this phone. Connect Kakao to keep your stamps and points — even on a new phone.",
   locale:"en-US"
@@ -613,4 +613,34 @@ Object.assign(I18N.en, {
   rtFoodHint:"For food nearby, open any stop and its “Nearby” tab.",
   rtNote:"Length is approximate; trails may be longer. Only stamps after “Start route” count.",
   km:"km", min:"min"
+});
+
+// Points without zeros
+Object.assign(I18N.en, {
+  ptsToast:"+{h} {h:point|points}", ptsNone:"Stamp added",
+  boardPts:"Points · month", boardPtsAll:"Points · all time",
+  stPoints:"Points (month)", stAreas:"Areas",
+  ascentHint:"Tap at the trailhead — at least 1 km from the place. Climbing on foot gives ×1.5 points; a repeat climb gives +1."
+});
+Object.assign(I18N.en, { visitedTodayNote:"You already checked in here today. Come back another day — a repeat mountain climb gives +1 point." });
+
+// Amulet relay
+Object.assign(I18N.en, {
+  amGoal_water:"to water (river, pond, well, sea)", amGoal_mountain:"to another mountain", amGoal_jeongjo:"to another Jeongjo place", amGoal_temple:"to another temple",
+  amStats:"Carried by {p} {p:person|people} · {l} {l:place|places} · {k} km",
+  amLiesHere:"An amulet rests here", amYouCarry:"You're carrying this amulet",
+  amCarryTo:"Carry it {g}", amRules:"within 7 days, at least 2 km",
+  amTakeBtn:"Take the amulet", amHistBtn:"The amulet's journey", amHaveOne:"You already carry an amulet — deliver it first.",
+  amNeedKakao:"Sign in with Kakao to take an amulet.",
+  amDropHere:"This place fits! Leave the amulet — the next person will carry it on.", amDropBtn:"Leave the amulet here",
+  amTooClose:"Too close to where you took it (needs 2 km or more).",
+  amLeft:"{n} {n:day|days} left", amMineNote:"If you don't make it in 7 days, the amulet returns to where you took it.",
+  amNoHist:"Nobody has carried this amulet yet. Be the first!",
+  amTaken:"The amulet is yours! Carry it within 7 days — destinations are in your profile.",
+  amDropped:"Amulet left! +{k} km to its journey — it's place number {n}.",
+  amBonus:"amulet relay", districtBonus:"new area",
+  amErr_need_kakao:"Sign in with Kakao first.", amErr_have_one:"You already carry an amulet.", amErr_taken:"Someone already took the amulet.",
+  amErr_too_far:"Get closer to the place.", amErr_low_accuracy:"GPS is inaccurate — step into the open and try again.",
+  amErr_no_coords:"This place has no map point.", amErr_just_left:"You just left it here — let someone else carry it.",
+  amErr_wrong_place:"This place doesn't fit this amulet.", amErr_too_close:"Carry it further — at least 2 km.", amErr_not_yours:"You're not carrying this amulet."
 });

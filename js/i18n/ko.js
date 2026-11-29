@@ -77,8 +77,8 @@ I18N.ko = {
   stColl:"수집 점수", stHikes:"이달 산행", boardColl:"수집 · 이달", boardHikes:"산행 · 이달", boardAll:"수집 · 전체", boardLoading:"불러오는 중…", boardEmpty:"아직 아무도 없습니다. 첫 번째가 되어 보세요!",
   rankNoteServer:"순위는 서버가 계산합니다. 테스트 도장은 포함되지 않습니다.",
   pendingTag:"검토 중", pendingNote:"검토 중인 전설입니다. 승인되면 모두에게 보이고 도장을 찍을 수 있습니다.",
-  fNoteServer:"사진과 함께 서버로 보내집니다. 검토 후 모두에게 공개되며 100점을 받습니다.", toastSubmitted:"전설을 보냈습니다. 검토 후 공개됩니다",
-  findsHintServer:"안내판 사진은 자동으로 서버에 올라갑니다. 검토 후 30점을 받습니다.", findOnServer:"서버에 올라감", findUploaded:"안내판 사진을 서버에 올렸습니다",
+  fNoteServer:"사진과 함께 서버로 보내집니다. 검토 후 모두에게 공개되며 10점을 받습니다.", toastSubmitted:"전설을 보냈습니다. 검토 후 공개됩니다",
+  findsHintServer:"안내판 사진은 자동으로 서버에 올라갑니다. 검토 후 3점을 받습니다.", findOnServer:"서버에 올라감", findUploaded:"안내판 사진을 서버에 올렸습니다",
   pinOkServer:"위치를 기록하고 서버에 보냈습니다. 확인 후 반영됩니다",
   accountAnon:"지금은 이 휴대폰에만 묶인 임시 계정입니다. 카카오로 연결하면 도장과 점수가 그대로 남고, 휴대폰을 바꿔도 이어집니다.",
   locale:"ko-KR"
@@ -613,4 +613,34 @@ Object.assign(I18N.ko, {
   rtFoodHint:"근처 식당은 장소를 열고 ‘근처에 있는 곳’에서 볼 수 있어요.",
   rtNote:"거리는 대략이며 실제 길은 더 길 수 있어요. ‘코스 시작’ 이후의 도장만 셉니다.",
   km:"km", min:"분"
+});
+
+// 점수 정리
+Object.assign(I18N.ko, {
+  ptsToast:"+{h}점", ptsNone:"도장을 찍었어요",
+  boardPts:"점수 · 이달", boardPtsAll:"점수 · 전체",
+  stPoints:"이달 점수", stAreas:"지역",
+  ascentHint:"등산로 입구(장소에서 1km 이상)에서 누르세요. 걸어서 오르면 점수 ×1.5, 산에 다시 오르면 +1점."
+});
+Object.assign(I18N.ko, { visitedTodayNote:"오늘은 이미 이곳에서 도장을 찍었어요. 다른 날 다시 산에 오르면 +1점이에요." });
+
+// 부적 릴레이
+Object.assign(I18N.ko, {
+  amGoal_water:"물가로 (강·연못·우물·바다)", amGoal_mountain:"다른 산으로", amGoal_jeongjo:"다른 정조의 장소로", amGoal_temple:"다른 절로",
+  amStats:"{p}명이 {l}곳, {k}km를 옮김",
+  amLiesHere:"이곳에 부적이 있어요", amYouCarry:"지금 옮기고 있는 부적",
+  amCarryTo:"{g} 옮겨 주세요", amRules:"7일 안에, 2km 이상",
+  amTakeBtn:"부적 받기", amHistBtn:"부적이 지나온 길", amHaveOne:"이미 부적을 가지고 있어요. 먼저 옮겨 주세요.",
+  amNeedKakao:"카카오 로그인 후 부적을 받을 수 있어요.",
+  amDropHere:"이곳이 맞아요! 부적을 두면 다음 사람이 이어서 옮겨요.", amDropBtn:"여기에 부적 두기",
+  amTooClose:"받은 곳과 너무 가까워요 (2km 이상이어야 해요).",
+  amLeft:"{n}일 남음", amMineNote:"7일 안에 못 옮기면 부적은 받은 곳으로 돌아가요.",
+  amNoHist:"아직 아무도 옮기지 않았어요. 첫 번째가 되어 보세요!",
+  amTaken:"부적을 받았어요! 7일 안에 옮겨 주세요 — 갈 곳은 내 정보에 있어요.",
+  amDropped:"부적을 두었어요! 길이 {k}km 늘었고, 벌써 {n}번째 장소예요.",
+  amBonus:"부적 릴레이", districtBonus:"새 지역",
+  amErr_need_kakao:"카카오 로그인이 필요해요.", amErr_have_one:"이미 부적을 가지고 있어요.", amErr_taken:"누군가 이미 부적을 가져갔어요.",
+  amErr_too_far:"장소에 더 가까이 가 주세요.", amErr_low_accuracy:"GPS가 정확하지 않아요. 트인 곳에서 다시 시도해 주세요.",
+  amErr_no_coords:"이 장소는 지도 위치가 없어요.", amErr_just_left:"방금 여기에 두었어요. 다른 사람이 옮기게 해 주세요.",
+  amErr_wrong_place:"이 부적에 맞는 장소가 아니에요.", amErr_too_close:"2km 이상 더 멀리 옮겨야 해요.", amErr_not_yours:"내가 옮기는 부적이 아니에요."
 });

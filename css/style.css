@@ -932,3 +932,17 @@ body.noscroll{overflow:hidden}
 .rt-stop.got .rt-n{background:var(--seal)}
 .rt-leg{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-left:14px;padding:4px 0 4px 26px;border-left:2px dashed var(--line);font-size:13px;color:var(--muted)}
 .rt-leg span{display:inline-flex;align-items:center;gap:4px}
+
+/* Эстафета оберега: «бумажный талисман» — охра и киноварь */
+.am-card{border-color:color-mix(in srgb,#C9A24A 55%,var(--line));background:color-mix(in srgb,#C9A24A 8%,var(--surface))}
+.am-card.drop{border-color:var(--seal)}
+.am-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.am-head>div{display:flex;flex-direction:column}
+.am-head b{font-family:var(--display);font-size:17px}
+.am-ico{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:#C9A24A;color:#fff}
+.am-ico .ico{width:24px;height:24px}
+.am-card .btn{width:100%}
+.am-legs{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.am-legs li span{display:block}
+.am-card{margin-top:12px}
+.am-card p{margin:6px 0}

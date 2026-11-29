@@ -37,7 +37,7 @@ let srv = {
   others: [],            // легенды игроков с сервера
   totals: null,          // {collection, hikes_month, visits}
   board: null,           // строки рейтинга
-  boardKey: "coll-month",
+  boardKey: "pts-month",
   keeper: {}             // id места -> {nick, visits_count} | false
 };
 
@@ -267,7 +267,7 @@ async function tryCheckin(id) {
     stampLocal(id, { server: true });
     if (r.walked) { ascent = null; store.del("ascent"); }
     ui.checkMsg = null;
-    const lines = [t("ptsToast", { c: r.pts_collection, h: r.pts_hikes })];
+    const lines = [r.pts_hikes > 0 ? t("ptsToast", { h: r.pts_hikes }) : t("ptsNone")];
     if (r.walked) lines.unshift(t("walkedToast"));
     (r.bonuses || []).forEach(b => lines.push(t("bonusToast", { p: b.pts, r: bonusName(b) })));
     // Новое звание показываем вместе с очками, а не вместо них
@@ -289,6 +289,8 @@ async function tryCheckin(id) {
 }
 function bonusName(b) {
   if (b.kind === "challenge") { const c = CHALLENGES.find(x => x.id === b.ref); return c ? tr(c.name) : b.ref; }
+  if (b.kind === "amulet") return t("amBonus");
+  if (b.kind === "district") return t("districtBonus");
   return b.ref;
 }
 async function startAscent(id) {
@@ -438,7 +440,7 @@ function detailView(l) {
       ${lang !== "ko" && !l.user ? `<span class="meta">${esc(l.place.ko)}</span>` : ""}
       ${d != null ? `<span class="dist">${t("distAway", { d: Geo.format(d, lang) })}</span>` : !p ? `<span class="meta">${t("noPin")}</span>` : ""}
       ${isApprox(l) ? `<span class="meta">${t("approxNote", { r: radius(l) })}</span>` : ""}
-      ${!pending ? `<span class="meta">${t("diffLbl", { d: diff })}</span>` : ""}
+      ${!pending ? `<span class="meta">${t("diffLbl", { d: Math.round(diff / 10) })}</span>` : ""}
       ${srv.ready && !pending ? `<span class="meta" id="keeper">${srv.keeper[l.id] === undefined ? "" : srv.keeper[l.id] ? "👑 " + t("keeperLbl", { n: esc(srv.keeper[l.id].nick), c: srv.keeper[l.id].visits_count }) : t("keeperNone")}</span>` : ""}</div>
     <div class="links">
       ${p ? `<button data-showmap="${esc(l.id)}">${t("showMap")}</button>` : ""}
@@ -454,6 +456,7 @@ function detailView(l) {
        <input type="file" id="share-pick" accept="image/*,video/*" hidden>` : ""}
     ${checkBtn}
     ${ui.checkMsg ? `<div class="msg ${ui.checkMsg.err ? "err" : ""}">${ui.checkMsg.text}</div>` : ""}
+    ${!pending ? Amulet.legendCard(l) : ""}
     ${!pending ? Coupon.legendBlock(l) : ""}
     ${!pending && (v || !l.user) ? `<div class="acts">
         ${!l.user ? `<button class="act" data-album-shoot="${esc(l.id)}">${Ico("camera")}<span>${t("albShoot")}</span></button>` : ""}
@@ -623,10 +626,11 @@ function chalView() {
 }
 
 // ===== Вкладка «Профиль» =====
-const BOARDS = { "coll-month": ["collection", true], "hikes-month": ["hikes", true], "coll-all": ["collection", false] };
+// Одна цифра «очки» (походы + бонусы) — за месяц и за всё время
+const BOARDS = { "pts-month": ["points", true], "pts-all": ["points", false] };
 function boardView() {
   if (!srv.ready) return `<p class="sample">${t("offlineBanner")}</p>`;
-  const tabs = `<div class="filters">${[["coll-month", "boardColl"], ["hikes-month", "boardHikes"], ["coll-all", "boardAll"]]
+  const tabs = `<div class="filters">${[["pts-month", "boardPts"], ["pts-all", "boardPtsAll"]]
     .map(([k, lbl]) => `<button class="chip" data-board="${k}" aria-pressed="${srv.boardKey === k}">${t(lbl)}</button>`).join("")}</div>`;
   if (!srv.board) return tabs + `<p class="meta">${t("boardLoading")}</p>`;
   if (!srv.board.length) return tabs + `<p class="meta">${t("boardEmpty")}</p>`;
@@ -683,10 +687,11 @@ function meView() {
           <button class="link" data-edit>${t("edit")}</button></div></div>`}
     <div class="stats">
       <div><b>${count()}</b><span>${t("stStamps")}</span></div>
-      <div><b>${srv.totals ? srv.totals.collection : "—"}</b><span>${t("stColl")}</span></div>
-      <div><b>${srv.totals ? srv.totals.hikes_month : "—"}</b><span>${t("stHikes")}</span></div>
+      <div><b>${Areas.mine().size}</b><span>${t("stAreas")}</span></div>
+      <div><b>${srv.totals ? srv.totals.points_month ?? "—" : "—"}</b><span>${t("stPoints")}</span></div>
     </div>
   </div>
+  ${Amulet.meCard()}
   ${Areas.card()}
   ${OwnerDesk.meBlock()}
   ${Coupon.meBlock()}
@@ -780,6 +785,7 @@ function render() {
   Album.load();
   Owner.load();
   Coupon.load();
+  Amulet.load();
   // Хранитель места подгружается отдельно
   if (ui.openId && srv.ready && srv.keeper[ui.openId] === undefined) {
     const id = ui.openId;
@@ -914,6 +920,7 @@ document.addEventListener("click", async e => {
   else if (Push.handles(d)) await Push.click(b);
   else if (Nearby.handles(d)) await Nearby.click(b);
   else if (Routes.handles(d, b)) Routes.click(b);
+  else if (Amulet.handles(d)) await Amulet.click(b);
   else if (d.listen) Listen.toggle(d.listen);
   else if (b.hasAttribute("data-install")) Install.go();
   else if (OwnerDesk.handles(d)) OwnerDesk.click(b);
