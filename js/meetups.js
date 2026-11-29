@@ -93,10 +93,11 @@ window.Meet = {
     const cancelled = m.status === "cancelled";
     return `<button class="item meet-item ${cancelled ? "off" : ""}" data-meet-open="${esc(m.id)}">
       <span class="meet-when"><b>${esc(this.fmt(m.starts_at, { hour: "2-digit", minute: "2-digit", hour12: false }))}</b><small>${esc(this.fmt(m.starts_at, { month: "numeric", day: "numeric" }))}</small></span>
-      <div><h3>${esc(m.title)}${m.mine === "going" || m.is_host ? `<span class="book-tag">${t(m.is_host ? "mHostTag" : "mGoingTag")}</span>` : m.mine === "wait" ? `<span class="book-tag priv">${t("mWaitTag")}</span>` : ""}</h3>
+      <div><h3>${esc(m.title)}${m.venue ? `<span class="book-tag venue">${t("mVenueTag")}</span>` : ""}${m.mine === "going" || m.is_host ? `<span class="book-tag">${t(m.is_host ? "mHostTag" : "mGoingTag")}</span>` : m.mine === "wait" ? `<span class="book-tag priv">${t("mWaitTag")}</span>` : ""}</h3>
         <div class="meta">${esc(m.place_name)}${d != null ? " · " + Geo.format(d, lang) : ""}</div>
         <div class="meta">${cancelled ? `<b class="warn">${t("mCancelled")}</b>` : `${Ico("users")} ${m.going}/${m.max_people}${m.wait ? " · " + t("mWaitN", { n: m.wait }) : ""}${full ? " · " + t("mFull") : ""}`}
           ${m.level !== "any" ? " · " + t("mLvl_" + m.level) : ""}${m.booking === "not_yet" ? ` · <span class="warn">${t("mNotBooked")}</span>` : ""}</div>
+        ${m.deal && !cancelled ? `<div class="meta mdeal">${Ico("gift")} ${esc(t("mDeal", { n: m.deal.min, d: m.deal.text }))}</div>` : ""}
       </div><span></span></button>`;
   },
   groupByDay(list) {
@@ -150,6 +151,8 @@ window.Meet = {
     const list = c ? c.list.filter(m => m.place_id === id) : [];
     return `<div class="card soft meet-block"><h3>${Ico("users")} ${t("mGoTogether")}</h3>
       <p class="meta">${t("mPlaceHint_" + s)}</p>
+      ${(() => { const i = s !== "walk" && Owner.get(id); return i && i.owner_id && i.group_deal && i.group_min
+        ? `<div class="mdeal-card">${Ico("gift")}<span>${esc(t("mDeal", { n: i.group_min, d: i.group_deal }))}</span></div>` : ""; })()}
       ${list.length ? `<div class="list">${list.map(m => this.item(m)).join("")}</div>` : c ? `<p class="meta">${t("mNoneHere")}</p>` : ""}
       <button class="btn ghost" data-meet-new="${esc(s)}:${esc(id)}">${Ico("plus")} ${t("mCreateHere")}</button></div>`;
   },
@@ -380,7 +383,8 @@ window.Meet = {
       : m.sec === "sport" ? "img/ui/k-etc.webp" : m.sec === "fish" ? "img/ui/f-r.webp" : "img/ui/camp.webp";
     c.box.querySelector(".mbody").innerHTML = `
       <img class="mhero" src="${esc(hero)}" alt="" data-fb>
-      <h2 class="mtitle">${esc(m.title)}</h2>
+      <h2 class="mtitle">${esc(m.title)}${m.venue ? ` <span class="book-tag venue">${t("mVenueTag")}</span>` : ""}</h2>
+      ${m.deal ? `<div class="mdeal-card">${Ico("gift")}<span>${esc(t("mDeal", { n: m.deal.min, d: m.deal.text }))}<small class="meta">${t("mDealNote")}</small></span></div>` : ""}
       <div class="minfo">
         <div>${Ico("calendar")} <b>${esc(this.fmt(m.starts_at, { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }))}</b> · ${t("mDurV", { h: m.dur_min / 60 })}</div>
         <div>${Ico("pin")} ${esc(m.place_name)}${m.lat != null ? ` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(m.place_name)},${m.lat},${m.lng}" target="_blank" rel="noopener">${t("kakao")}</a>` : ""}</div>
@@ -396,6 +400,7 @@ window.Meet = {
         ${pv.openchat ? `<a class="btn ghost" href="${esc(pv.openchat)}" target="_blank" rel="noopener">${Ico("chat")} ${t("mOpenchatGo")}</a>` : ""}</div>`
         : !member && open ? `<p class="note">${t("mPrivHint")}</p>` : ""}
       <div class="mact">${act}</div>
+      ${member ? Push.nudge("pushNudgeMeet") : ""}
       ${edit}
       <h3 class="sub-h">${t("mMembers")} (${going.length})</h3>
       <ul class="mmembers">${going.map(memberRow).join("")}</ul>

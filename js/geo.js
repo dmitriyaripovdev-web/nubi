@@ -6,7 +6,8 @@ window.Geo = {
 
   // Получить текущее местоположение. Возвращает Promise.
   // Ошибки: "denied" — пользователь запретил доступ, "error" — не удалось определить.
-  locate() {
+  // fresh = true: не брать сохранённую точку (нужна новая — для второй точки печати)
+  locate(fresh) {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) return reject("error");
       navigator.geolocation.getCurrentPosition(
@@ -15,7 +16,7 @@ window.Geo = {
           resolve(Geo.last);
         },
         err => reject(err.code === 1 ? "denied" : "error"),
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: fresh ? 0 : 10000 }
       );
     });
   },

@@ -161,6 +161,8 @@ async function load() {
     if (A.tab === "stats") {
       const { data, error } = await db().rpc("admin_stats"); if (error) throw error;
       A.stats = data;
+    } else if (A.tab === "report") {
+      await Report.load();
     } else if (A.tab === "legends") {
       const { data, error } = await db().from("user_legends").select("*").eq("status", A.filter)
         .order("created_at", { ascending: false }).limit(100);
@@ -257,7 +259,7 @@ function draw() {
   A.maps.forEach(m => m.remove()); A.maps = [];
   const root = document.getElementById("adm");
   const p = (A.stats && A.stats.pending) || {};
-  const tabs = [["stats", ""], ["legends", p.legends], ["finds", p.finds], ["issues", p.issues], ["pins", p.pins], ["wishes", p.wishes],
+  const tabs = [["stats", ""], ["report", ""], ["legends", p.legends], ["finds", p.finds], ["issues", p.issues], ["pins", p.pins], ["wishes", p.wishes],
     ["claims", p.claims], ["reports", p.reports], ["coupons", ""], ["people", ""], ["places", ""], ["team", ""], ["log", ""]];
   const withFilter = ["legends", "finds", "pins", "wishes", "claims"].includes(A.tab);
   root.innerHTML = `
@@ -271,7 +273,7 @@ function draw() {
       `<button data-afilter="${f}" aria-pressed="${A.filter === f}">${tx("iss_" + f)}</button>`).join("")}</div>
       <p class="center"><button class="btn" data-aiss-csv>${tx("issCsv")}</button></p>` : ""}
     ${A.tab === "team" ? `<p class="ameta">${tx("teamNote")}${isOwner() ? " " + tx("addHint") : ""}</p>` : ""}
-    <div id="body">${A.tab === "stats" ? statsView() : A.rows.length ? A.rows.map(cardView).join("")
+    <div id="body">${A.tab === "stats" ? statsView() : A.tab === "report" ? Report.view() : A.rows.length ? A.rows.map(cardView).join("")
       : `<p class="center ameta">${A.tab === "log" ? tx("logEmpty") : A.tab === "places" && A.q.trim().length < 2 && A.q ? tx("typeMore") : tx("empty")}</p>`}</div>
     <p class="ameta center"><a href="./">${tx("openApp")}</a> · <button class="link" data-logout>${tx("logout")}</button></p>`;
   // мини-карты у карточек
@@ -605,6 +607,7 @@ document.addEventListener("click", async e => {
   const d = b.dataset;
   if (d.alang) { admLang = d.alang; try { localStorage.setItem("nubi_admin_lang", admLang); } catch (e) {} draw(); }
   else if (d.atab) { A.tab = d.atab; A.filter = "pending"; A.q = ""; await load(); }
+  else if (Report.handles(d)) await Report.click(b);
   else if (d.afilter) { A.filter = d.afilter; await load(); }
   else if (d.akakao !== undefined) { try { await Server.signInKakao(); } catch (err) { toast(tx("err") + err); } }
   else if (b.hasAttribute("data-logout")) { await db().auth.signOut(); location.reload(); }

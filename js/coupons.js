@@ -58,6 +58,34 @@ window.Coupon = {
   async loadMine() { try { this.mine = (await Server.myCoupons()) || []; } catch (e) { this.mine = this.mine || []; } },
   has(couponId) { return (this.mine || []).some(k => k.coupon.id === couponId); },
 
+  // ---------- Горящие акции ----------
+  live(c) { return new Date(c.starts_at) <= Date.now() && new Date(c.ends_at) > Date.now(); },
+  hm(iso) { return new Date(iso).toLocaleTimeString(t("locale"), { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false }); },
+  span(c) {   // «сегодня 14:00–17:00» / «12 дек. 14:00–17:00»
+    const today = cpDay(Date.now()) === cpDay(c.starts_at);
+    return (today ? t("mToday") : cpDay(c.starts_at)) + " " + this.hm(c.starts_at) + "–" + this.hm(c.ends_at);
+  },
+  // Места с действующими акциями (для фильтра «со скидкой»)
+  placeIds() { return new Set((this.list || []).filter(c => !c.flash || new Date(c.ends_at) > Date.now()).map(c => c.place_id)); },
+  // Значок в списке мест: «🔥 −30% до 17:00» для горящей, «акция» для остальных
+  tag(p) {
+    const cs = (this.list || []).filter(c => c.place_id === p.id);
+    if (!cs.length) return "";
+    const fl = cs.find(c => c.flash && this.live(c));
+    return fl ? `<span class="book-tag flash-tag">${Ico("fire")} ${esc(this.valueShort(fl))} · ${t("cpTill", { t: this.hm(fl.ends_at) })}</span>`
+      : `<span class="book-tag deal-tag">${t("dealTag")}</span>`;
+  },
+  // Над списком мест: горящие акции рядом прямо сейчас
+  flashBanner(s) {
+    const now = (this.list || []).filter(c => c.flash && c.place_sec === s && this.live(c));
+    if (!now.length) return "";
+    const d = c => Geo.last ? Geo.distance(Geo.last, c) : null;
+    now.sort((a, b) => (d(a) ?? 1e9) - (d(b) ?? 1e9));
+    return `<div class="flash-banner"><h3>${Ico("fire")} ${t("flashH")}</h3><div class="cp-list">${now.slice(0, 3).map(c =>
+      this.row(c, esc(c.place_name || "") + " · " + t("cpTill", { t: this.hm(c.ends_at) }) + (d(c) != null ? " · " + Geo.format(d(c), lang) : ""),
+        `data-cp-goto="${esc(c.id)}"`)).join("")}</div></div>`;
+  },
+
   // ---------- Как показываем ----------
   valueShort(c) {
     return c.kind === "pct" ? `−${c.value}%` : c.kind === "won" ? `−${num(c.value)}₩` : t("cpGiftShort");
@@ -71,6 +99,7 @@ window.Coupon = {
       const names = (c.refs || []).map(id => CHALLENGES.find(x => x.id === id)).filter(Boolean).map(x => tr(x.name));
       return t("cpHowChal", { p: names.join(", ") || "—" });
     }
+    if (c.flash) return t("cpHowFlash", { w: this.span(c) });
     return t(c.trig === "meet" ? "cpHowMeet" : "cpHowHere");
   },
   state(k) {
@@ -106,12 +135,13 @@ window.Coupon = {
     if (!cs.length) return "";
     return `<div class="card soft cp-offer"><h3><img class="cp-ico" src="img/ui/coupon.webp" alt="" data-fb>${t("cpPlaceH")}</h3>
       ${cs.map(c => `<div class="cp-item">
-        <div class="cp-head"><span class="cp-val">${esc(this.valueShort(c))}</span><b>${esc(c.title)}</b></div>
+        <div class="cp-head">${c.flash ? `<span class="book-tag flash-tag">${Ico("fire")} ${t("flashTag")}</span>` : ""}<span class="cp-val">${esc(this.valueShort(c))}</span><b>${esc(c.title)}</b></div>
         <p class="meta">${esc(this.howText(c))}</p>
         ${c.terms ? `<p class="meta cp-terms">${esc(c.terms)}</p>` : ""}
-        <p class="meta">${t("cpLeft", { n: c.left, d: cpDay(new Date(c.ends_at) - 1) })}</p>
+        <p class="meta">${c.flash ? t("cpLeftN", { n: c.left }) : t("cpLeft", { n: c.left, d: cpDay(new Date(c.ends_at) - 1) })}</p>
         ${this.has(c.id) ? `<button class="btn ghost" data-cp-mine="${esc(c.id)}">${Ico("gift")} ${t("cpShow")}</button>`
-          : c.trig === "here" ? `<button class="btn ghost" data-cp-here="${esc(c.id)}">${Ico("pin")} ${t("cpGetHere")}</button>` : ""}
+          : c.trig === "here" && this.live(c) ? `<button class="btn ghost" data-cp-here="${esc(c.id)}">${Ico("pin")} ${t("cpGetHere")}</button>`
+          : c.trig === "here" ? `<p class="meta warn">${t("cpNotYet", { w: this.span(c) })}</p>` : ""}
       </div>`).join("")}
       <p class="meta">${t("cpPlaceNote")}</p></div>`;
   },
@@ -293,7 +323,7 @@ window.OwnerDesk = {
   },
 
   ERR: ["not_owner", "too_many", "rate", "bad_title", "bad_terms", "bad_text", "bad_value", "bad_place", "bad_refs", "bad_total", "bad_days", "bad_ends",
-        "not_found", "already_used", "expired", "hidden"],
+        "not_found", "already_used", "expired", "hidden", "bad_flash", "bad_trig"],
   err(r) { const k = r && r.reason; return this.ERR.includes(k) ? t("odErr_" + k) : t("errServer"); },
 
   async open(pid) {
@@ -311,7 +341,7 @@ window.OwnerDesk = {
     const keep = () => {
       if (!st.form) return;
       const v = id => { const el = box.querySelector("#" + id); return el ? el.value : undefined; };
-      ["title", "value", "total", "days", "ends", "terms"].forEach(k => { const x = v("cf-" + k); if (x !== undefined) st.form[k] = x; });
+      ["title", "value", "total", "days", "ends", "terms", "day", "from", "to"].forEach(k => { const x = v("cf-" + k); if (x !== undefined) st.form[k] = x; });
     };
     const draw = () => {
       keep();
@@ -323,7 +353,7 @@ window.OwnerDesk = {
         </div>
         ${st.form && st.tab === "coupons" ? `<div class="mfoot"><button class="btn" data-a="create" ${st.busy ? "disabled" : ""}>${st.busy ? t("sending") : t("odCreate")}</button></div>` : ""}`;
     };
-    this.cur = { box, st, draw };
+    this.cur = { box, st, draw, pid };
     draw(); load();
 
     const close0 = box.close;
@@ -349,10 +379,23 @@ window.OwnerDesk = {
         ui = { ...ui, tab: "plist", openId: null, openPlace: pid }; render(); window.scrollTo(0, 0);
         return;
       }
-      if (a === "new") {
+      if (a === "new" || a === "newflash") {
         const ends = new Date(Date.now() + 30 * 864e5).toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
-        st.form = { title: "", kind: "pct", value: "10", trig: "stamp", refs: [], total: "30", days: "7", ends, terms: "" };
+        const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+        const hNow = +new Date().toLocaleString("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", hour12: false });
+        const h1 = Math.min(hNow + 1, 21), h2 = Math.min(h1 + 3, 23);
+        st.form = a === "new"
+          ? { title: "", kind: "pct", value: "10", trig: "stamp", refs: [], total: "30", days: "7", ends, terms: "" }
+          : { flash: true, title: "", kind: "pct", value: "30", trig: "here", refs: [], total: "20", day: today,
+              from: String(h1).padStart(2, "0") + ":00", to: String(h2).padStart(2, "0") + ":00", terms: "" };
         return draw();
+      }
+      if (a === "deal") return this.saveDeal(pid, draw);
+      if (a === "meet") {
+        const s = secOf(pid) || "sport";
+        box.close();
+        const ref = Meet.placeRef(s, pid); if (ref) Meet.create(ref);
+        return;
       }
       if (a === "cancel") { st.form = null; return draw(); }
       if (a === "create") return this.create(st, p, pid, draw, load);
@@ -405,6 +448,7 @@ window.OwnerDesk = {
       ${(D.recent || []).length ? `<h3 class="sub-h">${t("odRecent")}</h3><ul class="od-recent">${D.recent.map(r =>
         `<li>${Ico("check", "okmark")} <span>${esc(r.title)}</span><span class="meta">${esc(Meet.whenShort(r.at))}</span></li>`).join("")}</ul>` : ""}
       <p class="note">${t("odPrivacy")}</p>
+      <button class="btn ghost" data-a="meet">${Ico("users")} ${t("odMeet")}</button>
       <button class="btn ghost" data-a="info">${Ico("edit")} ${t("odEditInfo")}</button>`;
   },
 
@@ -415,17 +459,42 @@ window.OwnerDesk = {
     const cs = D.coupons || [];
     const stName = c => c.status === "hidden" ? "hidden" : c.status === "paused" ? "paused" : c.active ? "active" : "ended";
     return `<div class="od-explain"><img src="img/ui/coupon.webp" alt="" data-fb><p>${t("odCpExplain")}</p></div>
-      <button class="btn" data-a="new">${Ico("plus")} ${t("odNew")}</button>
+      <div class="od-newrow"><button class="btn" data-a="new">${Ico("plus")} ${t("odNew")}</button>
+        <button class="btn flash" data-a="newflash">${Ico("fire")} ${t("odNewFlash")}</button></div>
       ${cs.length ? cs.map(c => { const s = stName(c); return `<div class="cp-item od-cp ${s}">
-        <div class="cp-head"><span class="cp-val">${esc(Coupon.valueShort(c))}</span><b>${esc(c.title)}</b><span class="tag od-st-${s}">${t("odSt_" + s)}</span></div>
+        <div class="cp-head"><span class="cp-val">${esc(Coupon.valueShort(c))}</span>${c.flash ? Ico("fire", "flashico") : ""}<b>${esc(c.title)}</b><span class="tag od-st-${s}">${t("odSt_" + s)}</span></div>
         <p class="meta">${esc(Coupon.howText(c))}</p>
         <div class="od-prog"><i style="width:${Math.round(c.issued / c.total * 100)}%"></i></div>
-        <p class="meta">${t("odProg", { i: c.issued, n: c.total, u: c.used })} · ${t("odTill", { d: cpDay(new Date(c.ends_at) - 1) })}</p>
+        <p class="meta">${t("odProg", { i: c.issued, n: c.total, u: c.used })} · ${c.flash ? esc(Coupon.span(c)) : t("odTill", { d: cpDay(new Date(c.ends_at) - 1) })}</p>
         ${s === "active" || s === "paused" ? `<div class="row">
           <button class="btn ghost" data-a="${s === "active" ? "pause" : "resume"}" data-id="${esc(c.id)}">${t(s === "active" ? "odPause" : "odResume")}</button>
           <button class="btn ghost" data-a="end" data-id="${esc(c.id)}">${t("odEnd")}</button></div>` : ""}
         ${s === "hidden" ? `<p class="meta warn">${t("odHiddenNote")}</p>` : ""}
-      </div>`; }).join("") : `<p class="meta">${t("odNoCoupons")}</p>`}`;
+      </div>`; }).join("") : `<p class="meta">${t("odNoCoupons")}</p>`}
+      ${this.dealCard(st)}`;
+  },
+
+  // Скидка для групп из встреч 누비: видна в карточке встречи у этого места
+  dealCard(st) {
+    const i = Owner.get(this.cur && this.cur.pid) || {};
+    return `<div class="card soft od-deal"><h3>${Ico("users")} ${t("odDealH")}</h3>
+      <p class="meta">${t("odDealText")}</p>
+      <div class="od-two">
+        <label>${t("odDealMin")}<input id="od-gmin" type="number" inputmode="numeric" min="2" max="30" value="${esc(i.group_min || 4)}"></label>
+        <label>${t("odDealWhat")}<input id="od-gdeal" maxlength="80" value="${esc(i.group_deal || "")}" placeholder="${esc(t("odDealPh"))}"></label>
+      </div>
+      <button class="btn ghost" data-a="deal">${t("save")}</button>
+      ${i.group_deal ? `<p class="meta">${t("odDealOn")}</p>` : ""}</div>`;
+  },
+  async saveDeal(pid, draw) {
+    const box = this.cur && this.cur.box; if (!box) return;
+    const min = +box.querySelector("#od-gmin").value, txt = box.querySelector("#od-gdeal").value.trim();
+    if (txt && (!min || min < 2 || min > 30)) return toast(t("odDealBad"), true);
+    try {
+      const row = await Server.savePlaceInfo(pid, { group_min: txt ? min : null, group_deal: txt || null });
+      if (row) Owner.info[pid] = row;
+      toast(t("toastSaved")); draw();
+    } catch (e) { toast(t("errServer"), true); }
   },
 
   // Форма нового купона
@@ -444,6 +513,27 @@ window.OwnerDesk = {
           ${Ico(f.refs.includes(c.id) ? "check" : "target")}<span>${esc(tr(c.name))}</span></button>`).join("")}</div>`;
     }
     const preview = { title: f.title || t("odTitlePh"), kind: f.kind, value: +f.value || 0, place_name: p ? p.name : "" };
+    const kinds = `<span class="od-lbl">${t("odKind")}</span>
+      <div class="filters">${chip("data-kind-c", "pct", t("odKind_pct"))}${chip("data-kind-c", "won", t("odKind_won"))}${chip("data-kind-c", "gift", t("odKind_gift"))}</div>
+      ${f.kind !== "gift" ? `<label>${t(f.kind === "pct" ? "odValuePct" : "odValueWon")}<input id="cf-value" type="number" inputmode="numeric"
+          min="${f.kind === "pct" ? 5 : 500}" max="${f.kind === "pct" ? 90 : 1000000}" step="${f.kind === "pct" ? 5 : 500}" value="${esc(f.value)}"></label>`
+        : `<p class="meta">${t("odGiftHint")}</p>`}`;
+    if (f.flash) return `<div class="od-form">
+      <div class="od-explain flash"><span class="od-fire">${Ico("fire")}</span><p>${t("odFlashText")}</p></div>
+      <label>${t("odTitle")}<input id="cf-title" maxlength="60" value="${esc(f.title)}" placeholder="${esc(t("odFlashPh"))}"></label>
+      ${kinds}
+      <label>${t("odFlashDay")}<input id="cf-day" type="date" value="${esc(f.day)}"></label>
+      <div class="od-two">
+        <label>${t("odFlashFrom")}<input id="cf-from" type="time" step="900" value="${esc(f.from)}"></label>
+        <label>${t("odFlashTo")}<input id="cf-to" type="time" step="900" value="${esc(f.to)}"></label>
+      </div>
+      <label>${t("odTotal")}<input id="cf-total" type="number" inputmode="numeric" min="1" max="1000" value="${esc(f.total)}"></label>
+      <label>${t("odTerms")}<textarea id="cf-terms" maxlength="300" rows="2" placeholder="${esc(t("odTermsPh"))}">${esc(f.terms)}</textarea></label>
+      <span class="od-lbl">${t("odPreview")}</span>
+      <div class="cp-list od-preview">${Coupon.row(preview, esc(preview.place_name) + " · " + t("cpTill", { t: f.to }), "disabled")}</div>
+      <p class="note">${t("odRules")}</p>
+      <button class="link" data-a="cancel">${t("cancel")}</button>
+    </div>`;
     return `<div class="od-form">
       <label>${t("odTitle")}<input id="cf-title" maxlength="60" value="${esc(f.title)}" placeholder="${esc(t("odTitlePh"))}"></label>
       <span class="od-lbl">${t("odKind")}</span>
@@ -472,16 +562,21 @@ window.OwnerDesk = {
     const box = this.cur && this.cur.box; if (!box) return;
     const v = id => (box.querySelector("#" + id) || {}).value || "";
     const f = st.form;
-    f.title = v("cf-title").trim(); f.terms = v("cf-terms").trim(); f.total = v("cf-total"); f.days = v("cf-days"); f.ends = v("cf-ends");
+    f.title = v("cf-title").trim(); f.terms = v("cf-terms").trim(); f.total = v("cf-total");
+    if (f.flash) { f.day = v("cf-day"); f.from = v("cf-from"); f.to = v("cf-to"); } else { f.days = v("cf-days"); f.ends = v("cf-ends"); }
     if (f.kind !== "gift") f.value = v("cf-value");
     if (!p || p.lat == null) return toast(t("odNoCoords"), true);
     if (f.title.length < 3) return toast(t("odErr_bad_title"), true);
     if ((f.trig === "stamp" || f.trig === "challenge") && !f.refs.length) return toast(t("odNeedRefs"), true);
+    // время горящей акции — по Корее
+    const at = hm => f.day && hm ? `${f.day}T${hm}:00+09:00` : null;
+    if (f.flash && (!at(f.from) || !at(f.to) || new Date(at(f.to)) <= new Date(at(f.from)))) return toast(t("odErr_bad_flash"), true);
     st.busy = true; draw();
     try {
       const r = await Server.couponCreate({ place: pid, place_name: p.name, sec: secOf(pid), title: f.title, kind: f.kind,
         value: f.kind === "gift" ? null : +f.value, terms: f.terms, trig: f.trig, refs: f.refs,
-        lat: p.lat, lng: p.lng, total: +f.total, valid_days: +f.days, ends: f.ends });
+        lat: p.lat, lng: p.lng, total: +f.total, valid_days: f.flash ? 1 : +f.days, ends: f.ends,
+        flash: !!f.flash, from: at(f.from), to: at(f.to) });
       st.busy = false;
       if (!r || !r.ok) { draw(); return toast(this.err(r), true); }
       st.form = null; toast(t("odCreated"), true);

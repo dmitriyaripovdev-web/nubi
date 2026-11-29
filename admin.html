@@ -55,6 +55,32 @@
   .artrow .btn{width:auto;margin:0;padding:10px 14px;font-size:14px}
   .artprev{width:96px;height:72px;object-fit:cover;border-radius:10px}
   .center{text-align:center;padding:40px 10px}
+  /* Отчёт для мэрии */
+  .rp-ctrl{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .rp-ctrl select,.rp-ctrl input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+  .rp-ctrl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .rp-dates{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+  .rp-dates .btn{width:auto;margin:0}
+  .rp-head h2{margin:0 0 4px}
+  .rp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rp-kpis small{color:var(--muted)}
+  .rp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rp-bars{height:90px}
+  .rp-table{width:100%;border-collapse:collapse;font-size:14px}
+  .rp-table th,.rp-table td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  .rp-table td:nth-child(n+3),.rp-table th:nth-child(n+3){text-align:right}
+  .rp-note{margin-top:16px}
+  @media (max-width:520px){.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-two{grid-template-columns:1fr}}
+  /* Печать / PDF: только сам отчёт, светлый фон */
+  @media print{
+    body{background:#fff !important;color:#000}
+    .adm-top,.adm-tabs,.no-print,#body ~ p,.toast{display:none !important}
+    .app{max-width:none;padding:0}
+    .card,.kpi{break-inside:avoid;border-color:#ccc}
+    .rp-kpis{grid-template-columns:repeat(3,1fr)}
+    .rp-two{grid-template-columns:1fr 1fr}
+    .bars div{background:#2E4A7A !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -68,5 +94,6 @@
 <script src="js/vendor/supabase-2.117.3.js"></script>
 <script src="js/server.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/admin-report.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Service worker: делает приложение устанавливаемым и позволяет открывать его без интернета.
 // Стратегия «сначала сеть»: если интернет есть — всегда берём свежие файлы (обновления видны сразу),
 // если нет — показываем сохранённую копию.
-const CACHE = "nubi-v57";
+const CACHE = "nubi-v58";
 
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
@@ -27,4 +27,31 @@ self.addEventListener("fetch", e => {
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: req.url.includes("/data/") }))
   );
+});
+
+// ---------- Уведомления ----------
+// Сервер присылает {title, body, url, tag}. Одинаковый tag заменяет прошлое уведомление
+// (например, несколько сообщений одного чата — одно уведомление со свежим текстом).
+self.addEventListener("push", e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "누비", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "누비", {
+    body: d.body || "",
+    icon: "icons/icon-192.png",
+    badge: "icons/icon-192.png",
+    tag: d.tag || "nubi",
+    renotify: true,
+    data: { url: d.url || "./" }
+  }));
+});
+
+// Нажали на уведомление: открываем 누비 на нужном экране (или переводим туда уже открытое окно)
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    const w = list.find(c => c.url.startsWith(self.registration.scope));
+    if (w) return w.navigate(url).then(c => (c || w).focus()).catch(() => self.clients.openWindow(url));
+    return self.clients.openWindow(url);
+  }));
 });

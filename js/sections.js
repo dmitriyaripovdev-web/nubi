@@ -71,6 +71,11 @@ function placesView() {
     chips = `<div class="filters">${["all", "r", "s", "i"].map(k =>
       `<button class="chip" data-ftype="${k}" aria-pressed="${ui.ftype === k}">${k === "all" ? t("all") : esc(I18N[lang].fishTypes[k])}</button>`).join("")}</div>`;
   }
+  // Фильтр «со скидкой»: показываем, только если в разделе есть места с акциями
+  const dealIds = Coupon.placeIds();
+  const hasDeals = list.some(p => dealIds.has(p.id));
+  if (ui.dealOnly && hasDeals) list = list.filter(p => dealIds.has(p.id));
+  const dealChip = hasDeals ? `<div class="filters"><button class="chip deal" data-dealonly aria-pressed="${!!ui.dealOnly}">${Ico("gift")} ${t("dealOnly")}</button></div>` : "";
   // Сортировка: если знаем, где человек, — ближние сверху; иначе сначала места с точкой на карте и бронью
   if (Geo.last) list.sort((a, b) => (placeDist(a) ?? 1e9) - (placeDist(b) ?? 1e9));
   else list.sort((a, b) => (b.lat != null) - (a.lat != null) || (b.book ? 1 : 0) - (a.book ? 1 : 0));
@@ -78,8 +83,10 @@ function placesView() {
   return topBar() + secTop(s) + Meet.banner() + `
   <div class="msg">${t(s === "camp" ? "campNote" : "srcNote")}</div>
   <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}</div>
+  ${Coupon.flashBanner(s)}
   ${areaChips}
   ${chips}
+  ${dealChip}
   <div class="list">${list.length ? list.map(placeItem).join("") : `<p class="meta">${t("noneHere")}</p>`}</div>`;
 }
 
@@ -95,7 +102,7 @@ function placeItem(p) {
   } else { icon = "⛺"; meta = p.guests != null ? t("guests", { n: num(p.guests) }) : t("campReg"); } // нет числа гостей — частный кемпинг из реестра
   return `<button class="item" data-place="${esc(p.id)}">
     <span class="kthumb ${sec}"><img src="${placeArt(p)}-thumb.webp" alt="" loading="lazy" data-fb><em>${icon}</em></span>
-    <div><h3>${esc(p.name)}${p.book ? `<span class="book-tag">${t("bookTag")}</span>` : ""}${p.priv ? `<span class="book-tag priv">${t("privTag")}</span>` : ""}${Owner.tags(p)}</h3>
+    <div><h3>${esc(p.name)}${p.book ? `<span class="book-tag">${t("bookTag")}</span>` : ""}${p.priv ? `<span class="book-tag priv">${t("privTag")}</span>` : ""}${Owner.tags(p)}${Coupon.tag(p)}</h3>
       <div class="meta">${esc(meta)}</div>
       <div class="meta">${esc(p.addr)}</div>
       ${d != null ? `<div class="dist">${t("distAway", { d: Geo.format(d, lang) })}</div>` : p.lat == null ? `<div class="meta faint">${t("noMapPin")}</div>` : ""}
@@ -130,6 +137,7 @@ function placeView(p) {
     ${rows.join("")}
     ${Owner.block(p)}
     ${Coupon.placeBlock(p)}
+    ${Push.followBtn(p) ? `<div class="card soft follow-card">${Push.followBtn(p)}</div>` : ""}
     <div class="place info">${info.join("")}</div>
     <div class="links">
       <a href="${kakaoLink(p)}" target="_blank" rel="noopener" data-hit="${esc(p.id)}|route">${t("kakao")}</a>

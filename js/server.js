@@ -101,6 +101,14 @@ window.Server = {
   },
 
   // Отметиться на месте. Ответ сервера: {ok, reason, pts_collection, pts_hikes, walked, bonuses...}
+  // Первая из двух точек GPS для печати (сервер сам засекает время)
+  async checkinBegin(placeId, pos) {
+    const { data, error } = await this.db.rpc("checkin_begin",
+      { p_place: placeId, p_lat: pos.lat, p_lng: pos.lng, p_acc: pos.acc });
+    if (error) throw error.message;
+    return data;
+  },
+
   async checkin(placeId, pos) {
     const { data, error } = await this.db.rpc("checkin",
       { p_place: placeId, p_lat: pos.lat, p_lng: pos.lng, p_acc: pos.acc });

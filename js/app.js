@@ -242,17 +242,25 @@ async function tryCheckin(id) {
   }
 
   try {
-    const r = await Server.checkin(id, here);
+    // Две точки GPS с паузой: печать ставится только пешком, не из машины или автобуса
+    const b = await Server.checkinBegin(id, here);
+    if (b && b.ok) {
+      for (let s = b.wait || 6; s > 0; s--) { ui.checkMsg = { text: t("holdStill", { s }) }; render(); await new Promise(ok => setTimeout(ok, 1000)); }
+      try { here = await Geo.locate(true); } catch (e) {}
+    }
+    const r = b && b.ok ? await Server.checkin(id, here) : b;
     ui.checking = false;
-    if (!r.ok) {
+    if (!r || !r.ok) {
       ui.checkMsg = { err: true, text: ({
         too_far: t("tooFar", { d: Geo.format(r.dist, lang), r: r.radius }),
         low_accuracy: t("errAcc", { a: r.acc }),
         already_today: t("errAlready"),
         teleport: t("errTeleport"),
         no_coords: t("noCoords"),
-        day_limit: t("errDayLimit")
-      })[r.reason] || t("errServer") };
+        day_limit: t("errDayLimit"),
+        moving: t("errMoving"),
+        need_begin: t("errNeedBegin")
+      })[r && r.reason] || t("errServer") };
       return render();
     }
     stampLocal(id, { server: true });
@@ -674,6 +682,7 @@ function meView() {
   </div>
   ${OwnerDesk.meBlock()}
   ${Coupon.meBlock()}
+  ${Push.meCard()}
 
   <h3 class="sub-h">${t("rankH")}</h3>
   ${boardView()}
@@ -801,6 +810,7 @@ document.addEventListener("click", async e => {
   else if (d.placemap) { ui.mapFocus = d.placemap; go("pmap"); }
   else if (d.kind) { ui.kind = d.kind; render(); }
   else if (b.hasAttribute("data-bookonly")) { ui.bookOnly = !ui.bookOnly; render(); }
+  else if (b.hasAttribute("data-dealonly")) { ui.dealOnly = !ui.dealOnly; render(); }
   else if (d.ftype) { ui.ftype = d.ftype; render(); }
   else if (b.hasAttribute("data-near")) {
     b.disabled = true; b.textContent = t("locating");
@@ -890,6 +900,7 @@ document.addEventListener("click", async e => {
   else if (Wish.handles(d)) await Wish.click(b);
   // --- Владельцы мест ---
   else if (Coupon.handles(d)) await Coupon.click(b);
+  else if (Push.handles(d)) await Push.click(b);
   else if (OwnerDesk.handles(d)) OwnerDesk.click(b);
   else if (Owner.handles(d)) await Owner.click(b);
   // --- Поделиться фотокарточкой ---
@@ -1144,8 +1155,16 @@ async function boot() {
   }
   render();
   // Мои встречи (для баннера и непрочитанных) и ссылка на встречу вида ?m=<id>
-  const meetDeep = new URLSearchParams(location.search).get("m");
-  if (meetDeep) history.replaceState(null, "", location.pathname);
+  const qs = new URLSearchParams(location.search);
+  const meetDeep = qs.get("m");
+  if (meetDeep || qs.get("cpn") || qs.get("pl")) history.replaceState(null, "", location.pathname);
+  // Из уведомления: «купон скоро сгорит» → мои купоны; «новая акция» → страница заведения
+  if (profile && qs.get("cpn")) go("me");
+  if (profile && qs.get("pl")) {
+    const [la, ln] = (qs.get("ll") || "").split(",").map(Number);
+    Coupon.gotoPlace({ place_id: qs.get("pl"), place_sec: ["sport", "fish", "camp"].includes(qs.get("s")) ? qs.get("s") : "sport", lat: la, lng: ln });
+  }
+  if (profile && srv.ready) Push.refresh();
   if (profile && srv.ready) {
     Meet.loadMine().then(() => render());
     if (meetDeep && /^[0-9a-f-]{36}$/.test(meetDeep)) Meet.open(meetDeep);

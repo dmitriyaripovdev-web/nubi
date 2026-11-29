@@ -854,3 +854,37 @@ body.noscroll{overflow:hidden}
 .od-res.ok{background:color-mix(in srgb,var(--ok) 14%,var(--surface))}.od-res.ok .ico{color:var(--ok)}
 .od-res.err{background:color-mix(in srgb,var(--seal) 12%,var(--surface))}.od-res.err .ico{color:var(--seal)}
 @media (prefers-reduced-motion: reduce){.cp-gotimg,.cp-dot{animation:none}}
+
+/* ============================================================
+   ГОРЯЩИЕ АКЦИИ, ВСТРЕЧИ ОТ ЗАВЕДЕНИЯ, УВЕДОМЛЕНИЯ
+   Горящая акция — единственное «тёплое» пятно: охра-киноварь, как огонь в фонаре.
+   ============================================================ */
+.book-tag.flash-tag{display:inline-flex;align-items:center;gap:3px;background:#B8352B;color:#fff;border-color:#B8352B}
+.book-tag.flash-tag .ico{width:13px;height:13px}
+.book-tag.deal-tag{background:color-mix(in srgb,var(--seal) 10%,var(--surface));color:var(--seal);border-color:color-mix(in srgb,var(--seal) 35%,transparent)}
+.book-tag.venue{background:color-mix(in srgb,var(--pine) 14%,var(--surface));color:var(--pine);border-color:color-mix(in srgb,var(--pine) 40%,transparent)}
+.chip.deal .ico{width:15px;height:15px;vertical-align:-3px}
+.flash-banner{margin:4px 0 12px;padding:12px;border-radius:var(--r-lg);background:color-mix(in srgb,#B8352B 9%,var(--surface));border:1px solid color-mix(in srgb,#B8352B 30%,transparent)}
+.flash-banner h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:16px;color:#B8352B}
+.flash-banner .cp-val{color:#fff;background:#B8352B;border-color:#B8352B}
+.flashico{width:16px;height:16px;color:#B8352B;flex:none}
+.od-newrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.od-newrow .btn{margin:0}
+.btn.flash{background:#B8352B;border-color:#B8352B;color:#fff}
+.od-explain.flash{background:color-mix(in srgb,#B8352B 9%,var(--surface));align-items:center}
+.od-fire{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#B8352B;color:#fff;flex:none}
+.od-fire .ico{width:24px;height:24px}
+.od-deal{margin-top:12px}
+.mdeal{color:var(--pine)}
+.mdeal .ico{width:14px;height:14px;vertical-align:-2px}
+.mdeal-card{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:var(--r-md);background:color-mix(in srgb,var(--pine) 10%,var(--surface));color:var(--ink)}
+.mdeal-card>.ico{color:var(--pine);flex:none;margin-top:2px}
+.mdeal-card span{display:flex;flex-direction:column;gap:2px}
+.push-card .btn{width:100%}
+.okline{color:var(--ok)}
+.push-nudge{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border-radius:var(--r-md);background:var(--soft);font-size:14px}
+.push-nudge>.ico{flex:none;color:var(--indigo)}
+.push-nudge span{flex:1}
+.push-nudge .btn{width:auto;margin:0;padding:8px 14px;flex:none}
+.follow-card .btn{width:100%;margin:0}
+.follow-card .meta{margin:8px 0 0}
