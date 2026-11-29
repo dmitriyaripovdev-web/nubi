@@ -888,3 +888,47 @@ body.noscroll{overflow:hidden}
 .push-nudge .btn{width:auto;margin:0;padding:8px 14px;flex:none}
 .follow-card .btn{width:100%;margin:0}
 .follow-card .meta{margin:8px 0 0}
+
+/* ============================================================
+   ЧТО РЯДОМ, СЛУШАТЬ, УСТАНОВКА, МОИ РАЙОНЫ, МАРШРУТЫ
+   ============================================================ */
+.nearby .nb-tabs{margin:4px 0 6px}
+.nb-body{display:flex;flex-direction:column}
+.nb-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.nb-row:last-of-type{border-bottom:0}
+.nb-thumb,.nb-ico{width:40px;height:40px;border-radius:10px;flex:none;object-fit:cover;display:grid;place-items:center;background:var(--soft);color:var(--indigo)}
+.nb-ico.emo{font-size:20px}.nb-ico.gift{color:var(--seal)}
+.nb-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.nb-txt b{font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-d{flex:none;font-size:13px;color:var(--muted)}
+.listen{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.listen.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.install-card .btn{width:100%}
+.offline-strip{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;padding:8px 12px;border-radius:var(--r-md);background:color-mix(in srgb,var(--warn-c) 14%,var(--surface));font-size:14px}
+.areas-num{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.areas-num b{font-family:var(--display);font-size:34px;color:var(--seal)}
+.areas-num span{color:var(--muted);font-size:14px}
+.areas-map{width:100%;max-width:340px;display:block;margin:0 auto}
+.areas-map path{fill:var(--soft);stroke:var(--surface);stroke-width:1.2}
+.areas-map path.on{fill:color-mix(in srgb,var(--seal) 70%,var(--surface))}
+.areas-map text{font:600 10px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.rt-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scroll-snap-type:x mandatory}
+.rt-card{flex:0 0 72%;max-width:260px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:0 0 10px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--ink);font:inherit;text-align:left;overflow:hidden;cursor:pointer}
+.rt-card b,.rt-card .meta,.rt-card .rt-prog{padding:0 12px}
+.rt-card b{font-family:var(--display);font-size:16px;line-height:1.3;margin-top:4px}
+.rt-card.on{border-color:var(--indigo)}
+.rt-img{width:100%;height:96px;object-fit:cover;display:block}
+.rt-prog{font-size:13px;color:var(--indigo);font-weight:600}
+.rt-facts{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:14px;color:var(--muted)}
+.rt-facts span{display:inline-flex;align-items:center;gap:5px}
+.rt-map{height:260px;border-radius:var(--r-lg);overflow:hidden;margin:8px 0 12px}
+.rt-pin{width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font:700 14px/28px var(--body);text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.rt-pin.got{background:var(--seal)}
+.rt-progbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.rt-progbar i{display:block;height:100%;background:var(--seal)}
+.rt-stops{list-style:none;margin:10px 0;padding:0}
+.rt-stop button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rt-n{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--indigo);color:#fff;font-weight:700}
+.rt-stop.got .rt-n{background:var(--seal)}
+.rt-leg{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-left:14px;padding:4px 0 4px 26px;border-left:2px dashed var(--line);font-size:13px;color:var(--muted)}
+.rt-leg span{display:inline-flex;align-items:center;gap:4px}

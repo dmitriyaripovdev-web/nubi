@@ -263,6 +263,7 @@ async function tryCheckin(id) {
       })[r && r.reason] || t("errServer") };
       return render();
     }
+    const newArea = Areas.before(id);   // первая печать в этом районе?
     stampLocal(id, { server: true });
     if (r.walked) { ascent = null; store.del("ascent"); }
     ui.checkMsg = null;
@@ -276,6 +277,7 @@ async function tryCheckin(id) {
       if (!profile.title) { profile.title = fresh[0].id; saveProfile(); }
       lines.push(t("toastTitle", { t: tr(fresh[fresh.length - 1].name) }));
     }
+    if (newArea) lines.push(Areas.newText(newArea));
     toast(lines.join(" · "), true);
     srv.board = null; delete srv.keeper[id]; delete Wish.walls[id];
     refreshTotals();
@@ -320,7 +322,7 @@ function langSwitch() {
     `<button data-lang="${c}" aria-pressed="${c === lang}">${s}</button>`).join("")}</div>`;
 }
 function topBar() {
-  return `<div class="bar">
+  return offlineStrip() + `<div class="bar">
     <button class="who" data-tab="me"><span class="ava">${esc(profile.nick[0].toUpperCase())}</span>
       <span class="who-txt"><b>${esc(profile.nick)}</b><span class="ttl">${esc(wornName())}</span></span></button>
     ${langSwitch()}</div>`;
@@ -372,6 +374,7 @@ function walkView() {
   if (ui.finding) return findView();
   if (ui.adding) return addView();
   if (ui.openId) return detailView(byId(ui.openId));
+  if (ui.routeId) return Routes.view(ui.routeId);
   let list = all().filter(l => ui.region === "all" || (ui.region === "wish" ? Wish.is(l.id) : l.region === ui.region));
   if (Geo.last) list = list.slice().sort((a, b) => (distTo(a) ?? 1e9) - (distTo(b) ?? 1e9));
   const next = CHALLENGES.filter(c => !progress(c).done)
@@ -384,6 +387,7 @@ function walkView() {
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   <div class="filters">${cityButton("legends", "region")}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
+  ${Routes.strip()}
   <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}<button class="link" data-find>${Ico("camera")} ${t("findBtn")}</button><button class="link" data-add>${Ico("plus")} ${t("addBtn").replace(/^\+\s*/, "")}</button></div>
   <div class="list">${list.map(l => {
     const d = distTo(l);
@@ -443,6 +447,7 @@ function detailView(l) {
     ${foreign ? `<div class="langnote">${t("origLang", { l: I18N[lang].langName[l.lang] || l.lang })}</div>` : ""}
     ${l.photoUrl ? `<img class="lphoto" src="${esc(l.photoUrl)}" alt="${esc(tr(l.name))}"><p class="note">${t("photoBy", { n: esc(l.author || "?"), d: dateFmt(l.photoTime) })}</p>`
       : l.hasPhoto ? `<img class="lphoto" id="lphoto" alt="${esc(tr(l.name))}"><p class="note">${t("photoBy", { n: esc(l.author || "?"), d: dateFmt(l.photoTime) })}</p>` : ""}
+    ${Listen.btn(l)}
     <div class="story">${body}</div>
     ${v ? `<div class="bigseal">${esc(tr(l.name))}<br>${t("sealBig")}</div>
        <p class="note">${t("visited", { d: dateFmt(v.t) })}${v.test ? ` <span class="testtag">${t("testStamp")}</span>` : ""}${v.offline ? ` <span class="testtag">${t("offlineTag")}</span>` : ""}</p>
@@ -462,6 +467,7 @@ function detailView(l) {
           : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>${Ico("route")} ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
       </div>` : ""}
     ${Wish.card(l)}
+    ${Nearby.block(l)}
     ${!pending && !l.user ? Meet.placeBlock("walk", l.id) : ""}
     ${!pending ? Issue.block(l) : ""}
     ${l.user && !l.mine && l.status === "approved" && srv.ready ? `<p class="note"><button class="link" data-lgreport="${esc(l.id)}">${Ico("flag")} ${t("reportBtn")}</button></p>` : ""}
@@ -597,6 +603,7 @@ function initMap() {
   const center = fp ? [fp.lat, fp.lng] : Geo.last ? [Geo.last.lat, Geo.last.lng] : [37.21, 126.99];
   baseMap(center, fp ? 15 : 10);
   drawMarkers(focus ? focus.id : null);
+  Areas.draw(map);   // свои районы — лёгкой заливкой
   if (Geo.last) drawMe();
   ui.mapFocus = null;
 }
@@ -680,9 +687,11 @@ function meView() {
       <div><b>${srv.totals ? srv.totals.hikes_month : "—"}</b><span>${t("stHikes")}</span></div>
     </div>
   </div>
+  ${Areas.card()}
   ${OwnerDesk.meBlock()}
   ${Coupon.meBlock()}
   ${Push.meCard()}
+  ${Install.card()}
 
   <h3 class="sub-h">${t("rankH")}</h3>
   ${boardView()}
@@ -747,6 +756,7 @@ const moreView = () => sectionsView();
 // ===== Отрисовка =====
 function render() {
   document.documentElement.lang = lang;
+  if (Listen.on && (ui.openId !== Listen.on || ui.tab !== "walk")) Listen.stop();   // ушли со страницы — замолкаем
   if (map) { map.remove(); map = null; drawMe.m = null; }
   const nav = document.getElementById("nav");
   if (!profile) { nav.hidden = true; app.innerHTML = welcomeView(); return; }
@@ -758,6 +768,7 @@ function render() {
   app.innerHTML = (views[ui.tab] || views.more)() + citySheet();
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
   if (ui.tab === "map") initMap();
+  if (ui.tab === "walk" && ui.routeId && !ui.openId && !ui.adding && !ui.finding) Routes.initMap(ui.routeId);
   if (ui.tab === "pmap") initPlacesMap();
   document.querySelectorAll("[data-fimg]").forEach(im => Photos.get(im.dataset.fimg).then(src => { if (src) im.src = src; }));
   const big = document.getElementById("fbig");
@@ -776,7 +787,7 @@ function render() {
   }
 }
 function go(tab) {
-  ui = { ...ui, tab, openId: null, openPlace: null, adding: false, finding: false, viewFind: null, editing: false, confirmReset: false, checkMsg: null };
+  ui = { ...ui, tab, openId: null, openPlace: null, routeId: null, adding: false, finding: false, viewFind: null, editing: false, confirmReset: false, checkMsg: null };
   if (tab === "me") { srv.board = null; refreshTotals(); }
   render(); window.scrollTo(0, 0);
 }
@@ -901,6 +912,10 @@ document.addEventListener("click", async e => {
   // --- Владельцы мест ---
   else if (Coupon.handles(d)) await Coupon.click(b);
   else if (Push.handles(d)) await Push.click(b);
+  else if (Nearby.handles(d)) await Nearby.click(b);
+  else if (Routes.handles(d, b)) Routes.click(b);
+  else if (d.listen) Listen.toggle(d.listen);
+  else if (b.hasAttribute("data-install")) Install.go();
   else if (OwnerDesk.handles(d)) OwnerDesk.click(b);
   else if (Owner.handles(d)) await Owner.click(b);
   // --- Поделиться фотокарточкой ---
@@ -999,6 +1014,10 @@ document.addEventListener("submit", async e => {
     if (got.length) profile.title = got[got.length - 1].id;
     store.set("profile", profile);
     if (srv.ready) { await loadServerData(); refreshTotals(); }
+    // Пришли по ссылке на место (со страницы поиска или от друга) — после знакомства сразу открываем его
+    const pend = store.get("deepL", null);
+    if (pend) { store.del("deepL"); await Data.loadMany([Data.areaOf(pend)].filter(Boolean)).catch(() => {});
+      if (byId(pend)) { ui = { ...ui, tab: "walk", openId: pend }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } } }
     render(); return;
   }
 
@@ -1059,6 +1078,9 @@ document.addEventListener("submit", async e => {
 
 // ===== Загрузка данных с сервера =====
 async function loadServerData() {
+  TextFix.load();   // исправления текстов мест из админки
+  // «Был в приложении сегодня» — для цифр удержания (раз в день, без подробностей)
+  try { const d = kstDay(Date.now()); if (store.get("touchDay", "") !== d) { const r = await Server.db.rpc("touch_day"); if (!r.error) store.set("touchDay", d); } } catch (e) {}
   // Координаты и сложность мест
   try { for (const p of await Server.places()) srv.places[p.id] = p; } catch (e) {}
   // Мои печати с сервера (тестовые и офлайн-печати с телефона остаются как есть)
@@ -1152,6 +1174,7 @@ async function boot() {
   if (deep) {
     history.replaceState(null, "", location.pathname);
     if (profile && byId(deep)) { ui = { ...ui, tab: "walk", openId: deep }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } }
+    else if (!profile) store.set("deepL", deep);
   }
   render();
   // Мои встречи (для баннера и непрочитанных) и ссылка на встречу вида ?m=<id>

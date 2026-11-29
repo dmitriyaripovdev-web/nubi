@@ -591,3 +591,26 @@ Object.assign(I18N.en, {
   followHint:"We'll tell you when a new offer appears here.",
   followOnOk:"Following", followOffOk:"Unfollowed"
 });
+
+// Nearby, listen, install, my areas, routes
+Object.assign(I18N.en, {
+  nbH:"Nearby", nbTab_legends:"Stories", nbTab_food:"Food & coffee", nbTab_places:"Sport & leisure", nbTab_meet:"Meetups",
+  nbNone:"Nothing found within 3 km.", nbVisited:"visited", nbNoMeet:"No meetups nearby yet.",
+  nbFoodErr:"Couldn't load cafés nearby. Check your connection.",
+  nbFoodNote:"Restaurants and cafés from Kakao Map. 🎁 — 누비 partners with a coupon.",
+  listen:"Listen to the legend", listenStop:"Stop",
+  instH:"Install 누비", instText:"Add 누비 to your home screen — it opens faster, without the browser, and can send notifications.",
+  instIos:"On iPhone: tap Share at the bottom of Safari → Add to Home Screen, then open 누비 from the icon.",
+  instBtn:"Install",
+  offNet:"No internet — showing what's saved on your phone.",
+  areasH:"My areas", areasOf:"of {n} Gyeonggi cities and counties",
+  areasHint:"Areas where you have a stamp are coloured.", areasEmpty:"Get your first stamp and the area lights up on the map.",
+  areaOpened:"You opened {r}! ({n} of {m})",
+  rtH:"Half-day routes", rtStops:"{n} {n:stop|stops}", rtDur:"{h} h {m} min",
+  rtProg:"{a} of {b} done", rtDone:"Route complete! 🎉",
+  rtStart:"Start route", rtStop:"End route", rtStarted:"Route started — stamp the places in order or as you like.",
+  rtKakaoWalk:"Walk in Kakao Map",
+  rtFoodHint:"For food nearby, open any stop and its “Nearby” tab.",
+  rtNote:"Length is approximate; trails may be longer. Only stamps after “Start route” count.",
+  km:"km", min:"min"
+});

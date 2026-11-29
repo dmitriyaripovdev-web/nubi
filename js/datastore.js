@@ -93,7 +93,7 @@ window.Data = {
 
   addLegends(list) {
     const have = new Set(LEGENDS.map(l => l.id));
-    for (const l of list) if (l && l.id && !have.has(l.id)) LEGENDS.push(l);
+    for (const l of list) if (l && l.id && !have.has(l.id)) { if (window.TextFix) TextFix.patch(l); LEGENDS.push(l); }
   },
 
   // Строки мест → удобные объекты (формат строк описан в nubi-tools/README)

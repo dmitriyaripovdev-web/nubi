@@ -591,3 +591,26 @@ Object.assign(I18N.ko, {
   followHint:"이곳에 새 혜택이 생기면 알려 드려요.",
   followOnOk:"구독했습니다", followOffOk:"구독을 취소했습니다"
 });
+
+// 근처, 듣기, 설치, 내 지역, 코스
+Object.assign(I18N.ko, {
+  nbH:"근처에 있는 곳", nbTab_legends:"이야기 장소", nbTab_food:"맛집·카페", nbTab_places:"운동·여가", nbTab_meet:"모임",
+  nbNone:"3km 안에 찾지 못했어요.", nbVisited:"가 봤어요", nbNoMeet:"근처에 아직 모임이 없어요.",
+  nbFoodErr:"근처 카페를 불러오지 못했어요. 인터넷을 확인해 주세요.",
+  nbFoodNote:"식당·카페 정보는 카카오맵 기준입니다. 🎁 — 쿠폰이 있는 누비 제휴 가게.",
+  listen:"전설 듣기", listenStop:"멈추기",
+  instH:"누비 설치하기", instText:"누비를 휴대폰 홈 화면에 추가하면 브라우저 없이 더 빨리 열리고 알림도 받을 수 있어요.",
+  instIos:"아이폰: Safari 아래 ‘공유’ → ‘홈 화면에 추가’를 누르고, 이후에는 아이콘으로 누비를 열어 주세요.",
+  instBtn:"설치",
+  offNet:"인터넷이 없어요 — 휴대폰에 저장된 내용만 보여 드려요.",
+  areasH:"내가 가 본 지역", areasOf:"경기도 {n}개 시·군 중",
+  areasHint:"도장을 찍은 지역이 색칠돼요.", areasEmpty:"첫 도장을 찍으면 지도에 지역이 색칠돼요.",
+  areaOpened:"{r} 지역을 열었어요! ({m}곳 중 {n}곳)",
+  rtH:"반나절 산책 코스", rtStops:"{n}곳", rtDur:"{h}시간 {m}분",
+  rtProg:"{b}곳 중 {a}곳 완료", rtDone:"코스 완주! 🎉",
+  rtStart:"코스 시작", rtStop:"코스 끝내기", rtStarted:"코스를 시작했어요. 순서대로, 또는 편한 대로 도장을 찍어 보세요.",
+  rtKakaoWalk:"카카오맵 도보 길찾기",
+  rtFoodHint:"근처 식당은 장소를 열고 ‘근처에 있는 곳’에서 볼 수 있어요.",
+  rtNote:"거리는 대략이며 실제 길은 더 길 수 있어요. ‘코스 시작’ 이후의 도장만 셉니다.",
+  km:"km", min:"분"
+});
