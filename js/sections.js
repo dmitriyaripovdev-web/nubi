@@ -101,7 +101,8 @@ function placeItem(p) {
     meta = KIND_ORDER.filter(k => p.kinds[k]).map(k => kindName(k) + (p.kinds[k] > 1 ? " " + p.kinds[k] : "")).join(" · ");
   } else if (sec === "fish") {
     icon = "🎣";
-    meta = `${I18N[lang].fishTypes[p.type]} · ${p.fish} · ${t("feeV", { p: num(p.fee) })}`;
+    // рыба и цена есть не у всех (частные места из Kakao без реестра) — пустое не показываем
+    meta = [I18N[lang].fishTypes[p.type], p.fish, p.fee ? t("feeV", { p: num(p.fee) }) : ""].filter(Boolean).join(" · ");
   } else { icon = "⛺"; meta = p.guests != null ? t("guests", { n: num(p.guests) }) : t("campReg"); } // нет числа гостей — частный кемпинг из реестра
   return `<button class="item" data-place="${esc(p.id)}">
     <span class="kthumb ${sec}" title="${esc(icon)}">${KIcon.svg(placeIconKey(p))}</span>
@@ -125,8 +126,8 @@ function placeView(p) {
   }
   const info = [`<div><span class="meta">${t("where")}</span><br>${esc(p.addr)}</div>`];
   if (sec === "fish") info.push(
-    `<div><span class="meta">${t("fishLbl")}</span><br>${esc(p.fish)} · ${esc(I18N[lang].fishTypes[p.type])}</div>`,
-    `<div><span class="meta">${t("feeLbl")}</span><br>${t("feeV", { p: num(p.fee) })}${p.cap ? " · " + t("capV", { n: p.cap }) : ""}</div>`, // мест: 0 — нет данных
+    `<div><span class="meta">${t("fishLbl")}</span><br>${[esc(p.fish), esc(I18N[lang].fishTypes[p.type])].filter(Boolean).join(" · ")}</div>`,
+    p.fee ? `<div><span class="meta">${t("feeLbl")}</span><br>${t("feeV", { p: num(p.fee) })}${p.cap ? " · " + t("capV", { n: p.cap }) : ""}</div>` : "", // цена 0 — нет данных
     p.near ? `<div><span class="meta">${t("nearLbl")}</span><br>${esc(p.near)}</div>` : "");
   if (sec === "camp" && p.guests != null) info.push(`<div><span class="meta">${t("guestsLbl")}</span><br>${t("guests", { n: num(p.guests) })}</div>`);
   if (p.off) info.push(`<div><span class="meta">${t("offLbl")}</span><br>${esc(I18N[lang].off[p.off] || p.off)}</div>`);

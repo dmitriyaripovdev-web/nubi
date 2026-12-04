@@ -52,7 +52,19 @@ window.ROUTES = [
     desc: { ko: "쌀로 말을 씻긴 독산성에서 숲길을 내려와 금암동 고인돌공원까지 — 경기옛길 독산성길 구간입니다.", ru: "От крепости Токсан, где «мыли коня рисом», лесом вниз к парку дольменов Кымам — часть старой тропы Токсансон.", en: "From Doksan fortress, where the horse was 'washed' with rice, down through the woods to the Geumam dolmens." } },
   { id: "r_os_town", region: "os", stops: ["os_gwollisa", "os_omijang", "os_pilbongsan"],
     name: { ko: "궐리사에서 필봉산까지", ru: "От Квольриса к Пхильбонсану", en: "From Gwollisa to Pilbongsan" },
-    desc: { ko: "공자를 모신 궐리사의 은행나무, 오미장의 옛 장터, 정조가 이름 지은 붓 봉우리.", ru: "Гинкго святилища Конфуция, старый рынок Оми и «вершина-кисть», названная Чонджо.", en: "Gwollisa's ginkgo, the old Omi market and the brush peak Jeongjo named." } }
+    desc: { ko: "공자를 모신 궐리사의 은행나무, 오미장의 옛 장터, 정조가 이름 지은 붓 봉우리.", ru: "Гинкго святилища Конфуция, старый рынок Оми и «вершина-кисть», названная Чонджо.", en: "Gwollisa's ginkgo, the old Omi market and the brush peak Jeongjo named." } },
+  { id: "r_sn_yeongjang", region: "sn", stops: ["sn_bongguksa", "sn_manggyeongam"],
+    name: { ko: "영장산 두 절", ru: "Два храма Ёнджансана", en: "Two Temples of Yeongjangsan" },
+    desc: { ko: "두 공주를 위해 다시 세운 봉국사에서 숲길을 올라 서울이 내려다보이는 망경암 칠성대까지.", ru: "От Понгуксы, отстроенного ради двух принцесс, лесом вверх к алтарю Семи звёзд Манкёнама с видом на Сеул.", en: "From Bongguksa, rebuilt for two princesses, up through the woods to Manggyeongam's Seven Stars terrace overlooking Seoul." } },
+  { id: "r_gp_dangsup", region: "gp", stops: ["gp_galchi", "gp_dangsup", "gp_jeong", "gp_surisa"],
+    name: { ko: "당숲길과 수리사", ru: "Дорога священной рощи и Суриса", en: "The Sacred Grove Trail to Surisa" },
+    desc: { ko: "갈대가 많던 갈치저수지에서 삼백 년 된 덕고개 당숲, 정난종 묘역을 지나 수리산의 천년 고찰까지.", ru: "От «тростникового» водохранилища Кальчхи через трёхсотлетнюю рощу Токкоге и могилы Чон Нанджона к тысячелетнему храму Сурисана.", en: "From the once-reedy Galchi Reservoir past the 300-year-old Deokgogae grove and Jeong Nan-jong's tombs to Surisan's ancient temple." } },
+  { id: "r_gp_suri", region: "gp", stops: ["gp_gwangjeong", "gp_norang", "gp_suri"],
+    name: { ko: "거북과 독수리의 산", ru: "Гора черепахи и орла", en: "Mountain of the Turtle and the Eagle" },
+    desc: { ko: "안양군 묘의 거북 받침돌에서 노랑바위가 있는 관모봉을 지나, 독수리 머리만큼 남았다는 태을봉 정상까지.", ru: "От каменной черепахи у могилы принца Анъяна мимо Квамобона с Жёлтой скалой к вершине Тхэыльбон «размером с голову орла».", en: "From the stone turtle at Prince Anyang's tomb past Gwanmobong and Norang Rock to Taeeulbong, 'the size of an eagle's head'." } },
+  { id: "r_pt_sea", region: "pt", stops: ["pt_noeul", "pt_simboksa", "pt_jamisan", "pt_sudosa"],
+    name: { ko: "서평택 바닷길", ru: "Морской путь западного Пхёнтхэка", en: "The Sea Road of West Pyeongtaek" },
+    desc: { ko: "동요 '노을'의 평택호, 바다에서 건진 심복사 부처님, 임경업 누이의 자미산성, 원효가 해골물을 마신 수도사 — 차로 도는 길입니다.", ru: "Озеро песни «Закат», Будда Симбоксы из моря, крепость сестры Им Гёнопа и Судоса, где Вонхё пил из черепа, — маршрут на машине.", en: "The lake of 'Sunset Glow', Simboksa's Buddha from the sea, the general's sister's fortress and Sudosa of Wonhyo's skull water — a driving route." } }
 ];
 
 window.Routes = {
