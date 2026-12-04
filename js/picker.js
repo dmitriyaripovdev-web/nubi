@@ -85,8 +85,9 @@ window.Pick = {
   },
 
   // Кнопка и строка выбранных фильтров над списком легенд
-  bar() {
-    const v = this.get(), keys = Object.keys(v);
+  // plain — без счётчика (в разделах спорт / рыбалка / кемпинг фильтры легенд не действуют)
+  bar(plain) {
+    const v = plain ? {} : this.get(), keys = Object.keys(v);
     return `<button class="chip pick-chip ${keys.length ? "on" : ""}" data-pick-open>${Ico("target")} ${t(keys.length ? "pkEdit" : "pkBtn")}${keys.length ? ` <b>${keys.length}</b>` : ""}</button>`;
   },
   chips() {

@@ -647,6 +647,7 @@ Object.assign(I18N.en, {
 
 // Find a place (filters)
 Object.assign(I18N.en, {
+  backExit:"Press back again to exit",
   pkBtn:"Suggest", pkEdit:"Filters", pkReset:"Reset", pkH:"Find me a place",
   pkLead:"Pick what matters right now — even one thing is fine. Filters last until the end of the day.",
   pkQ_want:"What do you feel like?", pkQ_time:"How much time?", pkQ_how:"Getting there by", pkQ_who:"Who with?", pkQ_topic:"What's the wish about?",

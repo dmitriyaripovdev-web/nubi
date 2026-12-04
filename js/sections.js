@@ -54,7 +54,7 @@ function placesView() {
   if (ui.area !== "all" && !areas.includes(ui.area) && !Data.loaded.has(ui.area)) ui.area = "all";
   if (ui.area !== "all") list = list.filter(p => placeArea(p) === ui.area);
   // Город: одна кнопка, список — в панели снизу
-  const areaChips = `<div class="filters">${cityButton(s, "area")}</div>`;
+  const areaChips = `<div class="filters">${cityButton(s, "area")}${Pick.bar(true)}</div>`;   // «Подобрать» доступен и здесь
   let chips = "";
   if (s === "sport") {
     const kinds = KIND_ORDER.filter(k => list.some(p => p.kinds[k]));

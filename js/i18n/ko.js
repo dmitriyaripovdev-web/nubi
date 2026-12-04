@@ -647,6 +647,7 @@ Object.assign(I18N.ko, {
 
 // 장소 추천받기 (필터)
 Object.assign(I18N.ko, {
+  backExit:"한 번 더 누르면 앱이 종료돼요",
   pkBtn:"추천받기", pkEdit:"추천 조건", pkReset:"초기화", pkH:"장소 추천받기",
   pkLead:"지금 중요한 것만 골라 주세요. 하나만 골라도 돼요. 조건은 오늘 하루만 유지돼요.",
   pkQ_want:"뭐 하고 싶으세요?", pkQ_time:"시간이 얼마나 있나요?", pkQ_how:"어떻게 가세요?", pkQ_who:"누구와 가세요?", pkQ_topic:"어떤 소원인가요?",

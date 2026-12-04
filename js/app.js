@@ -1196,6 +1196,7 @@ async function boot() {
   const qs = new URLSearchParams(location.search);
   const meetDeep = qs.get("m");
   if (meetDeep || qs.get("cpn") || qs.get("pl")) history.replaceState(null, "", location.pathname);
+  BackNav.arm();   // системная кнопка «назад» — по экранам приложения, а не сразу выход
   // Из уведомления: «купон скоро сгорит» → мои купоны; «новая акция» → страница заведения
   if (profile && qs.get("cpn")) go("me");
   if (profile && qs.get("pl")) {
