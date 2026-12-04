@@ -73,8 +73,15 @@ window.ROUTES = [
     desc: { ko: "한양을 그리던 임영대군 묘역에서 다섯 말이 달리는 오매기마을을 지나 정조가 쉬어 가던 사근행궁 터까지.", ru: "От гробницы принца, тосковавшего по столице, через деревню «пяти коней» Омэги к месту дворца, где отдыхал Чонджо.", en: "From the tomb of the prince who longed for the capital, through Omaegi of the five horses, to the palace site where Jeongjo rested." } },
   { id: "r_asg_juksan", region: "asg", stops: ["asg_jukju", "asg_taepyeong", "asg_gisol"],
     name: { ko: "죽산 미륵길", ru: "Дорога Мирыков Чуксана", en: "The Maitreya Road of Juksan" },
-    desc: { ko: "오누이가 쌓았다는 죽주산성에서 길손의 태평미륵, 궁예미륵과 쌍미륵까지 — 차로 도는 길입니다.", ru: "От крепости, построенной в споре брата и сестры, к Мирыку путников Тхэпхён, «Мирыку Кунъе» и двойному Мирыку — маршрут на машине.", en: "From the fortress of the sibling contest to the travellers' Taepyeong Maitreya, Gungye's Maitreya and the twin pair — a driving route." } }
+    desc: { ko: "오누이가 쌓았다는 죽주산성에서 길손의 태평미륵, 궁예미륵과 쌍미륵까지 — 차로 도는 길입니다.", ru: "От крепости, построенной в споре брата и сестры, к Мирыку путников Тхэпхён, «Мирыку Кунъе» и двойному Мирыку — маршрут на машине.", en: "From the fortress of the sibling contest to the travellers' Taepyeong Maitreya, Gungye's Maitreya and the twin pair — a driving route." } },
+  { id: "r_gm_soha", region: "gm", stops: ["gm_ori", "gm_muui"],
+    name: { ko: "소하동·일직동 두 사람의 길", ru: "Дорога двух людей: Соха-дон и Ильджик-дон", en: "The Road of Two Men: Soha-dong to Iljik-dong" },
+    desc: { ko: "임금이 집을 지어 준 청백리 이원익의 관감당에서 충무공 곁을 지킨 무의공 이순신의 묘까지 걸어갑니다.", ru: "От дома Кванкамдан честного министра Ли Вонъика пешком к гробнице Мууйгона Ли Сунсина, стоявшего рядом с адмиралом.", en: "From Gwangamdang, the honest minister Yi Won-ik's house, on foot to the tomb of Muuigong Yi Sun-sin, who stood by the admiral." } },
+  { id: "r_sh_west", region: "sh", stops: ["sh_gwangok", "sh_gunja", "sh_oido"],
+    name: { ko: "연꽃에서 바다까지", ru: "От лотосов к морю", en: "From Lotuses to the Sea" },
+    desc: { ko: "강희맹의 연꽃 연못 관곡지, 신라 마지막 왕을 모신 군자봉, 까마귀 귀 섬 오이도의 노을 — 차로 도는 길입니다.", ru: "Пруд лотосов Кан Химэна, гора Кунджабон с почитанием последнего короля Силлы и закат на «острове вороньих ушей» — маршрут на машине.", en: "Gang Hui-maeng's lotus pond, Gunjabong honouring Silla's last king and sunset at 'crow's ear' Oido — a driving route." } }
 ];
+
 window.Routes = {
   LEG: 1.3,        // пешком путь длиннее прямой
   KMH: 4,          // скорость пешком
