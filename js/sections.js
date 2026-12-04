@@ -105,7 +105,7 @@ function placeItem(p) {
     meta = [I18N[lang].fishTypes[p.type], p.fish, p.fee ? t("feeV", { p: num(p.fee) }) : ""].filter(Boolean).join(" · ");
   } else { icon = "⛺"; meta = p.guests != null ? t("guests", { n: num(p.guests) }) : t("campReg"); } // нет числа гостей — частный кемпинг из реестра
   return `<button class="item" data-place="${esc(p.id)}">
-    <span class="kthumb ${sec}" title="${esc(icon)}">${KIcon.svg(placeIconKey(p))}</span>
+    <span class="kthumb ${sec}"><img src="${p.photo || placeArt(p) + "-thumb.webp"}" alt="" loading="lazy" data-fb><span class="kb">${KIcon.svg(placeIconKey(p))}</span></span>
     <div><h3>${esc(p.name)}${p.book ? `<span class="book-tag">${t("bookTag")}</span>` : ""}${p.priv ? `<span class="book-tag priv">${t("privTag")}</span>` : ""}${Owner.tags(p)}${Coupon.tag(p)}</h3>
       <div class="meta">${esc(meta)}</div>
       <div class="meta">${esc(p.addr)}</div>
@@ -135,7 +135,7 @@ function placeView(p) {
 
   return topBar() + `<button class="back" data-back-place>${t("back")}</button>
   <div class="detail">
-    <div class="phero ${sec}"><img src="${placeArt(p)}.webp" alt="" data-fb><span>${sec === "sport" ? KIND_ICON[mainKind(p)] : sec === "fish" ? "🎣" : "⛺"}</span></div>
+    <div class="phero ${sec}"><img src="${p.photo || placeArt(p) + ".webp"}" alt="" data-fb><span>${sec === "sport" ? KIND_ICON[mainKind(p)] : sec === "fish" ? "🎣" : "⛺"}</span></div>
     <h2>${esc(p.name)}</h2>
     ${d != null ? `<div class="dist">${t("distAway", { d: Geo.format(d, lang) })}</div>` : ""}
     ${rows.join("")}
