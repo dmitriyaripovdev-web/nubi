@@ -959,3 +959,9 @@ body.noscroll{overflow:hidden}
 .pick-hit b{font-family:var(--display);font-size:18px}
 .pick-top .row{display:flex;gap:8px}.pick-top .row .btn{flex:1;margin:0}
 .filters.wrap{flex-wrap:wrap}
+
+/* Плоские значки мест в списках (js/kicons.js): цвет раздела в --c */
+.kthumb{--c:var(--sport)}
+.kthumb.fish{--c:var(--fish)}
+.kthumb.camp{--c:var(--camp)}
+.kthumb svg{width:38px;height:38px;display:block}

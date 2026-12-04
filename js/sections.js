@@ -28,6 +28,9 @@ const KIND_ART = { soccer: "soccer", futsal: "soccer", tennis: "tennis", squash:
   indoor: "indoor", multi: "indoor", jokgu: "jokgu", gate: "gate", inline: "inline", xgame: "inline", archery: "archery" };
 const placeArt = (p, s = sec) => s === "fish" ? "img/ui/f-" + (["r", "s", "i"].includes(p.type) ? p.type : "r")
   : s === "camp" ? "img/ui/camp" : "img/ui/k-" + (KIND_ART[mainKind(p)] || "etc");
+// Ключ плоского значка для списка (js/kicons.js): вид спорта, тип рыбалки или кемпинг
+const placeIconKey = (p, s = sec) => s === "fish" ? "fish-" + (["r", "s", "i"].includes(p.type) ? p.type : "r")
+  : s === "camp" ? "camp" : (KIND_ART[mainKind(p)] || "etc");
 const placeById = id => SPORT.find(p => p.id === id) || FISH.find(p => p.id === id) || CAMP.find(p => p.id === id);
 const placeDist = p => Geo.last && p.lat != null ? Geo.distance(Geo.last, p) : null;
 const num = n => Number(n).toLocaleString(t("locale"));
@@ -101,7 +104,7 @@ function placeItem(p) {
     meta = `${I18N[lang].fishTypes[p.type]} · ${p.fish} · ${t("feeV", { p: num(p.fee) })}`;
   } else { icon = "⛺"; meta = p.guests != null ? t("guests", { n: num(p.guests) }) : t("campReg"); } // нет числа гостей — частный кемпинг из реестра
   return `<button class="item" data-place="${esc(p.id)}">
-    <span class="kthumb ${sec}"><img src="${placeArt(p)}-thumb.webp" alt="" loading="lazy" data-fb><em>${icon}</em></span>
+    <span class="kthumb ${sec}" title="${esc(icon)}">${KIcon.svg(placeIconKey(p))}</span>
     <div><h3>${esc(p.name)}${p.book ? `<span class="book-tag">${t("bookTag")}</span>` : ""}${p.priv ? `<span class="book-tag priv">${t("privTag")}</span>` : ""}${Owner.tags(p)}${Coupon.tag(p)}</h3>
       <div class="meta">${esc(meta)}</div>
       <div class="meta">${esc(p.addr)}</div>
