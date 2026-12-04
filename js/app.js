@@ -782,6 +782,7 @@ function render() {
   if (ui.tab === "map") initMap();
   if (ui.tab === "walk" && ui.routeId && !ui.openId && !ui.adding && !ui.finding) Routes.initMap(ui.routeId);
   if (ui.tab === "pmap") initPlacesMap();
+  if (ui.tab === "plist" && !ui.openPlace) watchMore();
   document.querySelectorAll("[data-fimg]").forEach(im => Photos.get(im.dataset.fimg).then(src => { if (src) im.src = src; }));
   const big = document.getElementById("fbig");
   if (big && ui.viewFind) Photos.get(ui.viewFind).then(src => { if (src) big.src = src; });
@@ -833,6 +834,7 @@ document.addEventListener("click", async e => {
   else if (b.hasAttribute("data-back-place")) { ui.openPlace = null; render(); }
   else if (d.placemap) { ui.mapFocus = d.placemap; go("pmap"); }
   else if (d.kind) { ui.kind = d.kind; render(); }
+  else if (b.hasAttribute("data-more")) listMore();
   else if (b.hasAttribute("data-bookonly")) { ui.bookOnly = !ui.bookOnly; render(); }
   else if (b.hasAttribute("data-dealonly")) { ui.dealOnly = !ui.dealOnly; render(); }
   else if (d.ftype) { ui.ftype = d.ftype; render(); }

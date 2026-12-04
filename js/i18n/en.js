@@ -95,7 +95,7 @@ Object.assign(I18N.en, {
   srcNote:"Based on city open data and city-hall sports facility lists (2025–2026); private gyms from Kakao Map. Call ahead before you go.",
   srcShort:"Sources: data.go.kr, Hwaseong Urban Corporation and Hwaseong City, Paju City Hall, KTO GoCamping",
   campNote:"City-run auto campsites are shown with visitor numbers; private ones come from the Korea Tourism Organization's GoCamping register. Check booking and prices with each campsite.", campReg:"Registered on GoCamping",
-  nearMe:"📍 Nearest first", noneHere:"No places match this filter.", noMapPin:"No map pin — search the address in Kakao Map",
+  showMore:"Show {n} more ({m} left)", nearMe:"📍 Nearest first", noneHere:"No places match this filter.", noMapPin:"No map pin — search the address in Kakao Map",
   bookOnly:"Bookable", bookTag:"bookable", privTag:"private",
   bookingH:"Book on 공유누리", bookText:"This place is on Hwaseong's list of public facilities open for booking. Pick a date and time on the government portal 공유누리.", bookBtn:"Open 공유누리",
   gameH:"Get a game together", gameText:"You'll be able to post a game here and find teammates. Skill levels and manner ratings are planned.",

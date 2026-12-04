@@ -82,6 +82,7 @@ function placesView() {
   // Сортировка: если знаем, где человек, — ближние сверху; иначе сначала места с точкой на карте и бронью
   if (Geo.last) list.sort((a, b) => (placeDist(a) ?? 1e9) - (placeDist(b) ?? 1e9));
   else list.sort((a, b) => (b.lat != null) - (a.lat != null) || (b.book ? 1 : 0) - (a.book ? 1 : 0));
+  listReset(list, [s, ui.area, ui.kind, ui.bookOnly, ui.ftype, ui.dealOnly, Geo.last ? 1 : 0].join("|"));
 
   return topBar() + secTop(s) + Meet.banner() + `
   <div class="msg">${t(s === "camp" ? "campNote" : "srcNote")}</div>
@@ -90,7 +91,38 @@ function placesView() {
   ${areaChips}
   ${chips}
   ${dealChip}
-  <div class="list">${list.length ? list.map(placeItem).join("") : `<p class="meta">${t("noneHere")}</p>`}</div>`;
+  <div class="list" id="plist">${list.length ? list.slice(0, ui.listN).map(placeItem).join("") : `<p class="meta">${t("noneHere")}</p>`}</div>
+  ${moreBtn(list.length)}`;
+}
+
+// Длинный список (тысячи залов) рисуем порциями: сначала LIST_PAGE мест, остальное — по мере прокрутки.
+// Иначе телефон строит десятки тысяч элементов и каждый переход на вкладку тормозит.
+const LIST_PAGE = 40;
+function listReset(list, key) {
+  if (ui.listKey !== key) { ui.listKey = key; ui.listN = LIST_PAGE; }
+  window._plist = list;                       // отсортированный список — для догрузки без полной перерисовки
+}
+function moreBtn(total) {
+  const left = total - ui.listN;
+  return left > 0 ? `<button class="btn ghost more" data-more>${t("showMore", { n: Math.min(left, LIST_PAGE), m: left })}</button>` : "";
+}
+// Дописать следующую порцию в конец списка
+function listMore() {
+  const list = window._plist || [], box = document.getElementById("plist"), btn = document.querySelector("[data-more]");
+  if (!box) return;
+  const from = ui.listN; ui.listN += LIST_PAGE;
+  box.insertAdjacentHTML("beforeend", list.slice(from, ui.listN).map(placeItem).join(""));
+  if (btn) btn.outerHTML = moreBtn(list.length);
+  watchMore();
+}
+// Кнопка «ещё» сама срабатывает, когда до неё докрутили
+let moreObs = null;
+function watchMore() {
+  if (moreObs) moreObs.disconnect();
+  const btn = document.querySelector("[data-more]");
+  if (!btn || !("IntersectionObserver" in window)) return;
+  moreObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { moreObs.disconnect(); listMore(); } }, { rootMargin: "600px" });
+  moreObs.observe(btn);
 }
 
 function placeItem(p) {
