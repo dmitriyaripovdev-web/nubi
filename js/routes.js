@@ -64,9 +64,17 @@ window.ROUTES = [
     desc: { ko: "안양군 묘의 거북 받침돌에서 노랑바위가 있는 관모봉을 지나, 독수리 머리만큼 남았다는 태을봉 정상까지.", ru: "От каменной черепахи у могилы принца Анъяна мимо Квамобона с Жёлтой скалой к вершине Тхэыльбон «размером с голову орла».", en: "From the stone turtle at Prince Anyang's tomb past Gwanmobong and Norang Rock to Taeeulbong, 'the size of an eagle's head'." } },
   { id: "r_pt_sea", region: "pt", stops: ["pt_noeul", "pt_simboksa", "pt_jamisan", "pt_sudosa"],
     name: { ko: "서평택 바닷길", ru: "Морской путь западного Пхёнтхэка", en: "The Sea Road of West Pyeongtaek" },
-    desc: { ko: "동요 '노을'의 평택호, 바다에서 건진 심복사 부처님, 임경업 누이의 자미산성, 원효가 해골물을 마신 수도사 — 차로 도는 길입니다.", ru: "Озеро песни «Закат», Будда Симбоксы из моря, крепость сестры Им Гёнопа и Судоса, где Вонхё пил из черепа, — маршрут на машине.", en: "The lake of 'Sunset Glow', Simboksa's Buddha from the sea, the general's sister's fortress and Sudosa of Wonhyo's skull water — a driving route." } }
+    desc: { ko: "동요 '노을'의 평택호, 바다에서 건진 심복사 부처님, 임경업 누이의 자미산성, 원효가 해골물을 마신 수도사 — 차로 도는 길입니다.", ru: "Озеро песни «Закат», Будда Симбоксы из моря, крепость сестры Им Гёнопа и Судоса, где Вонхё пил из черепа, — маршрут на машине.", en: "The lake of 'Sunset Glow', Simboksa's Buddha from the sea, the general's sister's fortress and Sudosa of Wonhyo's skull water — a driving route." } },
+  { id: "r_ay_seoksu", region: "ay", stops: ["ay_manan", "ay_anyangsa"],
+    name: { ko: "석수동 옛길", ru: "Старая дорога Соксу-дона", en: "The Old Road of Seoksu-dong" },
+    desc: { ko: "정조의 무지개 다리 만안교에서 삼성천을 따라 안양예술공원의 안양사 터와 바위에 새긴 종까지 걸어갑니다.", ru: "От радужного моста Чонджо вдоль ручья Самсончхон к месту храма Анъянса и колоколу на скале в художественном парке.", en: "From Jeongjo's rainbow bridge along Samseongcheon to the Anyangsa site and the rock-carved bell in Anyang Art Park." } },
+  { id: "r_uw_samnam", region: "uw", stops: ["uw_morak", "uw_omaegi", "uw_sageun"],
+    name: { ko: "모락산길 — 삼남길 제3길", ru: "Тропа Моракссан — 3-й участок 삼남길", en: "The Moraksan Trail — Samnam-gil Section 3" },
+    desc: { ko: "한양을 그리던 임영대군 묘역에서 다섯 말이 달리는 오매기마을을 지나 정조가 쉬어 가던 사근행궁 터까지.", ru: "От гробницы принца, тосковавшего по столице, через деревню «пяти коней» Омэги к месту дворца, где отдыхал Чонджо.", en: "From the tomb of the prince who longed for the capital, through Omaegi of the five horses, to the palace site where Jeongjo rested." } },
+  { id: "r_asg_juksan", region: "asg", stops: ["asg_jukju", "asg_taepyeong", "asg_gisol"],
+    name: { ko: "죽산 미륵길", ru: "Дорога Мирыков Чуксана", en: "The Maitreya Road of Juksan" },
+    desc: { ko: "오누이가 쌓았다는 죽주산성에서 길손의 태평미륵, 궁예미륵과 쌍미륵까지 — 차로 도는 길입니다.", ru: "От крепости, построенной в споре брата и сестры, к Мирыку путников Тхэпхён, «Мирыку Кунъе» и двойному Мирыку — маршрут на машине.", en: "From the fortress of the sibling contest to the travellers' Taepyeong Maitreya, Gungye's Maitreya and the twin pair — a driving route." } }
 ];
-
 window.Routes = {
   LEG: 1.3,        // пешком путь длиннее прямой
   KMH: 4,          // скорость пешком

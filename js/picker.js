@@ -10,11 +10,11 @@ window.PICK_TAGS = {
   health:   ["geumbul", "sw_nosaegol", "pj_jangmyeongsan", "yeogae", "jeunggeo", "yi_mipyeong", "gp_dangsup"],
   love:     ["hongnang", "pj_hongrang", "swingil", "nunmul", "jebudo", "as_byeolmang", "gp_gamtu"],
   children: ["pj_jangmyeongsan", "pj_yongmi", "aegineung", "yongju", "as_jeolgol", "sn_bongguksa", "gp_dorae"],
-  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong", "os_omijang", "yi_yangji", "sn_yuldong", "pt_daedong", "pt_mangisa"],
-  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon", "yi_seokdam", "yi_saenggeo", "as_jinejangteo", "as_byeolmang", "yi_halmisanseong", "sn_bongguksa", "gp_dorae", "pt_mangha", "gp_jeong", "sn_manggyeongam"],
+  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong", "os_omijang", "yi_yangji", "sn_yuldong", "pt_daedong", "pt_mangisa", "ay_manghae", "asg_taepyeong"],
+  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon", "yi_seokdam", "yi_saenggeo", "as_jinejangteo", "as_byeolmang", "yi_halmisanseong", "sn_bongguksa", "gp_dorae", "pt_mangha", "gp_jeong", "sn_manggyeongam", "uw_morak", "ay_manan", "uw_sageun"],
   // у воды: реки, пруды, колодцы, море
   water:    ["bangamot", "yongsudong", "nangseom", "yukgyodong", "hyeongdo", "jebudo", "geumbul", "yeogae", "salgoji",
-             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon", "as_jaetmeori", "as_byeolmang", "as_soreung", "as_wangjumul", "as_gubongdo", "yi_yongdeoksa", "as_jinejangteo", "sn_tancheon", "sn_yuldong", "sn_pangyo", "pt_simboksa", "pt_noeul", "pt_sudosa", "gp_galchi", "sn_galmachi"]
+             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon", "as_jaetmeori", "as_byeolmang", "as_soreung", "as_wangjumul", "as_gubongdo", "yi_yongdeoksa", "as_jinejangteo", "sn_tancheon", "sn_yuldong", "sn_pangyo", "pt_simboksa", "pt_noeul", "pt_sudosa", "gp_galchi", "sn_galmachi", "ay_manghae", "ay_manan"]
 };
 
 window.Pick = {
