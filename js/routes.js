@@ -100,7 +100,22 @@ window.ROUTES = [
     desc: { ko: "도미 부인이 배를 탄 나루에서 검단선사의 산 정상까지 — 두 강이 만나는 풍경을 향해 오르는 산길입니다.", ru: "От переправы жены Томи к вершине горы отшельника Комдана — подъём к виду на слияние двух рек.", en: "From Lady Domi's ferry to the hermit Geomdan's summit — a climb toward the view of two rivers meeting." } },
   { id: "r_nyj_jojan", region: "nyj", stops: ["nyj_dasan", "nyj_sujongsa"],
     name: { ko: "두물머리 언덕 — 다산에서 수종사까지", ru: "У слияния рек — от Тасана к Сучжонса", en: "Above Dumulmeori — From Dasan to Sujongsa" },
-    desc: { ko: "책 한 짐을 열흘 만에 다 읽었다는 정약용의 집에서 물방울이 종소리를 낸 운길산 수종사까지 — 차로 도는 길입니다.", ru: "От дома Чон Якёна, прочитавшего воз книг за десять дней, к храму водяного колокола на Унгильсане — маршрут на машине.", en: "From the home of Jeong Yak-yong, who read a horseload of books in ten days, to the water-bell temple on Ungilsan — a driving route." } }
+    desc: { ko: "책 한 짐을 열흘 만에 다 읽었다는 정약용의 집에서 물방울이 종소리를 낸 운길산 수종사까지 — 차로 도는 길입니다.", ru: "От дома Чон Якёна, прочитавшего воз книг за десять дней, к храму водяного колокола на Унгильсане — маршрут на машине.", en: "From the home of Jeong Yak-yong, who read a horseload of books in ten days, to the water-bell temple on Ungilsan — a driving route." } },
+  { id: "r_dd_soyo", region: "dd", stops: ["dd_yoseok", "dd_jajaeam"],
+    name: { ko: "소요산 — 요석공주에서 원효까지", ru: "Сойосан — от принцессы Ёсок к Вонхё", en: "Soyosan — From Princess Yoseok to Wonhyo" },
+    desc: { ko: "원효를 기다렸다는 요석공주의 별궁 터에서 단풍 숲길을 따라 원효가 관음보살을 만난 자재암까지 걸어 오릅니다.", ru: "От места дворца принцессы Ёсок, ждавшей Вонхё, по кленовой тропе вверх к скиту Чаджэам, где Вонхё встретил Гваныма.", en: "From the palace site of Princess Yoseok, who waited for Wonhyo, up the maple path to Jajaeam, where Wonhyo met Gwaneum." } },
+  { id: "r_uj_hoeryong", region: "uj", stops: ["uj_jeonjwa", "uj_hoeryong", "uj_angol"],
+    name: { ko: "태조의 길 — 전좌마을에서 회룡사로", ru: "Путь Тхэджо — от Чонджва к Хверёнсе", en: "Taejo's Road — From Jeonjwa to Hoeryongsa" },
+    desc: { ko: "두 임금이 마주 앉은 전좌마을에서 '용이 돌아온' 회룡사를 지나, 천리마 표동의 이야기가 남은 안골 계곡까지 걷습니다.", ru: "От места встречи двух королей к храму «вернувшегося дракона» и дальше в долину Анголь с историей коня Пхёдона.", en: "From where two kings sat face to face, past the temple of 'the returning dragon', on to Angol valley and the tale of the horse Pyodong." } },
+  { id: "r_uj_surak", region: "uj", stops: ["uj_seogye", "uj_suraksan"],
+    name: { ko: "수락산 선비길", ru: "Тропа учёных на Сураксане", en: "The Scholars' Path on Suraksan" },
+    desc: { ko: "벼슬을 버리고 농사를 지은 박세당의 고택에서 김시습의 글씨가 남은 석림사 계곡까지 걸어갑니다.", ru: "От дома Пак Седана, сменившего чин на плуг, к долине Соклимса с надписью Ким Сисыпа.", en: "From the house of Bak Se-dang, who traded office for the plough, to Seongnimsa valley with Kim Si-seup's writing." } },
+  { id: "r_yc_misan", region: "yc", stops: ["yc_sungui", "yc_jeongbal", "yc_heomok"],
+    name: { ko: "임진강 북쪽 길 — 돌배, 투구, 비석", ru: "Северный берег Имджингана — лодка, шлем и стела", en: "North of the Imjin — Boat, Helmet and Stele" },
+    desc: { ko: "돌배가 머문 숭의전에서 말이 투구를 물고 온 정발 장군 묘, 축지법을 썼다는 허목의 묘까지 — 차로 도는 길입니다.", ru: "От Сунъичона с каменной лодкой к могиле Чон Баля, куда конь принёс шлем, и к могиле Хо Мока, «сжимавшего землю», — маршрут на машине.", en: "From Sungeuijeon of the stone boat to Jeong Bal's tomb, where the horse brought the helmet, and Heo Mok's tomb — a driving route." } },
+  { id: "r_yj_hyochon", region: "yj", stops: ["yj_surenemi", "yj_baekingeol"],
+    name: { ko: "효촌리 옛길", ru: "Старая дорога Хёчхон-ри", en: "The Old Road of Hyochon-ri" },
+    desc: { ko: "쉰 명이 모여야 넘던 수레네미고개 마을에서 꿩이 알을 품은 명당, 청백리 백인걸의 묘까지 걸어갑니다.", ru: "От деревни у перевала, который переходили по пятьдесят, к могиле честного Пэк Ингеля на месте «фазанихи на яйцах».", en: "From the village of the pass crossed fifty at a time to honest Baek In-geol's tomb on the 'pheasant on eggs' site." } }
 ];
 
 window.Routes = {
