@@ -122,7 +122,7 @@ const Prof = {
       try {
         if (d.blob) {
           const path = `${Server.user.id}/a-${Date.now()}.jpg`;
-          const { error } = await Server.db.storage.from("avatars").upload(path, d.blob, { contentType: "image/jpeg", upsert: true });
+          const { error } = await Server.db.storage.from("avatars").upload(path, d.blob, { contentType: "image/jpeg" });
           if (error) throw "photo";
           fields.avatar = path;
         }
