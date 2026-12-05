@@ -7,7 +7,7 @@
 //  • данные районов data/<район>/…?v=… — из копии, если такая версия уже есть (номер в адресе меняется
 //    при обновлении данных);
 //  • оглавление data/index.json — из сети, но не дольше 2,5 с, иначе из копии.
-const CACHE = "nubi-v74";
+const CACHE = "nubi-v75";
 
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(

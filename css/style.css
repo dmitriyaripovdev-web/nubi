@@ -970,3 +970,56 @@ body.noscroll{overflow:hidden}
 .kthumb .kb svg{width:17px;height:17px}
 .kthumb:not(:has(img)) .kb{position:static;width:auto;height:auto;background:none;box-shadow:none}
 .kthumb:not(:has(img)) .kb svg{width:38px;height:38px}
+
+/* ===== Профиль: фото, «о себе»; «Мои люди»; карточка человека; встречи рядом ===== */
+.ava.pic{overflow:hidden;background:var(--soft)}
+.ava.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ava.preset{background:var(--soft);font-size:18px}
+.ava.big,.prof .ava.big{width:76px;height:76px;font-size:34px}
+.prof .ava.preset{font-size:30px}
+.pbio{font-size:14px;margin-top:2px}
+.pints{font-size:17px;letter-spacing:2px;margin-top:2px}
+.profedit{display:grid;gap:12px}
+.profedit select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.pe-ava{display:flex;gap:14px;align-items:center}
+.pe-ava-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.small{width:auto;padding:8px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.pe-presets{display:flex;flex-wrap:wrap;gap:8px}
+.pe-presets .ava{width:46px;height:46px;font-size:24px;border:2px solid transparent;cursor:pointer}
+.pe-presets .ava[aria-pressed=true]{border-color:var(--indigo)}
+.pe-int{display:grid;gap:4px}
+.filters.wrap{flex-wrap:wrap;overflow:visible}
+.ppl-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.ppl-card em{font-style:normal;color:var(--muted);font-size:20px}
+.ppl-faces{display:flex}
+.ppl-faces .ava{border:2px solid var(--surface);margin-left:-8px}
+.ppl-faces .ava:first-child{margin-left:0}
+.badge{display:inline-block;background:var(--seal);color:#fff;border-radius:999px;font-size:11.5px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.ppl-list{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ppl-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ppl-row .ppl-name{flex:1;text-align:left}
+.ppl-act{display:flex;gap:10px;align-items:center}
+.ppl-board{list-style:none;padding:0;margin:0}
+.ppl-board li{display:grid;grid-template-columns:24px auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ppl-board li.me{background:var(--soft);border-radius:10px;padding:8px}
+.ppl-board .pos{font-weight:700;color:var(--muted);text-align:center}
+.ppl-board .pts{font-weight:700;font-variant-numeric:tabular-nums}
+.ppl-board .ppl-week{grid-column:3/5;margin-top:-6px}
+.ppl-board .ppl-name{text-align:left}
+.ppl-blocked{margin-top:14px}
+.pc-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.pc-head h2{margin:0}
+.kcheck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FEE500;color:#3A1D1D;vertical-align:3px}
+.kcheck svg{width:14px;height:14px}
+.pc-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.mperson{font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;padding:0}
+.mmembers li .ava{width:26px;height:26px;font-size:12px;margin-right:6px;vertical-align:middle;display:inline-grid}
+.mppl{color:var(--pine)}
+.meet-near{margin:4px 0 14px}
+.meet-near-h{display:flex;justify-content:space-between;align-items:baseline}
+.meet-near .sub-h{margin:0 0 6px}
+.mpin{display:flex;gap:3px;align-items:center;background:var(--seal);color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 8px 2px 5px;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;font-size:12px}
+.mpin svg{width:14px;height:14px;stroke:#fff}
+.danger-link{display:block;margin:18px auto 0;color:var(--seal)}
+.danger-card{margin-top:16px;border-color:var(--seal)}
+.pe-ava-btns .btn,.ppl-act .btn{margin:0}

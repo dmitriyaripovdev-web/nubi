@@ -84,7 +84,7 @@ function placesView() {
   else list.sort((a, b) => (b.lat != null) - (a.lat != null) || (b.book ? 1 : 0) - (a.book ? 1 : 0));
   listReset(list, [s, ui.area, ui.kind, ui.bookOnly, ui.ftype, ui.dealOnly, Geo.last ? 1 : 0].join("|"));
 
-  return topBar() + secTop(s) + Meet.banner() + `
+  return topBar() + secTop(s) + Meet.banner() + Meet.nearBlock(s) + `
   <div class="msg">${t(s === "camp" ? "campNote" : "srcNote")}</div>
   <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}</div>
   ${Coupon.flashBanner(s)}
@@ -257,7 +257,7 @@ const NAV_SVG = {
 };
 function navHtml() {
   const tabs = sec === "walk"
-    ? [["walk", "navWalk", "walk"], ["map", "navMap", "map"], ["chal", "navChal", "chal"], ["me", "navMe", "me"], ["more", "navMore", "more"]]
+    ? [["walk", "navWalk", "walk"], ["map", "navMap", "map"], ["talk", "navTalk", "talk"], ["me", "navMe", "me"], ["more", "navMore", "more"]]
     : [["plist", "navPlaces", "walk"], ["pmap", "navMap", "map"], ["talk", "navTalk", "talk"], ["me", "navMe", "me"], ["more", "navMore", "more"]];
   return tabs.map(([tab, label, svg]) =>
     `<button data-tab="${tab}" aria-current="${ui.tab === tab}"><svg viewBox="0 0 24 24">${NAV_SVG[svg]}</svg><span>${t(label)}</span></button>`).join("");

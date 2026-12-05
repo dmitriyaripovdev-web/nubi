@@ -12,7 +12,7 @@ Object.assign(window.Server, {
     if (error) throw { reason: "server", msg: error.message };
     return data;
   },
-  meetList(sec, place) { return this.meetRpc("meetups_list", { p_sec: sec || null, p_place: place || null }); },
+  meetList(sec, place) { return this.meetRpc("meetups_list", { p_sec: sec && sec !== "all" ? sec : null, p_place: place || null }); },
   meetMine() { return this.meetRpc("my_meetups"); },
   meetDetail(id) { return this.meetRpc("meetup_detail", { p_meetup: id }); },
   async meetMessages(id, after = 0) {
@@ -77,7 +77,7 @@ window.Meet = {
     if (!force && c && Date.now() - c.at < 60000) return;
     try { this.cache[s] = { list: await Server.meetList(s), at: Date.now() }; } catch (e) { return; }
     if (this.mineDue()) await this.loadMine();
-    if (!this.cur) render();
+    if (!this.cur) { render(); if (typeof drawMarkers === "function" && (ui.tab === "map" || ui.tab === "pmap")) drawMarkers(); }
   },
   mineDue() { return !this.mine || Date.now() - this.mine.at > 60000; },
   async loadMine() {
@@ -97,6 +97,7 @@ window.Meet = {
         <div class="meta">${esc(m.place_name)}${d != null ? " · " + Geo.format(d, lang) : ""}</div>
         <div class="meta">${cancelled ? `<b class="warn">${t("mCancelled")}</b>` : `${Ico("users")} ${m.going}/${m.max_people}${m.wait ? " · " + t("mWaitN", { n: m.wait }) : ""}${full ? " · " + t("mFull") : ""}`}
           ${m.level !== "any" ? " · " + t("mLvl_" + m.level) : ""}${m.booking === "not_yet" ? ` · <span class="warn">${t("mNotBooked")}</span>` : ""}</div>
+        ${m.pplWho || m.friends ? `<div class="meta mppl">${Ico("users")} ${esc(m.pplWho ? t("pplGoes", { n: m.pplWho }) : t("mFriendsGo", { n: m.friends }))}</div>` : ""}
         ${m.deal && !cancelled ? `<div class="meta mdeal">${Ico("gift")} ${esc(t("mDeal", { n: m.deal.min, d: m.deal.text }))}</div>` : ""}
       </div><span></span></button>`;
   },
@@ -110,29 +111,101 @@ window.Meet = {
     return out.join("");
   },
 
-  // ---------- Вкладка «Встречи» раздела ----------
+  // ---------- Общий экран «Встречи рядом» (все разделы) ----------
+  // Фильтры: раздел (все / легенды / спорт / рыбалка / кемпинг), где (рядом со мной / город / весь Кёнгидо), когда.
+  NEAR_KM: 25,
+  filt() {
+    if (!ui.mf) ui.mf = { sec: sec === "walk" ? "all" : sec, when: "all" };
+    if (!ui.marea) ui.marea = (profile && profile.home_area) || "all";
+    return ui.mf;
+  },
+  dist(m) { return Geo.last && m.lat != null ? Geo.distance(Geo.last, { lat: m.lat, lng: m.lng }) : null; },
+  // Подходит ли встреча под «когда»
+  whenOk(m, w) {
+    if (w === "all") return true;
+    const d = new Date(m.starts_at), now = new Date();
+    const k = x => x.toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+    if (w === "today") return k(d) === k(now);
+    if (w === "week") return d - now < 7 * 864e5;
+    if (w === "weekend") {
+      const wd = new Date(d.toLocaleString("en-US", { timeZone: "Asia/Seoul" })).getDay();
+      return (wd === 0 || wd === 6) && d - now < 8 * 864e5;
+    }
+    return true;
+  },
+  // Отбор по разделу / месту / дате. near — «рядом со мной»: в радиусе NEAR_KM, если знаем, где человек
+  pick(list, f, area) {
+    let l = list.filter(m => (f.sec === "all" || m.sec === f.sec) && this.whenOk(m, f.when));
+    if (area === "all" && Geo.last) l = l.filter(m => { const d = this.dist(m); return d == null || d < this.NEAR_KM * 1000; });
+    else if (area !== "all" && area !== "any") l = l.filter(m => m.region === area);
+    return l;
+  },
   listView() {
-    const s = sec;
-    this.load(s);
-    const c = this.cache[s];
+    const f = this.filt(), area = ui.marea;
+    this.load("all");
+    if (Server.isKakao()) People.load();
+    const c = this.cache.all;
     const kakao = Server.isKakao();
     const myIds = new Set(((this.mine && this.mine.list) || []).map(x => x.id));
-    const list = c ? c.list.filter(m => !myIds.has(m.id)) : [];
-    const mine = ((this.mine && this.mine.list) || []).filter(m => m.sec === s);
+    const list = c ? this.pick(c.list.filter(m => !myIds.has(m.id)), f, area) : [];
+    const mine = ((this.mine && this.mine.list) || []).filter(m => f.sec === "all" || m.sec === f.sec);
+    const ppl = ((People.data && People.data.meetups) || []).filter(m => !myIds.has(m.id) && (f.sec === "all" || m.sec === f.sec));
     const blk = this.mine && this.mine.block;
-    return topBar() + secTop(s) + `<h2 class="sec-h">${t("mH")}</h2>
-    <p class="meta">${t("mIntro_" + s)}</p>
+    const secs = ["all", "walk", "sport", "fish", "camp"];
+    const secLbl = s => s === "all" ? t("mfAll") : `${SEC_ICON[s]} ${esc(I18N[lang].secs[s][0])}`;
+    const areaLbl = area === "any" ? t("mfAnyArea") : area === "all" ? (Geo.last ? t("mfNear", { n: this.NEAR_KM }) : t("cityNear")) : regionName(area);
+    return topBar() + (sec === "walk" ? `<div class="top"><div class="brand">누비<small>${t("sub")}</small></div></div>` : secTop(sec)) + `<h2 class="sec-h">${t("mH")}</h2>
+    <p class="meta">${t("mIntroAll")}</p>
     ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
     ${srv.ready && !kakao ? `<div class="card soft"><p style="margin:0 0 8px">${t("mNeedKakao")}</p>
       <button class="kakao-btn" data-kakao-link>${KAKAO_SVG}${t("kakaoLink")}</button></div>` : ""}
     ${blk && blk.level >= 1 ? `<div class="msg ${blk.level >= 2 ? "err" : ""}">${t("mBlock" + Math.min(blk.level, 3), { d: blk.until ? this.fmt(blk.until, { month: "short", day: "numeric" }) : "" })}</div>` : ""}
+    <div class="filters">${secs.map(s => `<button class="chip" data-mf-sec="${s}" aria-pressed="${f.sec === s}">${secLbl(s)}</button>`).join("")}</div>
+    <div class="filters">
+      <button class="chip city-btn on" data-city-open="sport" data-field="marea">${Ico("pin")} ${esc(areaLbl)} <span aria-hidden="true">▾</span></button>
+      ${area !== "any" ? `<button class="chip" data-mf-any>${t("mfAnyArea")}</button>` : ""}
+      ${!Geo.last && area === "all" ? `<button class="chip" data-near>${Ico("target")} ${t("mfLocate")}</button>` : ""}
+    </div>
+    <div class="filters">${["all", "today", "weekend", "week"].map(w => `<button class="chip" data-mf-when="${w}" aria-pressed="${f.when === w}">${t("mfW_" + w)}</button>`).join("")}</div>
     ${mine.length ? `<h3 class="sub-h">${t("mMine")}</h3><div class="list">${mine.map(m => this.item(Object.assign({ going: "·", max_people: "·", level: "any", booking: "none", wait: 0 }, (c && c.list.find(x => x.id === m.id)) || m))).join("")}</div>` : ""}
+    ${ppl.length ? `<h3 class="sub-h">${Ico("users")} ${t("pplMeetH")}</h3><div class="list">${ppl.map(m => this.item(Object.assign({ going: "·", max_people: "·", level: "any", booking: "none", wait: 0 }, (c && c.list.find(x => x.id === m.id)) || m, { pplWho: m.who }))).join("")}</div>` : ""}
     <h3 class="sub-h">${t("mUpcoming")}</h3>
     ${!c ? `<p class="meta">${t("loading")}</p>` : list.length ? `<div class="list">${this.groupByDay(list)}</div>`
-      : `<div class="empty-feed"><span>${Ico("users")}</span><p class="meta">${t("mEmpty")}</p></div>`}
-    <div class="card soft"><h3>${t("mHowH")}</h3><p class="meta" style="margin:0">${t("mHow")}</p>
-      <button class="btn ghost" data-tab="plist">${t("mToPlaces")}</button></div>
+      : `<div class="empty-feed"><span>${Ico("users")}</span><p class="meta">${t(area === "any" ? "mEmpty" : "mEmptyHere")}</p>
+         ${area !== "any" ? `<button class="btn ghost" data-mf-any>${t("mfAnyArea")}</button>` : ""}</div>`}
+    <div class="card soft"><h3>${t("mHowH")}</h3><p class="meta" style="margin:0">${t("mHowAll")}</p>
+      <button class="btn ghost" data-tab="${sec === "walk" ? "walk" : "plist"}">${t("mToPlaces")}</button></div>
     <p class="note">${t("mRulesShort")} <button class="link" data-meet-rules>${t("mRulesBtn")}</button></p>`;
+  },
+
+  // ---------- Блок «Встречи рядом» на главной раздела ----------
+  nearBlock(s) {
+    if (!srv.ready) return "";
+    this.filt();
+    this.load("all");
+    const c = this.cache.all; if (!c) return "";
+    const myIds = new Set(((this.mine && this.mine.list) || []).map(x => x.id));
+    const area = s === "walk" ? (ui.region && ui.region !== "all" && ui.region !== "wish" ? ui.region : "all") : (ui.area && ui.area !== "all" ? ui.area : "all");
+    let l = this.pick(c.list.filter(m => !myIds.has(m.id) && m.status === "open" && new Date(m.starts_at) > Date.now()), { sec: s, when: "all" }, area);
+    if (!l.length) return `<div class="card soft meet-near"><h3>${Ico("users")} ${t("mNearH")}</h3><p class="meta" style="margin:0">${t("mNearNone")}</p>
+      <button class="link" data-tab="talk">${t("mNearAll")} ›</button></div>`;
+    return `<div class="meet-near"><div class="meet-near-h"><h3 class="sub-h">${Ico("users")} ${t("mNearH")}</h3>
+      <button class="link" data-mf-go="${s}">${t("mNearAll")} ›</button></div>
+      <div class="list">${l.slice(0, 3).map(m => this.item(m)).join("")}</div></div>`;
+  },
+
+  // ---------- Значки встреч на карте ----------
+  markers(s) {
+    if (!srv.ready || typeof L === "undefined") return [];
+    this.load("all");
+    const c = this.cache.all; if (!c) return [];
+    return c.list.filter(m => m.sec === s && m.lat != null && m.status === "open" && new Date(m.starts_at).getTime() + m.dur_min * 6e4 > Date.now())
+      .map(m => {
+        const day = this.fmt(m.starts_at, { month: "numeric", day: "numeric" });
+        const icon = L.divIcon({ className: "", html: `<div class="mpin"><span>${Ico("users")}</span><b>${esc(day)}</b></div>`, iconSize: [54, 30], iconAnchor: [27, 30], popupAnchor: [0, -28] });
+        return ["meet-" + m.id, L.marker([m.lat, m.lng], { icon, zIndexOffset: 500 })
+          .bindPopup(`<b>${esc(m.title)}</b><br>${esc(this.whenShort(m.starts_at))}<br>${esc(m.place_name)} · ${Ico("users")} ${m.going}/${m.max_people}<br><button class="popbtn" data-meet-open="${esc(m.id)}">→</button>`)];
+      });
   },
 
   // ---------- Блок на странице места ----------
@@ -174,10 +247,14 @@ window.Meet = {
 
   // ---------- Клики ----------
   handles(d, b) {
-    return !!(d.meetOpen || d.meetNew || (b && b.hasAttribute("data-meet-rules")));
+    return !!(d.meetOpen || d.meetNew || d.mfSec || d.mfWhen || d.mfGo || (b && (b.hasAttribute("data-meet-rules") || b.hasAttribute("data-mf-any"))));
   },
   click(b) {
     const d = b.dataset;
+    if (d.mfSec) { this.filt().sec = d.mfSec; return render(); }
+    if (d.mfWhen) { this.filt().when = d.mfWhen; return render(); }
+    if (b.hasAttribute("data-mf-any")) { ui.marea = "any"; return render(); }
+    if (d.mfGo) { this.filt().sec = d.mfGo; return go("talk"); }
     if (d.meetOpen) return this.open(d.meetOpen);
     if (d.meetNew) {
       const [s, id] = d.meetNew.split(":");
@@ -372,7 +449,7 @@ window.Meet = {
         <label>${t("mOpenchat")}<input id="me-oc" maxlength="200" value="${esc(pv.openchat || "")}"></label>
         <div class="mrow"><button class="btn" data-msave>${t("save")}</button><button class="btn ghost" data-medit-no>${t("cancel")}</button></div></div>` : "";
 
-    const memberRow = x => `<li>${x.host ? Ico("crown", "gold") + " " : ""}<b>${esc(x.nick || "?")}</b>${x.me ? ` <small>(${t("mMe")})</small>` : ""}
+    const memberRow = x => `<li>${Ava.html(x.avatar, x.nick)}${x.host ? Ico("crown", "gold") + " " : ""}${x.me ? `<b>${esc(x.nick || "?")}</b> <small>(${t("mMe")})</small>` : `<button class="link mperson" data-person="${esc(x.uid)}"><b>${esc(x.nick || "?")}</b></button>`}${x.friend ? ` <span class="book-tag">${t("pplTag")}</span>` : ""}
         <small class="meta"> · ${esc(this.rel(x.rel))}</small>${x.checkin ? ` <span class="okmark" title="${esc(t("mCheckedIn"))}">${Ico("check")}</span>` : ""}
         ${this.canMark(m) && !x.host && x.status === "going" ? `<span class="matt">
           ${["yes", "no_show", "excused"].map(a => `<button class="chip ${x.att === a ? "on" : ""}" data-matt="${x.uid}:${a}" ${x.checkin && a !== "yes" ? "disabled" : ""}>${t("mAtt_" + a)}</button>`).join("")}</span>` : ""}</li>`;
@@ -392,7 +469,7 @@ window.Meet = {
         ${m.level !== "any" ? `<div>${Ico("target")} ${t("mLvl_" + m.level)}</div>` : ""}
         ${m.cost ? `<div>${Ico("wallet")} ${esc(m.cost)}</div>` : ""}
         ${m.booking === "booked" ? `<div>${Ico("check")} ${t("mBooked")}</div>` : m.booking === "not_yet" ? `<div class="warn">${Ico("alert")} ${t("mNotBookedLong")}</div>` : ""}
-        <div>${Ico("crown", "gold")} ${esc(m.host_nick || "?")} · <small>${esc(this.rel(m.host_rel))}</small></div>
+        <div>${Ico("crown", "gold")} ${m.host_uid && !m.is_host ? `<button class="link mperson" data-person="${esc(m.host_uid)}">${esc(m.host_nick || "?")}</button>` : esc(m.host_nick || "?")} · <small>${esc(this.rel(m.host_rel))}</small></div>
       </div>
       ${m.note ? `<p class="mnote">${esc(m.note)}</p>` : ""}
       ${member && (pv.meet_point || pv.openchat) ? `<div class="card soft mpriv">
@@ -472,10 +549,11 @@ window.Meet = {
     const d = b.dataset, c = this.cur; if (!c) return;
     const run = async (fn, okMsg) => {
       b.disabled = true;
-      try { const r = await fn(); if (r && r.ok === false) throw r; if (okMsg) toast(okMsg, true); delete this.cache[c.m.sec]; await this.refresh(true); return r; }
+      try { const r = await fn(); if (r && r.ok === false) throw r; if (okMsg) toast(okMsg, true); delete this.cache[c.m.sec]; delete this.cache.all; await this.refresh(true); return r; }
       catch (err) { b.disabled = false; if (err && err.reason === "care") this.careCard(); else toast(this.errText(err), true); }
     };
     if (d.mx !== undefined) return this.closeCur();
+    if (d.person) return People.card(d.person);
     if (b.hasAttribute("data-meet-rules")) return this.rulesSheet();
     if (d.mjoin !== undefined) {
       const chk = c.box.querySelector("#mj-rules");

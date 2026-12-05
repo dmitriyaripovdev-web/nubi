@@ -197,7 +197,7 @@ function titleProg(x) {
 }
 const earned = () => TITLES.filter(hasTitle);
 const wornName = () => profile && profile.title && titleById(profile.title) && hasTitle(titleById(profile.title))
-  ? tr(titleById(profile.title).name) : t("noTitle");
+  ? tr(titleById(profile.title).name) : "";
 
 // После печати или новой легенды проверяем новые звания. Первое звание надевается само.
 function checkNewTitles(fallback) {
@@ -325,8 +325,8 @@ function langSwitch() {
 }
 function topBar() {
   return offlineStrip() + `<div class="bar">
-    <button class="who" data-tab="me"><span class="ava">${esc(profile.nick[0].toUpperCase())}</span>
-      <span class="who-txt"><b>${esc(profile.nick)}</b><span class="ttl">${esc(wornName())}</span></span></button>
+    <button class="who" data-tab="me">${Ava.mine()}
+      <span class="who-txt"><b>${esc(profile.nick)}</b>${wornName() ? `<span class="ttl">${esc(wornName())}</span>` : ""}</span></button>
     ${langSwitch()}</div>`;
 }
 function chCard(c) {
@@ -392,6 +392,7 @@ function walkView() {
   ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
   ${Meet.banner()}
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
+  ${Meet.nearBlock("walk")}
   <div class="filters">${cityButton("legends", "region")}
     ${Pick.bar()}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
@@ -594,7 +595,7 @@ function drawMarkers(focusId) {
   if (!map || !map._nubi) return;
   map._nubi.clearLayers();
   let focusMarker = null;
-  const items = ui.tab === "pmap" ? placesMarkers() : legendMarkers();
+  const items = (ui.tab === "pmap" ? placesMarkers() : legendMarkers()).concat(Meet.markers(ui.tab === "pmap" ? sec : "walk"));
   for (const [id, m] of items) { map._nubi.addLayer(m); if (id === focusId) focusMarker = m; }
   if (focusMarker) map._nubi.zoomToShowLayer ? map._nubi.zoomToShowLayer(focusMarker, () => focusMarker.openPopup()) : focusMarker.openPopup();
 }
@@ -683,27 +684,47 @@ function accountCard() {
 function meView() {
   const visited = all().filter(l => visits[l.id]).sort((a, b) => vTime(b.id) - vTime(a.id));
   if (srv.ready && !srv.board) loadBoard();
+  const staff = srv.role === "owner" || srv.role === "admin";
   return `<div class="bar"><span></span>${langSwitch()}</div>
   <h2 class="sec-h">${t("meH")}</h2>
   <div class="card">
-    ${ui.editing
-      ? `<form id="editForm"><label for="e-nick">${t("wNick")}<input id="e-nick" maxlength="12" value="${esc(profile.nick)}"></label>
-         <div class="row"><button class="btn" type="submit">${t("save")}</button><button class="btn ghost" type="button" data-cancel>${t("cancel")}</button></div></form>`
-      : `<div class="prof"><span class="ava">${esc(profile.nick[0].toUpperCase())}</span>
-          <div style="min-width:0"><h2>${esc(profile.nick)}</h2><div class="ttl">${esc(wornName())}</div>
-          <button class="link" data-edit>${t("edit")}</button></div></div>`}
+    ${ui.editing && ui.pd
+      ? Prof.form()
+      : `<div class="prof">${Ava.mine()}
+          <div style="min-width:0"><h2>${esc(profile.nick)}</h2>${wornName() ? `<div class="ttl">${esc(wornName())}</div>` : ""}
+          ${Prof.about(profile)}
+          <button class="link" data-edit>${Ico("edit")} ${t(profile.avatar || profile.bio || (profile.interests || []).length ? "pEdit" : "pFill")}</button></div></div>`}
     <div class="stats">
       <div><b>${count()}</b><span>${t("stStamps")}</span></div>
       <div><b>${Areas.mine().size}</b><span>${t("stAreas")}</span></div>
       <div><b>${srv.totals ? srv.totals.points_month ?? "—" : "—"}</b><span>${t("stPoints")}</span></div>
     </div>
   </div>
+  ${People.meCard()}
   ${Amulet.meCard()}
   ${Areas.card()}
   ${OwnerDesk.meBlock()}
   ${Coupon.meBlock()}
   ${Push.meCard()}
   ${Install.card()}
+
+  <h3 class="sub-h">${t("bookH")}</h3>
+  <div class="book">${visited.length
+    ? visited.map(l => `<button data-open-from-me="${esc(l.id)}">${l.user || Art.has(l.id) ? thumbHtml(l, "stamp-art") : ""}<span>${esc(tr(l.name))}</span></button>`).join("")
+    : `<button class="empty" disabled>${t("bookEmpty")}</button>`}</div>
+
+  ${Album.profileBlock()}
+
+  ${Wish.profileBlock()}
+
+  <h3 class="sub-h">${t("titlesH")}</h3>
+  <p class="meta" style="margin:-4px 0 10px">${t("titlesHint")}</p>
+  <div class="titles">${TITLES.map(x => {
+    const on = hasTitle(x), worn = on && profile.title === x.id;
+    return `<div class="title ${on ? "on" : ""} ${worn ? "worn" : ""}"><div class="rank">${on ? "✓" : titleProg(x)}</div>
+      <div><h3>${esc(tr(x.name))}</h3><p>${esc(tr(x.desc))}</p></div>
+      ${on ? `<div class="tbtns">${worn ? `<button class="wear" disabled>${t("worn")}</button>` : `<button class="wear" data-wear="${x.id}">${t("wear")}</button>`}<button class="wear share-mini" data-share-title="${x.id}" aria-label="${t("shareMini")}">📤</button></div>` : "<span></span>"}</div>`;
+  }).join("")}</div>
 
   <h3 class="sub-h">${t("rankH")}</h3>
   ${boardView()}
@@ -719,25 +740,7 @@ function meView() {
       <button class="link" data-delfind="${f.id}" aria-label="✕">✕</button></div></div>`).join("")}</div>
   ${ui.viewFind ? `<img class="lphoto" id="fbig" alt=""><p class="note">${t("findLongPress")}</p>` : ""}` : ""}
 
-  <h3 class="sub-h">${t("titlesH")}</h3>
-  <p class="meta" style="margin:-4px 0 10px">${t("titlesHint")}</p>
-  <div class="titles">${TITLES.map(x => {
-    const on = hasTitle(x), worn = on && profile.title === x.id;
-    return `<div class="title ${on ? "on" : ""} ${worn ? "worn" : ""}"><div class="rank">${on ? "✓" : titleProg(x)}</div>
-      <div><h3>${esc(tr(x.name))}</h3><p>${esc(tr(x.desc))}</p></div>
-      ${on ? `<div class="tbtns">${worn ? `<button class="wear" disabled>${t("worn")}</button>` : `<button class="wear" data-wear="${x.id}">${t("wear")}</button>`}<button class="wear share-mini" data-share-title="${x.id}" aria-label="${t("shareMini")}">📤</button></div>` : "<span></span>"}</div>`;
-  }).join("")}</div>
-
-  <h3 class="sub-h">${t("bookH")}</h3>
-  <div class="book">${visited.length
-    ? visited.map(l => `<button data-open-from-me="${esc(l.id)}">${l.user || Art.has(l.id) ? thumbHtml(l, "stamp-art") : ""}<span>${esc(tr(l.name))}</span></button>`).join("")
-    : `<button class="empty" disabled>${t("bookEmpty")}</button>`}</div>
-
-  ${Album.profileBlock()}
-
-  ${Wish.profileBlock()}
-
-  <h3 class="sub-h">${t("settingsH")}</h3>
+  ${staff || testMode || markMode ? `<h3 class="sub-h">${t("settingsH")}</h3>
   <div class="card">
     <label class="switch" for="s-test"><span>${t("testMode")}<br><span class="meta" style="font-weight:400">${t("testHint")}</span></span>
       <input type="checkbox" id="s-test" ${testMode ? "checked" : ""}></label>
@@ -746,12 +749,16 @@ function meView() {
     ${Object.keys(pins).length ? `<div class="coordbox"><b>${t("pinsH", { n: Object.keys(pins).length })}</b>
       <textarea id="pins-out" readonly rows="4">${esc(pinsText())}</textarea>
       <button type="button" class="ghostbtn" data-copypins>${t("pinsCopy")}</button></div>` : ""}
-  </div>
+  </div>` : ""}
   ${accountCard()}
   ${ui.confirmReset
     ? `<div class="card" style="margin-top:16px"><p style="margin:0">${t("resetQ")}</p>
        <div class="row"><button class="btn danger" data-reset-yes>${t("resetYes")}</button><button class="btn ghost" data-reset-no>${t("cancel")}</button></div></div>`
     : `<button class="btn ghost" style="margin-top:16px" data-reset>${t("reset")}</button>`}
+  ${srv.ready && Server.user ? (ui.delAcc
+    ? `<div class="card danger-card"><p style="margin:0"><b>${t(ui.delAcc === 2 ? "delAccSure2" : "delAccSure")}</b></p><p class="meta" style="margin:0">${t("delAccWhat")}</p>
+       <div class="row"><button class="btn danger" data-delacc-yes>${t(ui.delAcc === 2 ? "delAccGo2" : "delAccGo")}</button><button class="btn ghost" data-delacc-no>${t("cancel")}</button></div></div>`
+    : `<button class="link danger-link" data-delacc>${t("delAcc")}</button>`) : ""}
   <p class="note" style="text-align:center"><a href="privacy.html?lang=${lang}">${t("privacyLink")}</a></p>`;
 }
 
@@ -917,8 +924,29 @@ document.addEventListener("click", async e => {
     catch (err) { const ta = document.getElementById("pins-out"); ta.focus(); ta.select(); }
   }
   else if (d.wear) { profile.title = d.wear; saveProfile(); render(); toast(t("toastWorn", { t: tr(titleById(d.wear).name) })); }
-  else if (b.hasAttribute("data-edit")) { ui.editing = true; render(); }
-  else if (b.hasAttribute("data-cancel")) { ui.editing = false; render(); }
+  else if (b.hasAttribute("data-edit")) Prof.start();
+  else if (b.hasAttribute("data-cancel")) { if (ui.pd && ui.pd.preview) URL.revokeObjectURL(ui.pd.preview); ui.editing = false; ui.pd = null; render(); }
+  else if (ui.editing && Prof.click(b)) {}
+  else if (b.hasAttribute("data-ppl-open")) People.openList();
+  else if (d.person) People.card(d.person);
+  // --- Удалить свой аккаунт ---
+  else if (b.hasAttribute("data-delacc")) { ui.delAcc = 1; render(); }
+  else if (b.hasAttribute("data-delacc-no")) { ui.delAcc = 0; render(); }
+  else if (b.hasAttribute("data-delacc-yes")) {
+    if (ui.delAcc === 1) { ui.delAcc = 2; render(); return; }
+    b.disabled = true;
+    let r = null;
+    try { r = await Server.meetRpc("delete_my_account"); } catch (err) {}
+    if (r !== "ok") { b.disabled = false; toast(t(r === "has_role" ? "delAccRole" : "errServer"), true); return; }
+    ["visits", "mine", "profile", "seenTitles", "testMode", "markMode", "finds", "ascent", "album", "areas"].forEach(store.del); Album.list = []; Album.remote = null;
+    Photos.clear().catch(() => {});
+    if (Server.db) await Server.db.auth.signOut({ scope: "local" }).catch(() => {});
+    Server.user = null; srv = { ...srv, ready: false, others: [], totals: null, board: null, keeper: {} };
+    Owner.info = null; Owner.claims = null; People.data = null;
+    finds = []; visits = {}; mine = []; profile = null; seen = []; testMode = false; markMode = false; ascent = null;
+    srv.role = null; ui.delAcc = 0; toast(t("delAccDone"), true);
+    go("walk");
+  }
   // --- Желания и стена фонариков ---
   else if (Album.handles(d)) Album.click(b);
   else if (Issue.handles(d)) Issue.click(b);
@@ -971,7 +999,7 @@ document.addEventListener("click", async e => {
     Server.user = null; srv = { ...srv, ready: false, others: [], totals: null, board: null, keeper: {} };
     Owner.info = null; Owner.claims = null;
     finds = []; visits = {}; mine = []; profile = null; seen = []; testMode = false; markMode = false; ascent = null;
-    srv.role = null; ui.confirmLogout = false; toast(t("loggedOut"), true);
+    srv.role = null; ui.confirmLogout = false; People.data = null; toast(t("loggedOut"), true);
     go("walk");
   }
   else if (b.hasAttribute("data-reset")) { ui.confirmReset = true; render(); }
@@ -989,6 +1017,7 @@ document.addEventListener("click", async e => {
 
 // Переключатели
 document.addEventListener("change", e => {
+  if (e.target.id === "pd-file") return Prof.file(e.target);
   // Выбрали другой район: загружаем и показываем только его
   if (e.target.hasAttribute("data-area-pick") && e.target.value) {
     const a = e.target.value; rememberArea(a);
@@ -1039,14 +1068,11 @@ document.addEventListener("submit", async e => {
   }
 
   if (e.target.id === "editForm") {
-    const nick = v("e-nick");
-    if (nick.length < 2 || nick.length > 12) return toast(t("nickErr"));
-    if (srv.ready) {
-      try { await Server.updateProfile({ nick }); }
-      catch (err) { return toast(err === "taken" ? t("nickTaken") : err === "bad" ? t("nickBad") : t("errServer")); }
-    }
-    profile.nick = nick; store.set("profile", profile);
-    ui.editing = false; srv.board = null; toast(t("toastSaved")); render(); return;
+    const btn = e.target.querySelector("[type=submit]"); if (btn) btn.disabled = true;
+    const ok = await Prof.save();
+    if (btn) btn.disabled = false;
+    if (!ok) return;
+    ui.editing = false; srv.board = null; Meet.cache = {}; toast(t("toastSaved")); render(); return;
   }
 
   if (e.target.id === "findForm") {
@@ -1150,7 +1176,7 @@ async function boot() {
   if (authErr) history.replaceState(null, "", location.pathname);   // убираем ошибку из адреса
   // Профиль есть на сервере, а на этом телефоне нет (вход через Kakao на новом телефоне)
   if (ok && !profile && Server.user) {
-    try { const sp = await Server.getProfile(); if (sp) { profile = { nick: sp.nick, title: sp.title || null }; store.set("profile", profile); } } catch (e) {}
+    try { const sp = await Server.getProfile(); if (sp) { profile = profFrom(sp); store.set("profile", profile); } } catch (e) {}
   }
   // Итог входа через Kakao
   const kakaoTry = sessionStorage.getItem("nubi_kakao"); sessionStorage.removeItem("nubi_kakao");
@@ -1178,7 +1204,7 @@ async function boot() {
         sp = await Server.getProfile();
       }
       if (sp) {
-        profile = { nick: sp.nick, title: sp.title || profile.title };
+        profile = profFrom(sp, profile);
         store.set("profile", profile);
         srv.ready = true;
         await loadServerData();
@@ -1197,10 +1223,12 @@ async function boot() {
   // Мои встречи (для баннера и непрочитанных) и ссылка на встречу вида ?m=<id>
   const qs = new URLSearchParams(location.search);
   const meetDeep = qs.get("m");
-  if (meetDeep || qs.get("cpn") || qs.get("pl")) history.replaceState(null, "", location.pathname);
+  const invTok = qs.get("inv") || (Server.isKakao() && store.get("pplInv", null));
+  if (meetDeep || qs.get("cpn") || qs.get("pl") || qs.get("inv") || qs.get("ppl")) history.replaceState(null, "", location.pathname);
   BackNav.arm();   // системная кнопка «назад» — по экранам приложения, а не сразу выход
   // Из уведомления: «купон скоро сгорит» → мои купоны; «новая акция» → страница заведения
   if (profile && qs.get("cpn")) go("me");
+  if (profile && qs.get("ppl")) { go("me"); if (srv.ready) People.openList(); }
   if (profile && qs.get("pl")) {
     const [la, ln] = (qs.get("ll") || "").split(",").map(Number);
     Coupon.gotoPlace({ place_id: qs.get("pl"), place_sec: ["sport", "fish", "camp"].includes(qs.get("s")) ? qs.get("s") : "sport", lat: la, lng: ln });
@@ -1210,6 +1238,8 @@ async function boot() {
     Meet.loadMine().then(() => render());
     if (meetDeep && /^[0-9a-f-]{36}$/.test(meetDeep)) Meet.open(meetDeep);
   }
+  if (profile && invTok && /^[A-Za-z0-9]{6,20}$/.test(invTok)) People.acceptInvite(invTok);
+  else if (!profile && qs.get("inv")) store.set("pplInv", qs.get("inv"));
   // Тихо узнаём местоположение, если доступ уже разрешён, — чтобы показать расстояния
   if (profile && navigator.permissions) {
     navigator.permissions.query({ name: "geolocation" }).then(p => {
