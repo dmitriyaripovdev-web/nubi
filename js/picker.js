@@ -6,15 +6,15 @@
 // ============================================================
 window.PICK_TAGS = {
   // о чём желание → места, где по преданию об этом молились или история об этом
-  study:    ["pj_palhakgol", "sw_igo", "pj_hwaseokjeong", "sw_paldalsan", "chamseong", "os_gwollisa", "os_pilbongsan", "as_seongho", "yi_munsusan", "as_danwon", "sn_ibaejae", "pt_sudosa", "gp_surisa", "gmp_hyanggyo", "ay_gyohwa", "gmp_jojeon"],
-  health:   ["geumbul", "sw_nosaegol", "pj_jangmyeongsan", "yeogae", "jeunggeo", "yi_mipyeong", "gp_dangsup", "gm_hoenamu", "gc_chanumul"],
-  love:     ["hongnang", "pj_hongrang", "swingil", "nunmul", "jebudo", "as_byeolmang", "gp_gamtu", "gy_gobong"],
-  children: ["pj_jangmyeongsan", "pj_yongmi", "aegineung", "yongju", "as_jeolgol", "sn_bongguksa", "gp_dorae"],
-  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong", "os_omijang", "yi_yangji", "sn_yuldong", "pt_daedong", "pt_mangisa", "ay_manghae", "asg_taepyeong", "gm_ori", "gm_muui", "bc_wonmi", "gy_choeyeong", "gm_jeongwonyong"],
-  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon", "yi_seokdam", "yi_saenggeo", "as_jinejangteo", "as_byeolmang", "yi_halmisanseong", "sn_bongguksa", "gp_dorae", "pt_mangha", "gp_jeong", "sn_manggyeongam", "uw_morak", "ay_manan", "uw_sageun", "sh_gunja", "gmp_jangneung", "gy_bapalmeoni", "uw_obong", "sh_hayeon"],
+  study:    ["pj_palhakgol", "sw_igo", "pj_hwaseokjeong", "sw_paldalsan", "chamseong", "os_gwollisa", "os_pilbongsan", "as_seongho", "yi_munsusan", "as_danwon", "sn_ibaejae", "pt_sudosa", "gp_surisa", "gmp_hyanggyo", "ay_gyohwa", "gmp_jojeon", "nyj_dasan", "gj_cheonjin", "gj_chilsa"],
+  health:   ["geumbul", "sw_nosaegol", "pj_jangmyeongsan", "yeogae", "jeunggeo", "yi_mipyeong", "gp_dangsup", "gm_hoenamu", "gc_chanumul", "hn_deokpung"],
+  love:     ["hongnang", "pj_hongrang", "swingil", "nunmul", "jebudo", "as_byeolmang", "gp_gamtu", "gy_gobong", "hn_domi", "gj_maehwa", "gj_gamaso"],
+  children: ["pj_jangmyeongsan", "pj_yongmi", "aegineung", "yongju", "as_jeolgol", "sn_bongguksa", "gp_dorae", "gj_gamaso"],
+  work:     ["pj_yongsangsa", "mubongsan", "bonghyeol", "ssangbongsan", "cheondeungsan", "chamseong", "os_omijang", "yi_yangji", "sn_yuldong", "pt_daedong", "pt_mangisa", "ay_manghae", "asg_taepyeong", "gm_ori", "gm_muui", "bc_wonmi", "gy_choeyeong", "gm_jeongwonyong", "nyj_chungnyeong", "gr_ssalbawi", "gj_bunwon"],
+  family:   ["yongju", "choerubaek", "igon", "hyoja-tiger", "pj_bogwangsa", "jeunggeo", "pj_soryeongwon", "yi_seokdam", "yi_saenggeo", "as_jinejangteo", "as_byeolmang", "yi_halmisanseong", "sn_bongguksa", "gp_dorae", "pt_mangha", "gp_jeong", "sn_manggyeongam", "uw_morak", "ay_manan", "uw_sageun", "sh_gunja", "gmp_jangneung", "gy_bapalmeoni", "uw_obong", "sh_hayeon", "hn_bonghak", "gj_eommi", "gr_mangu"],
   // у воды: реки, пруды, колодцы, море
   water:    ["bangamot", "yongsudong", "nangseom", "yukgyodong", "hyeongdo", "jebudo", "geumbul", "yeogae", "salgoji",
-             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon", "as_jaetmeori", "as_byeolmang", "as_soreung", "as_wangjumul", "as_gubongdo", "yi_yongdeoksa", "as_jinejangteo", "sn_tancheon", "sn_yuldong", "sn_pangyo", "pt_simboksa", "pt_noeul", "pt_sudosa", "gp_galchi", "sn_galmachi", "ay_manghae", "ay_manan", "sh_gwangok", "sh_oido", "gmp_sondol", "gy_haengju", "gmp_yonghwa", "gm_gureum"]
+             "sw_yongyeon", "sw_manseok", "sw_seoho", "sw_nosaegol", "pj_jangjamot", "pj_yeoeumtan", "pj_gongsumul", "pj_okdollae", "pj_imjinnaru", "pj_yongyeon", "as_jaetmeori", "as_byeolmang", "as_soreung", "as_wangjumul", "as_gubongdo", "yi_yongdeoksa", "as_jinejangteo", "sn_tancheon", "sn_yuldong", "sn_pangyo", "pt_simboksa", "pt_noeul", "pt_sudosa", "gp_galchi", "sn_galmachi", "ay_manghae", "ay_manan", "sh_gwangok", "sh_oido", "gmp_sondol", "gy_haengju", "gmp_yonghwa", "gm_gureum", "nyj_paldang", "nyj_sujongsa", "hn_misa", "gr_jangja", "gr_wangsuk", "hn_deokpung", "gj_gamaso", "gj_gonjiam", "hn_domi"]
 };
 
 window.Pick = {

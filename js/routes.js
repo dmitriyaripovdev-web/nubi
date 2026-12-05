@@ -82,7 +82,25 @@ window.ROUTES = [
     desc: { ko: "강희맹의 연꽃 연못 관곡지, 신라 마지막 왕을 모신 군자봉, 까마귀 귀 섬 오이도의 노을 — 차로 도는 길입니다.", ru: "Пруд лотосов Кан Химэна, гора Кунджабон с почитанием последнего короля Силлы и закат на «острове вороньих ушей» — маршрут на машине.", en: "Gang Hui-maeng's lotus pond, Gunjabong honouring Silla's last king and sunset at 'crow's ear' Oido — a driving route." } },
   { id: "r_gmp_geumneung", region: "gmp", stops: ["gmp_jangneung", "gmp_hyanggyo"],
     name: { ko: "금릉옛길 — 장릉에서 향교까지", ru: "Старая дорога Кымнын — от Чаннына к хянгё", en: "Geumneung Old Road — Jangneung to the Hyanggyo" },
-    desc: { ko: "아들 인조가 옮겨 모신 원종의 능 장릉에서, 1,200년 넘은 이름 '김포'의 옛 중심 향교까지 걸어갑니다.", ru: "От гробницы Чаннын, куда король Инджо перенёс отца, пешком к конфуцианской школе в старом центре Кимпхо.", en: "From Jangneung, where King Injo reburied his father, on foot to the hyanggyo in the old heart of Gimpo." } }
+    desc: { ko: "아들 인조가 옮겨 모신 원종의 능 장릉에서, 1,200년 넘은 이름 '김포'의 옛 중심 향교까지 걸어갑니다.", ru: "От гробницы Чаннын, куда король Инджо перенёс отца, пешком к конфуцианской школе в старом центре Кимпхо.", en: "From Jangneung, where King Injo reburied his father, on foot to the hyanggyo in the old heart of Gimpo." } },
+  { id: "r_gr_donggu", region: "gr", stops: ["gr_donggureung", "gr_geonwon"],
+    name: { ko: "동구릉 — 억새 덮인 왕릉까지", ru: "Тонгурын — к королевскому кургану под тростником", en: "Donggureung — to the Royal Tomb Under Silver Grass" },
+    desc: { ko: "소와 말의 경주로 정해졌다는 능 자리 입구에서 태조의 억새 무덤 건원릉까지 숲길을 걸어갑니다.", ru: "От входа в Тонгурын, место которого «решил» бег вола и коня, лесной тропой к кургану Тхэджо под тростником.", en: "From the entrance of the site 'decided' by the ox-and-horse race, along forest paths to Taejo's grass-covered Geonwolleung." } },
+  { id: "r_gr_acha", region: "gr", stops: ["gr_achasan", "gr_ssalbawi"],
+    name: { ko: "아차산 — '아차'에서 쌀바위까지", ru: "Ачхасан — от «ачха!» к рисовому камню", en: "Achasan — From 'Oops!' to the Rice Rock" },
+    desc: { ko: "장사가 산을 놓친 아차산 해맞이공원에서 사람 수만큼 쌀이 나왔다는 대성암까지 걸어갑니다.", ru: "От парка рассвета на Ачхасане, где силач уронил гору, пешком к скиту Тэсонам с рисовым камнем.", en: "From Achasan Sunrise Park, where the strongman dropped the mountain, on foot to Daeseongam's rice rock." } },
+  { id: "r_gj_sanseong", region: "gj", stops: ["gj_maehwa", "gj_maebawi", "gj_sungnyeol"],
+    name: { ko: "남한산성 서쪽 성곽길", ru: "Западная стена Намхансансона", en: "Namhansanseong's West Wall" },
+    desc: { ko: "구렁이 처녀의 매화터가 내려다보이는 서문에서 매바위와 청량당을 지나 온조왕과 이서를 모신 숭렬전까지 걸어갑니다.", ru: "От Западных ворот, где видно место сливы девы-змеи, мимо Мэбави и Чхоннянданга к святилищу Онджо и И Со.", en: "From the West Gate overlooking the serpent maiden's plum site, past Hawk Rock and Cheongnyangdang to the shrine of Onjo and Yi Seo." } },
+  { id: "r_hn_chungung", region: "hn", stops: ["hn_iseong", "hn_godujeol"],
+    name: { ko: "위례의 언덕 — 이성산성과 생이고개", ru: "Холмы Вирё — Исонсансон и перевал Сэнъи", en: "Wirye Hills — Iseongsanseong and Saengi Pass" },
+    desc: { ko: "온조가 고른 강 남쪽 땅을 굽어보는 이성산성에서 빈대 때문에 사라진 고두절 고개까지 걸어갑니다.", ru: "От крепости над землёй, выбранной Онджо, пешком к перевалу храма, исчезнувшего из-за клопов.", en: "From the fortress above Onjo's chosen land south of the river, on foot to the pass of the temple undone by bedbugs." } },
+  { id: "r_hn_domi", region: "hn", stops: ["hn_domi", "hn_geomdan"],
+    name: { ko: "도미나루에서 검단산으로", ru: "От переправы Томи к Комдансану", en: "From Domi Ferry to Geomdansan" },
+    desc: { ko: "도미 부인이 배를 탄 나루에서 검단선사의 산 정상까지 — 두 강이 만나는 풍경을 향해 오르는 산길입니다.", ru: "От переправы жены Томи к вершине горы отшельника Комдана — подъём к виду на слияние двух рек.", en: "From Lady Domi's ferry to the hermit Geomdan's summit — a climb toward the view of two rivers meeting." } },
+  { id: "r_nyj_jojan", region: "nyj", stops: ["nyj_dasan", "nyj_sujongsa"],
+    name: { ko: "두물머리 언덕 — 다산에서 수종사까지", ru: "У слияния рек — от Тасана к Сучжонса", en: "Above Dumulmeori — From Dasan to Sujongsa" },
+    desc: { ko: "책 한 짐을 열흘 만에 다 읽었다는 정약용의 집에서 물방울이 종소리를 낸 운길산 수종사까지 — 차로 도는 길입니다.", ru: "От дома Чон Якёна, прочитавшего воз книг за десять дней, к храму водяного колокола на Унгильсане — маршрут на машине.", en: "From the home of Jeong Yak-yong, who read a horseload of books in ten days, to the water-bell temple on Ungilsan — a driving route." } }
 ];
 
 window.Routes = {
