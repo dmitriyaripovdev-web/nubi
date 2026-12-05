@@ -79,7 +79,10 @@ window.ROUTES = [
     desc: { ko: "임금이 집을 지어 준 청백리 이원익의 관감당에서 충무공 곁을 지킨 무의공 이순신의 묘까지 걸어갑니다.", ru: "От дома Кванкамдан честного министра Ли Вонъика пешком к гробнице Мууйгона Ли Сунсина, стоявшего рядом с адмиралом.", en: "From Gwangamdang, the honest minister Yi Won-ik's house, on foot to the tomb of Muuigong Yi Sun-sin, who stood by the admiral." } },
   { id: "r_sh_west", region: "sh", stops: ["sh_gwangok", "sh_gunja", "sh_oido"],
     name: { ko: "연꽃에서 바다까지", ru: "От лотосов к морю", en: "From Lotuses to the Sea" },
-    desc: { ko: "강희맹의 연꽃 연못 관곡지, 신라 마지막 왕을 모신 군자봉, 까마귀 귀 섬 오이도의 노을 — 차로 도는 길입니다.", ru: "Пруд лотосов Кан Химэна, гора Кунджабон с почитанием последнего короля Силлы и закат на «острове вороньих ушей» — маршрут на машине.", en: "Gang Hui-maeng's lotus pond, Gunjabong honouring Silla's last king and sunset at 'crow's ear' Oido — a driving route." } }
+    desc: { ko: "강희맹의 연꽃 연못 관곡지, 신라 마지막 왕을 모신 군자봉, 까마귀 귀 섬 오이도의 노을 — 차로 도는 길입니다.", ru: "Пруд лотосов Кан Химэна, гора Кунджабон с почитанием последнего короля Силлы и закат на «острове вороньих ушей» — маршрут на машине.", en: "Gang Hui-maeng's lotus pond, Gunjabong honouring Silla's last king and sunset at 'crow's ear' Oido — a driving route." } },
+  { id: "r_gmp_geumneung", region: "gmp", stops: ["gmp_jangneung", "gmp_hyanggyo"],
+    name: { ko: "금릉옛길 — 장릉에서 향교까지", ru: "Старая дорога Кымнын — от Чаннына к хянгё", en: "Geumneung Old Road — Jangneung to the Hyanggyo" },
+    desc: { ko: "아들 인조가 옮겨 모신 원종의 능 장릉에서, 1,200년 넘은 이름 '김포'의 옛 중심 향교까지 걸어갑니다.", ru: "От гробницы Чаннын, куда король Инджо перенёс отца, пешком к конфуцианской школе в старом центре Кимпхо.", en: "From Jangneung, where King Injo reburied his father, on foot to the hyanggyo in the old heart of Gimpo." } }
 ];
 
 window.Routes = {
