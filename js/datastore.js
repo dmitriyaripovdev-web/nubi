@@ -78,6 +78,13 @@ window.Data = {
 
   loadMany(list) { return Promise.all(list.map(a => this.load(a))); },
 
+  // Повторно запросить уже загруженные районы — чтобы service worker положил их в копию для офлайна
+  recache() {
+    if (!this.index) return;
+    for (const a of this.loaded) for (const f of this.index.areas[a].files)
+      fetch(`data/${a}/${f}.js?v=${this.index.v}`).catch(() => {});
+  },
+
   // Загрузить район (один раз). Возвращает true, если появились новые данные.
   load(a) {
     if (!this.has(a) || this.loaded.has(a)) return Promise.resolve(false);

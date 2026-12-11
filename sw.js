@@ -7,13 +7,56 @@
 //  • данные районов data/<район>/…?v=… — из копии, если такая версия уже есть (номер в адресе меняется
 //    при обновлении данных);
 //  • оглавление data/index.json — из сети, но не дольше 2,5 с, иначе из копии.
-const CACHE = "nubi-v77";
+const CACHE = "nubi-v78";
 
-self.addEventListener("install", e => self.skipWaiting());
-self.addEventListener("activate", e => e.waitUntil(
-  caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim())
-));
+// Установка: сразу кладём в копию всё, без чего приложение не откроется (страница, скрипты, стили,
+// оглавление данных). Раньше копия наполнялась только при следующем запуске, и после первого визита
+// или после обновления приложение не открывалось без интернета.
+self.addEventListener("install", e => e.waitUntil(precache().catch(() => {}).then(() => self.skipWaiting())));
+
+async function precache() {
+  const c = await caches.open(CACHE);
+  const base = self.registration.scope;
+  const page = await fetch(base + "index.html", { cache: "reload" });
+  if (!page.ok) return;
+  const html = await page.clone().text();
+  await c.put(base + "index.html", page.clone());
+  await c.put(base, page);                     // страницу открывают и как «…/nubi/», и как «…/index.html»
+  // Все файлы, которые подключает index.html: свои + библиотека карты
+  const urls = new Set([base + "data/index.json", base + "manifest.webmanifest"]);
+  for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const u = new URL(m[1], base);
+    if (u.origin === location.origin ? !u.pathname.endsWith(".html") : u.host === "unpkg.com") urls.add(u.href);
+  }
+  await Promise.all([...urls].map(u =>
+    fetch(u, { cache: "reload", mode: u.startsWith(location.origin) ? "same-origin" : "cors" })
+      .then(r => r.ok ? c.put(u, r) : null).catch(() => {})));
+}
+
+// Активация: из старой копии переносим данные районов текущей версии и картинки — иначе после
+// обновления приложения легенды и рисунки без интернета пропадали бы до нового визита в сеть.
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  const keys = (await caches.keys()).filter(k => k !== CACHE);
+  if (keys.length) {
+    const nc = await caches.open(CACHE);
+    let v = null;
+    try { const ix = await nc.match(self.registration.scope + "data/index.json"); if (ix) v = (await ix.json()).v; } catch (err) {}
+    for (const k of keys) {
+      try {
+        const oc = await caches.open(k);
+        for (const req of await oc.keys()) {
+          const u = new URL(req.url);
+          const keep = u.origin === location.origin && (
+            u.pathname.includes("/img/") ||
+            (v != null && u.pathname.includes("/data/") && u.searchParams.get("v") === String(v)));
+          if (keep && !(await nc.match(req))) { const r = await oc.match(req); if (r) await nc.put(req, r); }
+        }
+      } catch (err) {}
+      await caches.delete(k);
+    }
+  }
+  await self.clients.claim();
+})()));
 
 // Сходить в сеть и положить удачный ответ в копию
 function fresh(req, url) {

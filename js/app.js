@@ -1266,4 +1266,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // Service worker — нужен, чтобы приложение можно было установить на телефон и открывать без интернета
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Service worker взял страницу под контроль (первый визит или обновление) — районы, загруженные
+  // до этого, ещё не в копии; запрашиваем их повторно, чтобы они открывались и без интернета
+  navigator.serviceWorker.addEventListener("controllerchange", () => Data.recache());
+}
