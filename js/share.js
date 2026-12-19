@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — «Поделиться»: карточки для соцсетей и мессенджеров
+// 밖콕 — «Поделиться»: карточки для соцсетей и мессенджеров
 // 1) Печать: карточка с картинкой легенды и красной печатью (или со своим фото).
 // 2) Желание: фонарик / ленточка / замочек / монетка у места желаний.
 // 3) Челлендж пройден и новое звание.
@@ -79,7 +79,7 @@ window.Share = {
     const top = -((sl.length - 1) * 50) / 2 - 30;
     sl.forEach((x, i) => ctx.fillText(x, 0, top + i * 50));
     ctx.font = `700 30px ${this.sans}`; ctx.fillText(date, 0, 66);
-    ctx.font = `700 34px ${this.serif}`; ctx.fillText(foot || "누비 · 도장", 0, 116);
+    ctx.font = `700 34px ${this.serif}`; ctx.fillText(foot || "밖콕 · 도장", 0, 116);
     ctx.restore();
   },
   // Полоса внизу: логотип и адрес
@@ -88,7 +88,7 @@ window.Share = {
     ctx.save();
     ctx.fillStyle = dark ? "#1f2a44" : "rgba(255,255,255,.14)"; ctx.fillRect(0, H - 96, W, 96);
     ctx.fillStyle = "#fff"; ctx.textBaseline = "alphabetic";
-    ctx.textAlign = "left"; ctx.font = `700 40px ${this.serif}`; ctx.fillText("누비", 60, H - 34);
+    ctx.textAlign = "left"; ctx.font = `700 40px ${this.serif}`; ctx.fillText("밖콕", 60, H - 34);
     ctx.font = `400 28px ${this.sans}`; ctx.textAlign = "right"; ctx.globalAlpha = 0.85;
     ctx.fillText(this.host(), W - 60, H - 38);
     ctx.restore();
@@ -169,12 +169,12 @@ window.Share = {
   },
 
   // ── Отправка: окно с готовой карточкой и выбором — KakaoTalk или другие приложения ──
-  // KakaoTalk получает «карточку-ссылку» (картинка + кнопка «누비에서 보기»), по ней открывается место.
+  // KakaoTalk получает «карточку-ссылку» (картинка + кнопка «밖콕에서 보기»), по ней открывается место.
   // Меню телефона (navigator.share) в Kakao передаёт только картинку, без ссылки, поэтому Kakao — отдельно.
   async send(file, text) {
     const lines = String(text || "").split("\n");
     const link = lines.find(x => /^https?:\/\//.test(x)) || this.link();
-    const title = lines.filter(x => x && !/^https?:\/\//.test(x)).join(" ") || "누비";
+    const title = lines.filter(x => x && !/^https?:\/\//.test(x)).join(" ") || "밖콕";
     this.sheet(file, text, { title, link });
   },
   fallback(file, text) {
@@ -248,7 +248,7 @@ window.Share = {
         // поэтому ссылку на всякий случай кладём в буфер обмена
         if (navigator.clipboard) navigator.clipboard.writeText(meta.link).then(() => toast(t("shareLinkCopied"), true)).catch(() => {});
         try {
-          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, title: "누비" }); done(); return; }
+          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, title: "밖콕" }); done(); return; }
         } catch (err) { if (err && err.name === "AbortError") return; }
         done(); this.fallback(file, text);
         return;

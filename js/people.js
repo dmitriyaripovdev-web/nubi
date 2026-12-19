@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — фото профиля, «о себе», карточка человека и «Мои люди»
+// 밖콕 — фото профиля, «о себе», карточка человека и «Мои люди»
 // Сервер: 39_ПРОФИЛЬ_ЛЮДИ_АККАУНТ.sql
 // Безопасность: никому не показываем, где и когда человек ставил печати — только сколько.
 // «Своими» становятся только после общей встречи или по приглашению, и только взаимно.
@@ -247,7 +247,7 @@ const People = {
       return;
     } catch (e) {}
     try {
-      if (navigator.share) await navigator.share({ title: "누비", text, url: link });
+      if (navigator.share) await navigator.share({ title: "밖콕", text, url: link });
       else { await navigator.clipboard.writeText(text + "\n" + link); toast(t("shareLinkCopied"), true); }
     } catch (e) {}
   },

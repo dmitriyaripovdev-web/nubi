@@ -175,7 +175,8 @@ Data.put("legends", [
   ru:"Когда мать слегла, сын ходил за лекарством через горы в город за десятки ли. Тронутый его преданностью, тигр стал возить юношу на спине.",
   en:"When his mother fell ill, the son crossed the mountains to fetch medicine from a town many miles away. Moved by his devotion, a tiger began carrying him on its back."}},
 
-{id:"aegineung", region:"hs", lat:null, lng:null,
+{id:"aegineung", region:"hs", lat:37.197358, lng:126.832271, // Kakao: 화성남양리 신빈김씨묘역, 남양리 산131-17
+
  name:{ko:"애기능", ru:"«Детская гробница»", en:"Aegineung"},
  place:{ko:"화성시 남양읍", ru:"Хвасон, Намъян", en:"Namyang, Hwaseong"},
  legend:{

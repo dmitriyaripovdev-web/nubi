@@ -1023,3 +1023,39 @@ body.noscroll{overflow:hidden}
 .danger-link{display:block;margin:18px auto 0;color:var(--seal)}
 .danger-card{margin-top:16px;border-color:var(--seal)}
 .pe-ava-btns .btn,.ppl-act .btn{margin:0}
+/* Замочек на двоих: код, QR и форма второго человека */
+.wishbox .lockjoin,.wishbox .lockwait{display:grid;gap:8px;margin:4px 0 8px}
+.wishbox #lock-name,.wishbox #lock-name2,.wishbox #lock-code{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,230,184,.35);background:rgba(255,255,255,.08);color:inherit;padding:10px 12px;font:inherit;margin-bottom:8px}
+.wishbox #lock-code{font-size:20px;letter-spacing:.3em;text-align:center}
+.lockwait{text-align:center}
+.lockcode{font-size:34px;font-weight:800;letter-spacing:.18em;color:#ffe6b8;margin:4px 0}
+.lockqr{width:180px;height:180px;margin:0 auto;background:#fff;border-radius:12px;padding:6px}
+.lockqr svg{width:100%;height:100%}
+/* Праздники и события (events.js) */
+.evbox{margin:10px 0 14px;padding:12px;border-radius:16px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.06)}
+.evbox h3{margin:0 0 8px}
+.evcard{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.06)}
+.evcard:first-of-type{border-top:0}
+.evcard img,.evcard .evimg{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#f3ead9;display:grid;place-items:center;font-size:28px}
+.evbody b{display:block;line-height:1.3}
+.evrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.evlive{background:#C8402F;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:700}
+.evpin{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #D9962B;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mapbtn.evtoggle{bottom:auto;top:12px;left:12px;right:auto}
+.mapbtn.evtoggle[aria-pressed="false"]{opacity:.6}
+/* Оценки и отзывы (ratings.js) */
+.rbox .rhead{display:flex;align-items:center;gap:6px;margin:4px 0}
+.stars{color:#D9962B;letter-spacing:1px}
+.stars.big{font-size:20px}
+.rpick{display:flex;gap:4px;margin:6px 0}
+.rstar{border:0;background:none;font-size:30px;line-height:1;color:#d8d0c0;cursor:pointer;padding:2px}
+.rstar.on{color:#D9962B}
+.rform textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(0,0,0,.15);padding:10px;font:inherit;margin-bottom:8px}
+.ritem{border-top:1px solid rgba(0,0,0,.06);padding:8px 0}
+.ritem p{margin:4px 0}
+.rmine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+/* Окно согласия на геоданные (geo.js) */
+.locask{position:fixed;inset:0;z-index:3000;background:rgba(20,16,10,.55);display:grid;place-items:center;padding:18px}
+.locask-card{background:var(--surface,#fff);color:inherit;border-radius:18px;padding:18px;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.locask-card h3{margin:0 0 8px}
+.locask-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}

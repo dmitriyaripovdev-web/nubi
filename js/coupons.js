@@ -1,6 +1,6 @@
 // ============================================================
 // Купоны хозяев и кабинет хозяина места.
-// Скидку даёт само заведение — деньги через 누비 не проходят, купоны не продаются.
+// Скидку даёт само заведение — деньги через 밖콕 не проходят, купоны не продаются.
 // Купон выдаёт сервер, когда человек выполнил условие хозяина:
 //   stamp — печать у выбранной легенды, challenge — пройденный челлендж,
 //   meet — отметился на встрече у заведения, here — стоит у самого заведения.
@@ -231,7 +231,7 @@ window.Coupon = {
         </div>
         ${st === "ok" ? `<p class="meta">${t("cpShowHint")}</p>` : ""}
         <div class="links">
-          <a href="https://map.kakao.com/link/map/${encodeURIComponent(c.place_name || "누비")},${c.lat},${c.lng}" target="_blank" rel="noopener">${Ico("map")} ${t("kakao")}</a>
+          <a href="https://map.kakao.com/link/map/${encodeURIComponent(c.place_name || "밖콕")},${c.lat},${c.lng}" target="_blank" rel="noopener">${Ico("map")} ${t("kakao")}</a>
           <button data-a="place">${Ico("pin")} ${t("cpOpenPlace")}</button>
         </div>
         ${st === "ok" ? `<button class="link cp-report" data-a="report">${Ico("flag")} ${t("cpReport")}</button>` : ""}
@@ -474,7 +474,7 @@ window.OwnerDesk = {
       ${this.dealCard(st)}`;
   },
 
-  // Скидка для групп из встреч 누비: видна в карточке встречи у этого места
+  // Скидка для групп из встреч 밖콕: видна в карточке встречи у этого места
   dealCard(st) {
     const i = Owner.get(this.cur && this.cur.pid) || {};
     return `<div class="card soft od-deal"><h3>${Ico("users")} ${t("odDealH")}</h3>

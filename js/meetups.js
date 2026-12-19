@@ -1,6 +1,6 @@
 // ============================================================
 // Встречи «Пойти вместе» и чат встречи.
-// Встреча привязана к месту из 누비. Создают и участвуют — через Kakao.
+// Встреча привязана к месту из 밖콕. Создают и участвуют — через Kakao.
 // Явка: «Я на месте» по GPS или отметка организатора. Неявки — ступенчатые ограничения.
 // Чат — только участникам, сообщения приходят сразу (realtime), без интернета — раз в 15 с.
 // ============================================================
@@ -154,7 +154,7 @@ window.Meet = {
     const secs = ["all", "walk", "sport", "fish", "camp"];
     const secLbl = s => s === "all" ? t("mfAll") : `${SEC_ICON[s]} ${esc(I18N[lang].secs[s][0])}`;
     const areaLbl = area === "any" ? t("mfAnyArea") : area === "all" ? (Geo.last ? t("mfNear", { n: this.NEAR_KM }) : t("cityNear")) : regionName(area);
-    return topBar() + (sec === "walk" ? `<div class="top"><div class="brand">누비<small>${t("sub")}</small></div></div>` : secTop(sec)) + `<h2 class="sec-h">${t("mH")}</h2>
+    return topBar() + (sec === "walk" ? `<div class="top"><div class="brand">밖콕<small>${t("sub")}</small></div></div>` : secTop(sec)) + `<h2 class="sec-h">${t("mH")}</h2>
     <p class="meta">${t("mIntroAll")}</p>
     ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
     ${srv.ready && !kakao ? `<div class="card soft"><p style="margin:0 0 8px">${t("mNeedKakao")}</p>
@@ -637,7 +637,7 @@ window.Meet = {
       const url = location.origin + location.pathname + "?m=" + c.id;
       const text = t("mShareText", { t: c.m.title, w: this.whenShort(c.m.starts_at), p: c.m.place_name });
       try {
-        if (navigator.share) await navigator.share({ title: "누비", text, url });
+        if (navigator.share) await navigator.share({ title: "밖콕", text, url });
         else { await navigator.clipboard.writeText(text + "\n" + url); toast(t("shareLinkCopied"), true); }
       } catch (err) {}
     }

@@ -7,7 +7,7 @@
 //  • данные районов data/<район>/…?v=… — из копии, если такая версия уже есть (номер в адресе меняется
 //    при обновлении данных);
 //  • оглавление data/index.json — из сети, но не дольше 2,5 с, иначе из копии.
-const CACHE = "nubi-v79";
+const CACHE = "nubi-v80";
 
 // Установка: сразу кладём в копию всё, без чего приложение не откроется (страница, скрипты, стили,
 // оглавление данных). Раньше копия наполнялась только при следующем запуске, и после первого визита
@@ -100,8 +100,8 @@ self.addEventListener("fetch", e => {
 // (например, несколько сообщений одного чата — одно уведомление со свежим текстом).
 self.addEventListener("push", e => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "누비", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "누비", {
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: "밖콕", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "밖콕", {
     body: d.body || "",
     icon: "icons/icon-192.png",
     badge: "icons/icon-192.png",
@@ -111,7 +111,7 @@ self.addEventListener("push", e => {
   }));
 });
 
-// Нажали на уведомление: открываем 누비 на нужном экране (или переводим туда уже открытое окно)
+// Нажали на уведомление: открываем 밖콕 на нужном экране (или переводим туда уже открытое окно)
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;

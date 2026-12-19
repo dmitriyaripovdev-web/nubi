@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — разделы «Спорт», «Рыбалка», «Кемпинг» (на открытых данных)
+// 밖콕 — разделы «Спорт», «Рыбалка», «Кемпинг» (на открытых данных)
 // У каждого раздела своя нижняя панель: Места · Карта · Общение · Профиль · Нуби
 // Данные мест — в data/<район>/places.js (загружает js/datastore.js)
 // ============================================================
@@ -40,10 +40,10 @@ const kakaoLink = p => p.lat != null
   ? `https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}`
   : `https://map.kakao.com/link/search/${encodeURIComponent(p.addr.replace(/\s*\(.*\)$/, ""))}`;
 
-// Шапка раздела: «누비 / Спорт» и сколько мест
+// Шапка раздела: «밖콕 / Спорт» и сколько мест
 function secTop(s) {
   const n = Data.index ? Data.total(s) : secPlaces(s).length;
-  return `<div class="top"><div class="brand">누비<small>${esc(I18N[lang].secs[s][0])}</small></div>
+  return `<div class="top"><div class="brand">밖콕<small>${esc(I18N[lang].secs[s][0])}</small></div>
     <div class="stampcount">${t("placesN", { n })}</div></div>`;
 }
 
@@ -173,6 +173,7 @@ function placeView(p) {
     ${rows.join("")}
     ${Owner.block(p)}
     ${Coupon.placeBlock(p)}
+    ${Rate.block(p.id, sec)}
     ${Push.followBtn(p) ? `<div class="card soft follow-card">${Push.followBtn(p)}</div>` : ""}
     <div class="place info">${info.join("")}</div>
     <div class="links">
@@ -233,7 +234,7 @@ function talkViewOld() {
   <div class="empty-feed"><span>💬</span><p class="meta">${t("talkEmpty")}</p></div>`;
 }
 
-// ===== Вкладка «Нуби»: выбор раздела =====
+// ===== Вкладка «Bakkok»: выбор раздела =====
 function sectionsView() {
   const s = I18N[lang].secs;
   const cnt = k => k === "walk" ? t("legendsN", { n: all().length }) : k === "cult" ? "" : t("placesN", { n: secPlaces(k).length });

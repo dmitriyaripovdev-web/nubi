@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — АДМИНКА (admin.html)
+// 밖콕 — АДМИНКА (admin.html)
 // Вход через Kakao. Пускает только владельца (owner) и админов (admin) —
 // это проверяет сервер (функции is_admin / is_owner, 14_РОЛИ_И_ЖУРНАЛ.sql),
 // поэтому чужой человек, даже зная адрес, ничего не увидит и не изменит.
@@ -266,7 +266,7 @@ function draw() {
     ["claims", p.claims], ["reports", p.reports], ["coupons", ""], ["people", ""], ["places", ""], ["team", ""], ["log", ""]];
   const withFilter = ["legends", "finds", "pins", "wishes", "claims"].includes(A.tab);
   root.innerHTML = `
-    <div class="adm-top"><h1><a href="./" style="color:inherit;text-decoration:none">← 누비</a><small>${tx("title")}</small></h1>
+    <div class="adm-top"><h1><a href="./" style="color:inherit;text-decoration:none">← 밖콕</a><small>${tx("title")}</small></h1>
       <div class="lang"><button data-alang="ru" aria-pressed="${admLang === "ru"}">RU</button><button data-alang="ko" aria-pressed="${admLang === "ko"}">한</button></div></div>
     <div class="adm-tabs">${tabs.map(([k, n]) => `<button data-atab="${k}" aria-pressed="${A.tab === k}">${tx(k)}${n ? `<span class="badge">${n}</span>` : ""}</button>`).join("")}</div>
     ${A.tab === "people" || A.tab === "places" ? `<div class="search"><input id="aq" value="${esc(A.q)}" placeholder="${esc(tx(A.tab === "people" ? "userSearch" : "placeSearch"))}"><button data-aq>${tx("find")}</button></div>` : ""}
@@ -831,7 +831,7 @@ async function fixMissingPhotos() {
 
 // ---------- Запуск ----------
 function gate(msg, withLogin) {
-  document.getElementById("adm").innerHTML = `<div class="adm-top"><h1>누비<small>${tx("title")}</small></h1>
+  document.getElementById("adm").innerHTML = `<div class="adm-top"><h1>밖콕<small>${tx("title")}</small></h1>
     <div class="lang"><button data-alang="ru" aria-pressed="${admLang === "ru"}">RU</button><button data-alang="ko" aria-pressed="${admLang === "ko"}">한</button></div></div>
     <div class="center"><p>${msg}</p>
     ${withLogin ? `<button class="kakao-btn" data-akakao>${tx("kakao")}</button>` : ""}

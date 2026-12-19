@@ -61,7 +61,7 @@ window.Nearby = {
          <button class="btn ghost" data-meet-new="walk:${esc(l.id)}">${Ico("plus")} ${t("mCreateHere")}</button>`;
   },
 
-  // Поесть и кофе: партнёры 누비 с купоном — первыми, потом ближайшие места из Kakao
+  // Поесть и кофе: партнёры 밖콕 с купоном — первыми, потом ближайшие места из Kakao
   food(l, p) {
     const partners = (Coupon.list || []).filter(c => Geo.distance(p, c) <= 2000);
     const seen = new Set();
@@ -122,7 +122,7 @@ window.Listen = {
   on: null,   // id легенды, которую сейчас читаем
   ok() { return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window; },
   voice() {
-    const want = { ko: "ko", ru: "ru", en: "en" }[lang];
+    const want = { ko: "ko", ru: "ru", en: "en", ja: "ja", zh: "zh" }[lang];
     const vs = speechSynthesis.getVoices();
     return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want)) || null;
   },
@@ -147,7 +147,7 @@ window.Listen = {
     const v = this.voice();
     chunks.forEach((c, i) => {
       const u = new SpeechSynthesisUtterance(c);
-      u.lang = { ko: "ko-KR", ru: "ru-RU", en: "en-US" }[lang]; if (v) u.voice = v; u.rate = 0.95;
+      u.lang = { ko: "ko-KR", ru: "ru-RU", en: "en-US", ja: "ja-JP", zh: "zh-CN" }[lang]; if (v) u.voice = v; u.rate = 0.95;
       if (i === chunks.length - 1) u.onend = () => { if (this.on === id) { this.on = null; render(); } };
       speechSynthesis.speak(u);
     });

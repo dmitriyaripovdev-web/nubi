@@ -2,7 +2,7 @@
 window.I18N = window.I18N || {};
 I18N.en = {
   sub:"Legend Walk", stamps:"Stamps",
-  navWalk:"Legends", navMap:"Map", navChal:"Challenges", navMe:"Profile", navMore:"Nubi",
+  navWalk:"Legends", navMap:"Map", navChal:"Challenges", navMe:"Profile", navMore:"밖콕",
   all:"All", sealGot:"Got", back:"← Back", userLegend:"submitted by {n}", tagUser:"user", where:"Location",
   addBtn:"+ Submit a legend",
   // Отметка по GPS
@@ -31,9 +31,9 @@ I18N.en = {
   fPlace:"Address or directions", fPlacePh:"e.g. Hyangnam, Hwaseong",
   fStory:"The legend", fStoryPh:"What locals tell, what the sign says",
   fSubmit:"Submit legend", fNote:"Saved on this phone only for now. Once the server is connected, everyone will see it. Write in any language.",
-  // Раздел «Нуби»
-  moreH:"More in Nubi", inUse:"Live", soon:"Coming soon",
-  // Разделы во вкладке «Нуби». Ключи старые (их ждёт app.js), содержимое — под идеи команды:
+  // Раздел «Bakkok»
+  moreH:"More in Bakkok", inUse:"Live", soon:"Coming soon",
+  // Разделы во вкладке «Bakkok». Ключи старые (их ждёт app.js), содержимое — под идеи команды:
   // meet = футзал, gear = кемпинг, cup = рыбалка, cult = турниры и челленджи
   sec:{walk:["Legend Walk","Visit legendary places, collect stamps"], meet:["Futsal","Team matching by skill and fair-play rating, local team rankings"], gear:["Camping","Campsites, reviews, find people to go with"],
        cup:["Fishing","Fishing spots, catch log, angler meetups"], cult:["Contests & Challenges","Local contests, time-limited challenges"]},
@@ -117,7 +117,7 @@ Object.assign(I18N.en, {
 // ===== Kakao login =====
 Object.assign(I18N.en, {
   kakaoStart:"Continue with Kakao", kakaoLink:"Connect Kakao", orNick:"or start with a nickname only",
-  kakaoIn:"You're signed in with Kakao. Just pick a nickname for Nubi.",
+  kakaoIn:"You're signed in with Kakao. Just pick a nickname for Bakkok.",
   accountH:"Account", kakaoLinked:"Kakao connected",
   accountKakao:"Sign in with Kakao on another phone and your stamps and points will be there.",
   // Выход из аккаунта и тексты для уже вошедших через Kakao
@@ -129,7 +129,7 @@ Object.assign(I18N.en, {
   talkSoonIn:"Coming soon",
   secDemoNoteIn:"Sport, fishing and camping are a demo on open city data. Chat and booking are coming soon — you're already signed in with Kakao, nothing else to do.",
   // Кнопка админ-панели в профиле (только владелец и админы)
-  adminH:"누비 team",
+  adminH:"밖콕 team",
   adminOpen:"Open admin panel",
   adminNote:"You're an admin: review legends, signs, pins, lanterns and reports.",
   adminOwnerNote:"You're the owner: review everything and assign admins.",
@@ -174,9 +174,9 @@ Object.assign(I18N.en, {
   cityPick:"Choose a city",
   citySearch:"City: Suwon, 수원…",
   cityRecent:"Recent",
-  cityNone:"This city isn't in 누비 yet",
+  cityNone:"This city isn't in 밖콕 yet",
   kakaoOk:"Kakao connected",
-  kakaoTaken:"This Kakao account is already connected to another Nubi profile. You can sign in to that profile, but the temporary records on this phone won't move over.",
+  kakaoTaken:"This Kakao account is already connected to another Bakkok profile. You can sign in to that profile, but the temporary records on this phone won't move over.",
   kakaoSwitch:"Sign in to that profile", kakaoErr:"Kakao login failed: {e}"
 });
 
@@ -224,10 +224,10 @@ Object.assign(I18N.en, {
   claimSent:"Request sent! After review you'll be able to manage the place.",
   claimErr:{not_kakao:"Log in with Kakao first.", has_owner:"This place already has a verified owner.", pending:"Your request is already under review.", bad:"Enter a phone and attach a photo.", banned:"Your account is blocked.", no_user:"No connection to the server."},
   shareBtn:"Share photo with stamp", shareHint:"Send the card to KakaoTalk, Instagram, Telegram or anywhere. 'With my photo' puts the stamp on your own photo; the photo stays on your phone.",
-  shareText:"I got a stamp at “{n}” — 누비", shareMaking:"Making the card…", shareErr:"Couldn't make the card. Try another photo.",
+  shareText:"I got a stamp at “{n}” — 밖콕", shareMaking:"Making the card…", shareErr:"Couldn't make the card. Try another photo.",
   shareSaved:"Card saved to your phone, text with link copied.",
-  shareStampBtn:"Share my stamp", sharePhotoBtn:"With my photo", shareMini:"Share", shareErr2:"Couldn't make the card. Please try again.", cardStamp:"Stamp collected", cardStampTotal:"Stamps in 누비 so far: {n}", cardWish_lantern:"Wish lantern", cardWish_ribbon:"Wish ribbon", cardWish_lock:"Love lock", cardWish_coin:"Lucky coin", cardWishSecret:"A wish was made — and it's a secret 🤫", cardWishJoin:"Make yours too — wish places in 누비", wishShareText_lantern:"I sent up a wish lantern at “{n}” 🏮 — 누비", wishShareText_ribbon:"I tied a wish ribbon at “{n}” 🎀 — 누비", wishShareText_lock:"We hung a lock at “{n}” 🔒 — 누비", wishShareText_coin:"I tossed a lucky coin at “{n}” 🪙 — 누비", wishShareAsk:"Wish made! Tell your friends", cardCh:"Challenge complete", cardChTitle:"Title: {t}", chShareText:"I completed the “{n}” challenge 🏆 — 누비", cardTitle:"New title", titleShareText:"I earned a new title in 누비: “{n}” 🎖️",
-  albShoot:"Photo on the spot", albHint:"Take a photo of the place — the app adds a filter and the stamp. It goes to 'My album'.", albH:"My album", albEmpty:"Photos you take at legend places will gather here: tap '📷 Photo on the spot' on a place.", albKakaoNote:"Photos are kept only on this phone. Sign in with Kakao so your album survives a phone change.", albTooFar:"On-the-spot photos only work nearby: you are {d} away (need within {r} m).", albF_paper:"Old paper", albF_ink:"Ink", albF_frame:"Frame", albF_plain:"No filter", albSave:"Save", albDone:"Done", albErr:"Couldn't save the photo.", albSaved:"Photo added to 'My album'.", albDownloaded:"Photo saved to your phone (Downloads) and to 'My album'.", albShareText:"I visited “{n}” — 누비", albToPlace:"Go to place", albDel:"Delete", albDelSure:"Really delete?", albDeleted:"Photo deleted.", albRotate:"Rotate", shareKakao:"KakaoTalk", shareOther:"Other apps", shareKakaoDesc:"누비 — walk Korea's legends", shareKakaoBtn:"Open in 누비", shareLinkCopied:"Link copied — you can paste it into the chat.", careH:"It sounds like things are hard right now", careText:"You're not alone. If you'd like to talk to a real person, Korea has free 24-hour lines: 109 — suicide prevention, and 1577-0199 — mental health crisis line. You can call right now.", careNote:"If you or someone near you is in danger, call 119 or 112.", wishTooFar:"Wishes are made on the spot: you are {d} away (need within {r} m).", fulfillSure:"Really came true?", unfulfillBtn:"Back to the sky", unfulfilledOk:"The wish is back in the sky.",
+  shareStampBtn:"Share my stamp", sharePhotoBtn:"With my photo", shareMini:"Share", shareErr2:"Couldn't make the card. Please try again.", cardStamp:"Stamp collected", cardStampTotal:"Stamps in 밖콕 so far: {n}", cardWish_lantern:"Wish lantern", cardWish_ribbon:"Wish ribbon", cardWish_lock:"Love lock", cardWish_coin:"Lucky coin", cardWishSecret:"A wish was made — and it's a secret 🤫", cardWishJoin:"Make yours too — wish places in 밖콕", wishShareText_lantern:"I sent up a wish lantern at “{n}” 🏮 — 밖콕", wishShareText_ribbon:"I tied a wish ribbon at “{n}” 🎀 — 밖콕", wishShareText_lock:"We hung a lock at “{n}” 🔒 — 밖콕", wishShareText_coin:"I tossed a lucky coin at “{n}” 🪙 — 밖콕", wishShareAsk:"Wish made! Tell your friends", cardCh:"Challenge complete", cardChTitle:"Title: {t}", chShareText:"I completed the “{n}” challenge 🏆 — 밖콕", cardTitle:"New title", titleShareText:"I earned a new title in 밖콕: “{n}” 🎖️",
+  albShoot:"Photo on the spot", albHint:"Take a photo of the place — the app adds a filter and the stamp. It goes to 'My album'.", albH:"My album", albEmpty:"Photos you take at legend places will gather here: tap '📷 Photo on the spot' on a place.", albKakaoNote:"Photos are kept only on this phone. Sign in with Kakao so your album survives a phone change.", albTooFar:"On-the-spot photos only work nearby: you are {d} away (need within {r} m).", albF_paper:"Old paper", albF_ink:"Ink", albF_frame:"Frame", albF_plain:"No filter", albSave:"Save", albDone:"Done", albErr:"Couldn't save the photo.", albSaved:"Photo added to 'My album'.", albDownloaded:"Photo saved to your phone (Downloads) and to 'My album'.", albShareText:"I visited “{n}” — 밖콕", albToPlace:"Go to place", albDel:"Delete", albDelSure:"Really delete?", albDeleted:"Photo deleted.", albRotate:"Rotate", shareKakao:"KakaoTalk", shareOther:"Other apps", shareKakaoDesc:"밖콕 — walk Korea's legends", shareKakaoBtn:"Open in 밖콕", shareLinkCopied:"Link copied — you can paste it into the chat.", careH:"It sounds like things are hard right now", careText:"You're not alone. If you'd like to talk to a real person, Korea has free 24-hour lines: 109 — suicide prevention, and 1577-0199 — mental health crisis line. You can call right now.", careNote:"If you or someone near you is in danger, call 119 or 112.", wishTooFar:"Wishes are made on the spot: you are {d} away (need within {r} m).", fulfillSure:"Really came true?", unfulfillBtn:"Back to the sky", unfulfilledOk:"The wish is back in the sky.",
   reportBtn:"Report", reportOk:"Thank you! The admin will check it.",
   starsBtn:"Constellation of wishes come true · {n}", starsH:"Constellation of wishes come true", starsText:"These wishes came true. They never fade.", starsBack:"Back to the sky",
   wishStep3:"Hang a lantern — it lights up in the sky right away, without your name",
@@ -254,9 +254,9 @@ Object.assign(I18N.en, {
   issNotePh:"E.g. the text has faded and can't be read",
   issNoteHist:"What's wrong in the story?",
   issNoteHistPh:"What is wrong and what is correct (and how you know, if you can)",
-  issPrivacy:"Please don't photograph people's faces or car plates. Only the 누비 team sees reports.",
+  issPrivacy:"Please don't photograph people's faces or car plates. Only the 밖콕 team sees reports.",
   issSend:"Send",
-  issThanks:"Thank you! Your report went to the 누비 team.",
+  issThanks:"Thank you! Your report went to the 밖콕 team.",
   issNeedPhoto:"A photo of the problem is needed.",
   issNeedNote:"Please describe what's wrong in the story.",
   issTooFar:"Reports only work on the spot: you are {d} away (need within {r} m).",
@@ -305,10 +305,10 @@ Object.assign(I18N.en, {
   mHowH:"How to create a meetup",
   mHow:"Open a place in the 'Places' tab and tap 'Create a meetup here'.",
   mToPlaces:"To places",
-  mRulesShort:"Meetups only at public places in 누비, ages 19+.",
+  mRulesShort:"Meetups only at public places in 밖콕, ages 19+.",
   mRulesBtn:"Meetup rules",
   mRulesH:"Meetup rules",
-  mRulesList:"Meetups happen only at places in 누비: sports facilities, parks, legend places, fishing spots, campsites. After 22:00 — only sports and camping.|You must be 19 or older.|Can't make it? Cancel at least 24 hours ahead. Your spot goes straight to the waitlist.|When you arrive, tap '📍 I'm here': attendance is recorded and you get the 'Walked together' stamp.|No-show without cancelling: 1st — a warning, 2nd — 7 days with only one meetup at a time, 3rd — 30 days without meetups. Five show-ups in a row erase one no-show.|If a meetup doesn't happen due to weather, closure or the host cancelling — nobody is penalised.|No phone numbers, links (except a Kakao open chat) or swearing in the chat. Selling, investment pitches and MLM are forbidden.|The exact meeting point and chat are visible only to participants. Reports from three people hide a meetup until it's checked.|In an emergency call 112 or 119.|누비 connects people; participants are responsible for the meetup itself.",
+  mRulesList:"Meetups happen only at places in 밖콕: sports facilities, parks, legend places, fishing spots, campsites. After 22:00 — only sports and camping.|You must be 19 or older.|Can't make it? Cancel at least 24 hours ahead. Your spot goes straight to the waitlist.|When you arrive, tap '📍 I'm here': attendance is recorded and you get the 'Walked together' stamp.|No-show without cancelling: 1st — a warning, 2nd — 7 days with only one meetup at a time, 3rd — 30 days without meetups. Five show-ups in a row erase one no-show.|If a meetup doesn't happen due to weather, closure or the host cancelling — nobody is penalised.|No phone numbers, links (except a Kakao open chat) or swearing in the chat. Selling, investment pitches and MLM are forbidden.|The exact meeting point and chat are visible only to participants. Reports from three people hide a meetup until it's checked.|In an emergency call 112 or 119.|밖콕 connects people; participants are responsible for the meetup itself.",
   mGoingTag:"going",
   mHostTag:"host",
   mWaitTag:"waitlist",
@@ -324,7 +324,7 @@ Object.assign(I18N.en, {
   mBlock2:"After two no-shows you can join only one meetup at a time until {d}.",
   mBlock3:"Because of no-shows, meetups are unavailable until {d}. Legends, stamps and lanterns work as usual.",
   mRel:"came {y} of {n}",
-  mRelNew:"new to 누비",
+  mRelNew:"new to 밖콕",
   mCreateH:"New meetup",
   mActivity:"Sport",
   mTitle:"Title",
@@ -408,7 +408,7 @@ Object.assign(I18N.en, {
   mJoinedWait:"You're on the waitlist.",
   mWarnNoShow:"Please cancel ahead if you can't make it.",
   mTooFar:"You're far from the meeting place ({d}). Check-in works within 300 m.",
-  mShareText:"누비 meetup '{t}', {w}, {p}. Join us!",
+  mShareText:"밖콕 meetup '{t}', {w}, {p}. Join us!",
   mErr_no_user:"No connection to the server.",
   mErr_need_kakao:"Meetups need a Kakao sign-in.",
   mErr_banned:"Your account is blocked.",
@@ -439,23 +439,23 @@ Object.assign(I18N.en, {
 
 // Owner coupons and owner desk
 Object.assign(I18N.en, {
-  ownerText:"If you own or run this place, verify it — then manage its details, see visit stats and run coupons for 누비 guests.",
+  ownerText:"If you own or run this place, verify it — then manage its details, see visit stats and run coupons for 밖콕 guests.",
   ownerManage:"Edit details",
   cpGiftShort:"Gift",
   cpHowStamp:"How to get it: stamp at {p}.",
   cpHowStampN:"How to get it: stamp at one of {n} nearby story places.",
   cpHowChal:"How to get it: complete the challenge — {p}.",
-  cpHowMeet:"How to get it: join a 누비 meetup here and check in “I'm here”.",
+  cpHowMeet:"How to get it: join a 밖콕 meetup here and check in “I'm here”.",
   cpHowHere:"How to get it: come here and tap “I'm here — get coupon”.",
   cpOfferH:"Stamp here, get a gift nearby",
   cpHave:"you have it",
   cpOfferHint:"The coupon arrives with your stamp. The discount is given by the shop.",
   cpOfferHintKakao:"Signed in with Kakao? The coupon arrives with your stamp. The discount is given by the shop.",
-  cpPlaceH:"Offers for 누비 guests",
+  cpPlaceH:"Offers for 밖콕 guests",
   cpLeft:"{n} {n:coupon|coupons} left · until {d}",
   cpShow:"Show my coupon",
   cpGetHere:"I'm here — get coupon",
-  cpPlaceNote:"The offer is run by the place itself. 누비 takes no money for coupons.",
+  cpPlaceNote:"The offer is run by the place itself. 밖콕 takes no money for coupons.",
   cpMineH:"My coupons",
   cpUntil:"until {d}",
   cpSt_used:"Used",
@@ -471,7 +471,7 @@ Object.assign(I18N.en, {
   cpShowHint:"Show this screen at the counter: staff scan the QR or type the code. The clock is running, so it's clearly not a screenshot.",
   cpOpenPlace:"Open place",
   cpReport:"Coupon not accepted?",
-  cpReportSure:"Report to the 누비 team",
+  cpReportSure:"Report to the 밖콕 team",
   cpReportOk:"Thanks. We'll contact the place.",
   odOpen:"Owner desk",
   odCardText:"Visit stats, guest coupons and coupon redemption — all in your desk.",
@@ -486,14 +486,14 @@ Object.assign(I18N.en, {
   odRecent:"Recently redeemed",
   odPrivacy:"You only see numbers — no names or personal data.",
   odEditInfo:"Edit place details",
-  odCpExplain:"A coupon is your offer for 누비 guests. You give the discount; 누비 takes no money. Only people who really came get it: a stamp at a story place, a challenge, a meetup, or GPS at your place.",
+  odCpExplain:"A coupon is your offer for 밖콕 guests. You give the discount; 밖콕 takes no money. Only people who really came get it: a stamp at a story place, a challenge, a meetup, or GPS at your place.",
   odNew:"New coupon",
   odNoCoupons:"No coupons yet.",
   odSt_active:"Active", odSt_paused:"Paused", odSt_ended:"Ended", odSt_hidden:"Hidden by team",
   odProg:"Issued {i} of {n} · redeemed {u}",
   odTill:"until {d}",
   odPause:"Pause", odResume:"Resume", odEnd:"End", odEndSure:"End it for sure?",
-  odHiddenNote:"Hidden after guest reports. The 누비 team will contact you.",
+  odHiddenNote:"Hidden after guest reports. The 밖콕 team will contact you.",
   odTitle:"What the guest gets",
   odTitlePh:"e.g. Americano ₩1,000 off",
   odKind:"Type", odKind_pct:"% off", odKind_won:"₩ off", odKind_gift:"Gift",
@@ -503,9 +503,9 @@ Object.assign(I18N.en, {
   odTrig_stamp:"Story stamp", odTrig_challenge:"Challenge", odTrig_meet:"Meetup here", odTrig_here:"Came to us",
   odTrigHint_stamp:"Pick up to 10 story places nearby (within 10 km). Whoever stamps there gets the coupon.",
   odTrigHint_challenge:"Pick up to 3 challenges. Whoever completes one gets the coupon.",
-  odTrigHint_meet:"Members of 누비 meetups at your place get it when they check in “I'm here”.",
+  odTrigHint_meet:"Members of 밖콕 meetups at your place get it when they check in “I'm here”.",
   odTrigHint_here:"Whoever stands at your place (GPS, within 150 m) and taps the button gets it.",
-  odNoLegends:"No 누비 story places nearby yet. Pick another option.",
+  odNoLegends:"No 밖콕 story places nearby yet. Pick another option.",
   odTotal:"How many", odDays:"Valid days", odEnds:"Offer until",
   odTerms:"Terms (optional)",
   odTermsPh:"e.g. one per order, can't be combined with other discounts.",
@@ -513,7 +513,7 @@ Object.assign(I18N.en, {
   odRules:"Coupons are free and can't be sold. If a coupon isn't accepted, guests can report it — after three reports the offer is hidden until checked.",
   odCreate:"Start coupon",
   odCreated:"Coupon started",
-  odNoCoords:"This place has no map point — contact the 누비 team.",
+  odNoCoords:"This place has no map point — contact the 밖콕 team.",
   odNeedRefs:"Pick at least one place or challenge.",
   odRefsMax:"You can't pick more.",
   odAcceptLead:"Point the camera at the QR on the guest's phone or type the 6-character code.",
@@ -541,7 +541,7 @@ Object.assign(I18N.en, {
   odErr_not_found:"No such coupon at your place.",
   odErr_already_used:"This coupon is already used.",
   odErr_expired:"This coupon has expired.",
-  odErr_hidden:"The 누비 team hid this offer."
+  odErr_hidden:"The 밖콕 team hid this offer."
 });
 
 // Flash offers, venue meetups, notifications, stamp on foot
@@ -565,21 +565,21 @@ Object.assign(I18N.en, {
   odFlashFrom:"From", odFlashTo:"To",
   odErr_bad_flash:"Offer time: 30 min to 12 hours, starting within 7 days.",
   odErr_bad_trig:"A flash offer goes only to people who came to you.",
-  odDealH:"Group discount for 누비 meetups",
-  odDealText:"When a 누비 meetup comes to your place, members see this discount in the meetup card.",
+  odDealH:"Group discount for 밖콕 meetups",
+  odDealText:"When a 밖콕 meetup comes to your place, members see this discount in the meetup card.",
   odDealMin:"Minimum people", odDealWhat:"What they get",
   odDealPh:"e.g. 15% off court rental",
   odDealOn:"The discount shows in meetups at your place.",
   odDealBad:"Group size: 2 to 30.",
   mVenueTag:"by the venue",
   mDeal:"Groups of {n}+: {d}",
-  mDealNote:"The venue gives the discount — say you're from a 누비 meetup.",
+  mDealNote:"The venue gives the discount — say you're from a 밖콕 meetup.",
   pushH:"Notifications",
   pushText:"Meetup chat messages, a reminder an hour before a meetup, coupons about to expire, new offers at places you follow.",
   pushIsOn:"Notifications are on for this phone.",
   pushOn:"Turn on notifications", pushOnShort:"Turn on", pushOff:"Turn off",
   pushDeniedLong:"Notifications are blocked in browser settings. Allow them for this site and come back.",
-  pushIosHint:"On iPhone, notifications work once 누비 is on the Home Screen: Share → Add to Home Screen, then open 누비 from there.",
+  pushIosHint:"On iPhone, notifications work once 밖콕 is on the Home Screen: Share → Add to Home Screen, then open 밖콕 from there.",
   pushNo:"This browser doesn't support notifications.",
   pushDenied:"Without permission, notifications won't arrive.",
   pushOnOk:"Notifications on",
@@ -597,10 +597,10 @@ Object.assign(I18N.en, {
   nbH:"Nearby", nbTab_legends:"Stories", nbTab_food:"Food & coffee", nbTab_places:"Sport & leisure", nbTab_meet:"Meetups",
   nbNone:"Nothing found within 3 km.", nbVisited:"visited", nbNoMeet:"No meetups nearby yet.",
   nbFoodErr:"Couldn't load cafés nearby. Check your connection.",
-  nbFoodNote:"Restaurants and cafés from Kakao Map. 🎁 — 누비 partners with a coupon.",
+  nbFoodNote:"Restaurants and cafés from Kakao Map. 🎁 — 밖콕 partners with a coupon.",
   listen:"Listen to the legend", listenStop:"Stop",
-  instH:"Install 누비", instText:"Add 누비 to your home screen — it opens faster, without the browser, and can send notifications.",
-  instIos:"On iPhone: tap Share at the bottom of Safari → Add to Home Screen, then open 누비 from the icon.",
+  instH:"Install 밖콕", instText:"Add 밖콕 to your home screen — it opens faster, without the browser, and can send notifications.",
+  instIos:"On iPhone: tap Share at the bottom of Safari → Add to Home Screen, then open 밖콕 from the icon.",
   instBtn:"Install",
   offNet:"No internet — showing what's saved on your phone.",
   areasH:"My areas", areasOf:"of {n} Gyeonggi cities and counties",
@@ -660,12 +660,36 @@ Object.assign(I18N.en, {
   pkBest:"Best match", pkGo:"Directions", pkShare:"Share", pkMore:"{n} more {n:place|places}",
   pkNone:"Nothing nearby fits. Try removing a filter.",
   pkNeedGps:"To suggest places nearby we need your location.",
-  pkShareText:"누비 gave me “{p}” — what about you?", pkCopied:"Link copied",
+  pkShareText:"밖콕 gave me “{p}” — what about you?", pkCopied:"Link copied",
   pkWhy_study:"people prayed here for study", pkWhy_health:"a place of health and healing", pkWhy_love:"a love story",
   pkWhy_children:"people prayed here for children", pkWhy_work:"a place of luck and strength", pkWhy_family:"a family story",
   pkWhyWish:"wish place", pkWhyFlat:"no climb", pkWhyMount:"mountain climb", pkWhyWater:"by the water", pkWhyNew:"you haven't been here", pkWhyCoupon:"café with a coupon nearby"
 });
 
 // Профиль, «Мои люди», встречи рядом (people.js)
-Object.assign(I18N.en, {"pPhoto": "Choose photo", "pPresets": "Choose picture", "pNoAva": "Remove photo", "pOfflineAva": "You can change the photo once connected to the server.", "pPhotoNote": "Meetup members and the ranking see your photo. Prefer not to show your face? Pick a picture.", "pArea": "My area", "pAreaNone": "Not set", "pAreaHint": "Meetups in this area are shown first. Nobody sees your exact address.", "pInterests": "Interests", "pInterestsHint": "We'll show matching meetups and places first.", "pBio": "About me", "pBioPh": "E.g. weekend morning walker", "pPhotoErr": "Couldn't upload the photo. Try another one.", "pBioBad": "The text has something not allowed (swearing, link or phone).", "pFill": "Fill in profile", "pplH": "My people", "pplNeedKakao": "Sign in with Kakao to add people you met at meetups to “My people”.", "pplN": "My people: {n}", "pplNone": "No people yet", "pplInc": "requests: {n}", "pplCardHint": "You can add people you've been to a meetup with", "pplIntro": "People you played and walked with at meetups. You connect only if both agree; places and visit times stay private.", "pplInvite": "Invite a friend via KakaoTalk", "pplIncH": "Want to add you", "pplAccept": "Accept", "pplDecline": "Decline", "pplMeetH": "My people's meetups", "pplHosts": "hosted by {n}", "pplGoes": "{n} is going", "pplBoardH": "This month among us", "pplWeek": "{n} stamps this week", "pplBoardNote": "Points this month. Where people went is not shown.", "pplEmpty": "After a meetup, tap a member's name and choose “Add to my people”. Or invite a friend via KakaoTalk.", "pplOutH": "Sent requests", "pplCancelReq": "Cancel request", "pplBlockedH": "Blocked: {n}", "pplUnblock": "Unblock", "pplPrivacy": "Even your people can't see where you are or where and when you got stamps. There are no private messages.", "pplRes_out": "Request sent. You'll connect once they accept.", "pplRes_friend": "You're now each other's people!", "pplRes_none": "Done.", "pplRes_blocked": "Blocked. You won't see each other's meetups.", "pplRes_not_met": "You can only add people you've been to a meetup with.", "pplRes_limit": "Too many requests today. Try tomorrow.", "pplRes_need_kakao": "Sign in with Kakao first.", "pplRes_no_user": "User not found.", "pplInviteText": "{n} invites you to 누비! Walk, play sports and find local legends together.", "pplInviteBtn": "Accept invite", "pplInvNeedKakao": "Sign in with Kakao to accept the invite — you'll be connected automatically.", "pplInvOk": "You and {n} are now connected!", "pplInv_expired": "The invite link has expired. Ask for a new one.", "pplInv_self": "This is your own invite.", "pplInv_blocked": "Can't connect.", "pplInv_need_kakao": "Sign in with Kakao first.", "pplTag": "my people", "pcH": "Profile", "pcGone": "This profile isn't available.", "pcFriend": "One of your people", "pcRemove": "Remove from my people", "pcRemoveSure": "Sure? Tap again", "pcOut": "Request sent, waiting.", "pcBlocked": "You blocked this person.", "pcAdd": "Add to my people", "pcCantAdd": "You can add them after you've been to a meetup together.", "pcBlock": "Block", "pcBlockSure": "Block for sure? Tap again", "pcReport": "Report photo or bio", "pcHidden": "This person's info isn't available.", "pcKakao": "Kakao verified", "pcCame": "meetups attended", "pcNoShow": "no-shows", "pcSince": "On 누비 since {d}", "pcPrivacy": "Nobody can see where and when this person went.", "mfAll": "All", "mfAnyArea": "All Gyeonggi", "mfNear": "Near me, {n} km", "mfLocate": "Find me", "mfW_all": "Any time", "mfW_today": "Today", "mfW_weekend": "Weekend", "mfW_week": "Next 7 days", "mIntroAll": "Legend walks, sports, fishing, camping — all local meetups in one place. No need to create one — just join.", "mEmptyHere": "No meetups in this area yet.", "mHowAll": "Nothing fits? Open a place or legend and tap “Create a meetup here”.", "mNearH": "Meetups nearby", "mNearNone": "No meetups nearby yet.", "mNearAll": "All meetups", "mFriendsGo": "{n} of your people going", "delAcc": "Delete account", "delAccSure": "Delete your account?", "delAccSure2": "Really delete? This can't be undone.", "delAccWhat": "Stamps, points, wishes, album, meetup history and “my people” will be deleted. Approved legends stay in the app.", "delAccGo": "Delete", "delAccGo2": "Yes, delete forever", "delAccRole": "Admin accounts can't be deleted here.", "delAccDone": "Account deleted.", "int_legend": "Legends", "int_hike": "Hiking", "int_run": "Running", "int_bike": "Cycling", "int_soccer": "Football", "int_tennis": "Tennis", "int_badm": "Badminton", "int_pingpong": "Table tennis", "int_basket": "Basketball", "int_base": "Baseball", "int_golf": "Golf", "int_bowl": "Bowling", "int_pool": "Swimming", "int_gym": "Gym", "int_climb": "Climbing", "int_fish": "Fishing", "int_camp": "Camping", "int_photo": "Photo"});
+Object.assign(I18N.en, {"pPhoto": "Choose photo", "pPresets": "Choose picture", "pNoAva": "Remove photo", "pOfflineAva": "You can change the photo once connected to the server.", "pPhotoNote": "Meetup members and the ranking see your photo. Prefer not to show your face? Pick a picture.", "pArea": "My area", "pAreaNone": "Not set", "pAreaHint": "Meetups in this area are shown first. Nobody sees your exact address.", "pInterests": "Interests", "pInterestsHint": "We'll show matching meetups and places first.", "pBio": "About me", "pBioPh": "E.g. weekend morning walker", "pPhotoErr": "Couldn't upload the photo. Try another one.", "pBioBad": "The text has something not allowed (swearing, link or phone).", "pFill": "Fill in profile", "pplH": "My people", "pplNeedKakao": "Sign in with Kakao to add people you met at meetups to “My people”.", "pplN": "My people: {n}", "pplNone": "No people yet", "pplInc": "requests: {n}", "pplCardHint": "You can add people you've been to a meetup with", "pplIntro": "People you played and walked with at meetups. You connect only if both agree; places and visit times stay private.", "pplInvite": "Invite a friend via KakaoTalk", "pplIncH": "Want to add you", "pplAccept": "Accept", "pplDecline": "Decline", "pplMeetH": "My people's meetups", "pplHosts": "hosted by {n}", "pplGoes": "{n} is going", "pplBoardH": "This month among us", "pplWeek": "{n} stamps this week", "pplBoardNote": "Points this month. Where people went is not shown.", "pplEmpty": "After a meetup, tap a member's name and choose “Add to my people”. Or invite a friend via KakaoTalk.", "pplOutH": "Sent requests", "pplCancelReq": "Cancel request", "pplBlockedH": "Blocked: {n}", "pplUnblock": "Unblock", "pplPrivacy": "Even your people can't see where you are or where and when you got stamps. There are no private messages.", "pplRes_out": "Request sent. You'll connect once they accept.", "pplRes_friend": "You're now each other's people!", "pplRes_none": "Done.", "pplRes_blocked": "Blocked. You won't see each other's meetups.", "pplRes_not_met": "You can only add people you've been to a meetup with.", "pplRes_limit": "Too many requests today. Try tomorrow.", "pplRes_need_kakao": "Sign in with Kakao first.", "pplRes_no_user": "User not found.", "pplInviteText": "{n} invites you to 밖콕! Walk, play sports and find local legends together.", "pplInviteBtn": "Accept invite", "pplInvNeedKakao": "Sign in with Kakao to accept the invite — you'll be connected automatically.", "pplInvOk": "You and {n} are now connected!", "pplInv_expired": "The invite link has expired. Ask for a new one.", "pplInv_self": "This is your own invite.", "pplInv_blocked": "Can't connect.", "pplInv_need_kakao": "Sign in with Kakao first.", "pplTag": "my people", "pcH": "Profile", "pcGone": "This profile isn't available.", "pcFriend": "One of your people", "pcRemove": "Remove from my people", "pcRemoveSure": "Sure? Tap again", "pcOut": "Request sent, waiting.", "pcBlocked": "You blocked this person.", "pcAdd": "Add to my people", "pcCantAdd": "You can add them after you've been to a meetup together.", "pcBlock": "Block", "pcBlockSure": "Block for sure? Tap again", "pcReport": "Report photo or bio", "pcHidden": "This person's info isn't available.", "pcKakao": "Kakao verified", "pcCame": "meetups attended", "pcNoShow": "no-shows", "pcSince": "On 밖콕 since {d}", "pcPrivacy": "Nobody can see where and when this person went.", "mfAll": "All", "mfAnyArea": "All Gyeonggi", "mfNear": "Near me, {n} km", "mfLocate": "Find me", "mfW_all": "Any time", "mfW_today": "Today", "mfW_weekend": "Weekend", "mfW_week": "Next 7 days", "mIntroAll": "Legend walks, sports, fishing, camping — all local meetups in one place. No need to create one — just join.", "mEmptyHere": "No meetups in this area yet.", "mHowAll": "Nothing fits? Open a place or legend and tap “Create a meetup here”.", "mNearH": "Meetups nearby", "mNearNone": "No meetups nearby yet.", "mNearAll": "All meetups", "mFriendsGo": "{n} of your people going", "delAcc": "Delete account", "delAccSure": "Delete your account?", "delAccSure2": "Really delete? This can't be undone.", "delAccWhat": "Stamps, points, wishes, album, meetup history and “my people” will be deleted. Approved legends stay in the app.", "delAccGo": "Delete", "delAccGo2": "Yes, delete forever", "delAccRole": "Admin accounts can't be deleted here.", "delAccDone": "Account deleted.", "int_legend": "Legends", "int_hike": "Hiking", "int_run": "Running", "int_bike": "Cycling", "int_soccer": "Football", "int_tennis": "Tennis", "int_badm": "Badminton", "int_pingpong": "Table tennis", "int_basket": "Basketball", "int_base": "Baseball", "int_golf": "Golf", "int_bowl": "Bowling", "int_pool": "Swimming", "int_gym": "Gym", "int_climb": "Climbing", "int_fish": "Fishing", "int_camp": "Camping", "int_photo": "Photo"});
 I18N.en.pEdit = "Edit profile";
+// Замочек на двоих: код на 10 минут + проверка GPS (wishes.js)
+Object.assign(I18N.en, {
+  hint_lock:"A lock is hung by two. One person creates a code, the other enters it nearby within 10 minutes, and a lock with both names appears on the fence.",
+  lockMake:"Create a lock and get a code", lockHow:"The code works for 10 minutes. Both of you must be here (GPS check).",
+  lockHave:"I have a code", lockCodePh:"6-digit code", lockJoinBtn:"Hang the lock together",
+  lockJoinNote:"Enter the code next to the person who created it. We'll check you're here.",
+  lockWaitH:"Show this code to the person with you, or let them scan the QR.", lockCodeH:"Lock code",
+  lockLeft:"About {n} min left", lockExpired:"The code has expired. Create a new one.",
+  lockStep2:"Stand next to the person you came with", lockStep3:"Create a code — they enter it, and your lock is up!",
+  lockNeedName:"Write your name", lockDone:"Your lock for two is on the fence 🔒",
+  lockErr:{bad_code:"Wrong code, or it has expired.", used:"This code was already used.", self:"The other person has to enter the code, not you.", lock_pair:"Locks are hung by two, with a code.", busy:"Please try again in a moment."}
+});
+// Праздники и события из TourAPI (events.js)
+Object.assign(I18N.en, { evH:"Festivals & events", evLive:"On now", evMore:"Details", evLess:"Show less", evAll:"All events ({n})", evSrc:"Source: Korea Tourism Organization", evNote:"Dates may change, so check before you go." });
+// Оценки только после печати / отметки на месте (ratings.js)
+Object.assign(I18N.en, {
+  rateH:"Ratings & reviews", rateN:"{n} ratings", rateNone:"No ratings yet. Be the first!", rateMine:"My rating", ratePending:"Will appear after review", rateChange:"Change", ratePh:"Short review (optional, up to 200 characters)", rateSend:"Rate", rateNeedStamp:"You can rate after collecting the stamp here.", rateHere:"I'm here — confirm by GPS", rateHereNote:"Only people who've been here can rate. We'll check your location once.", rateOnly:"Ratings only from people who were really here", rateReport:"Report", rateMore:"All reviews ({n})", rateReported:"Reported. We'll take a look.", rateHereOk:"Confirmed! You can rate now.", rateTooFar:"You are {d} away. Get within {r} m.", rateNeedStars:"Pick the stars", rateOk:"Thanks for rating!",
+  rateErr:{not_visited:"Visit this place first.", no_coords:"Location can't be checked for this place yet.", need_location:"GPS accuracy is low. Try outdoors.", bad_text:"A review is up to 200 characters.", limit:"You've left too many ratings today.", no_profile:"Create a nickname first.", banned:"Your account is blocked.", bad_stars:"Pick the stars."}
+});
+// Согласие на геоданные (geo.js)
+Object.assign(I18N.en, { locH:"Consent to use your location", locText:"The app checks your location once, only when needed: stamps, wishes, locks, ratings. We never track you in the background or show your location to others.", locAgree:"Agree and continue", locNo:"Don't agree", locTerms:"Location service terms", locPrivacy:"Privacy policy" });
+
+// Названия новых языков
+Object.assign(I18N.en.langName, { ja:"Japanese", zh:"Chinese" });

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<!-- Не даём Chrome/Safari автоматически «переводить» приложение: у нас свои языки (한/RU/EN) -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>밖콕 · 계정 삭제</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Страница политики: только текст, переключатель языка сверху */
+  body{padding-bottom:40px}
+  .pp{max-width:720px;margin:0 auto;padding:14px 0 30px;line-height:1.65}
+  .pp h1{font-family:var(--display);font-size:24px;margin:6px 0 4px}
+  .pp h2{font-size:16px;margin:22px 0 6px}
+  .pp p,.pp li{font-size:14.5px}
+  .pp ul{padding-left:20px;margin:6px 0}
+  .pp table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  .pp td,.pp th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .pp .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pp .lang button{border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .pp .lang button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  [data-l]{display:none}
+  [data-l].on{display:block}
+</style>
+</head>
+<body>
+<div class="app pp">
+  <div class="top"><a href="./">← 밖콕</a>
+    <div class="lang"><button data-set="ko">한국어</button> <button data-set="ru">Русский</button> <button data-set="en">English</button></div></div>
+<!-- Страница удаления аккаунта (требование Google Play: ссылка на удаление данных) -->
+<section data-l="ko">
+  <h1>계정과 데이터 삭제</h1>
+  <h2>앱에서 바로 삭제하기</h2>
+  <ol><li>밖콕 앱을 열고 아래 <b>내 정보</b> 탭으로 갑니다.</li>
+    <li>아래쪽 <b>계정 삭제</b>를 누릅니다.</li>
+    <li>한 번 더 확인하면 계정이 즉시 삭제됩니다.</li></ol>
+  <h2>무엇이 삭제되나요</h2>
+  <p>닉네임, 도장과 점수, 위치 기록, 소원, 평점과 후기, 앨범 사진, 모임 기록, 내 사람들, 쿠폰이 모두 지워집니다. 다른 사람이 볼 수 있게 승인된 전설 이야기는 작성자 이름 없이 앱에 남을 수 있습니다.</p>
+  <h2>앱을 쓸 수 없다면</h2>
+  <p>아래 주소로 ‘계정 삭제 요청’이라고 보내 주세요. 닉네임을 함께 적어 주시면 7일 안에 삭제하고 답장드립니다.<br>
+  <a href="mailto:dmitriy.aripov.dev@gmail.com?subject=%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">dmitriy.aripov.dev@gmail.com</a></p>
+</section>
+<section data-l="ru">
+  <h1>Удаление аккаунта и данных</h1>
+  <h2>Прямо в приложении</h2>
+  <ol><li>Откройте приложение 밖콕, вкладка <b>Профиль</b>.</li>
+    <li>Внизу нажмите <b>Удалить аккаунт</b>.</li>
+    <li>Подтвердите — аккаунт удалится сразу.</li></ol>
+  <h2>Что удаляется</h2>
+  <p>Ник, печати и очки, записи о местоположении, желания, оценки и отзывы, фото альбома, встречи, «Мои люди», купоны. Одобренные легенды могут остаться в приложении без имени автора.</p>
+  <h2>Если приложение недоступно</h2>
+  <p>Напишите «Удалить аккаунт» и ваш ник на <a href="mailto:dmitriy.aripov.dev@gmail.com">dmitriy.aripov.dev@gmail.com</a> — удалим в течение 7 дней и ответим.</p>
+</section>
+<section data-l="en">
+  <h1>Delete your account and data</h1>
+  <h2>In the app</h2>
+  <ol><li>Open 밖콕 and go to the <b>Profile</b> tab.</li>
+    <li>At the bottom, tap <b>Delete account</b>.</li>
+    <li>Confirm, and your account is deleted immediately.</li></ol>
+  <h2>What is deleted</h2>
+  <p>Nickname, stamps and points, location records, wishes, ratings and reviews, album photos, meetups, “My people” and coupons. Approved legend stories may stay in the app without the author's name.</p>
+  <h2>If you can't use the app</h2>
+  <p>Email “Delete my account” with your nickname to <a href="mailto:dmitriy.aripov.dev@gmail.com">dmitriy.aripov.dev@gmail.com</a>. We'll delete it within 7 days and reply.</p>
+</section>
+</div>
+<script>
+  // Язык: из адреса (?lang=ru), иначе из приложения, иначе корейский
+  (function () {
+    let l = new URLSearchParams(location.search).get("lang");
+    if (!l) { try { l = JSON.parse(localStorage.getItem("nubi_lang")); } catch (e) {} }
+    const set = x => {
+      if (!["ko", "ru", "en"].includes(x)) x = "ko";
+      document.documentElement.lang = x;
+      document.querySelectorAll("[data-l]").forEach(s => s.classList.toggle("on", s.dataset.l === x));
+      document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === x));
+    };
+    document.addEventListener("click", e => { const b = e.target.closest("[data-set]"); if (b) set(b.dataset.set); });
+    set(l);
+  })();
+</script>
+</body>
+</html>

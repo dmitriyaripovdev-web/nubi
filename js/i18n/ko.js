@@ -2,7 +2,7 @@
 window.I18N = window.I18N || {};
 I18N.ko = {
   sub:"전설산책", stamps:"모은 도장",
-  navWalk:"전설", navMap:"지도", navChal:"챌린지", navMe:"내 정보", navMore:"누비",
+  navWalk:"전설", navMap:"지도", navChal:"챌린지", navMe:"내 정보", navMore:"밖콕",
   all:"전체", sealGot:"인증", back:"← 뒤로", userLegend:"{n} 님 제보", tagUser:"제보", where:"위치",
   addBtn:"+ 전설 제보하기",
   // Отметка по GPS
@@ -31,9 +31,9 @@ I18N.ko = {
   fPlace:"주소 또는 위치 설명", fPlacePh:"예: 화성시 향남읍",
   fStory:"전해 오는 이야기", fStoryPh:"어르신께 들은 이야기, 안내판 내용 등",
   fSubmit:"제보 올리기", fNote:"지금은 이 휴대폰에만 저장됩니다. 서버를 연결하면 모두에게 보입니다. 원하는 언어로 써도 됩니다.",
-  // Раздел «Нуби»
-  moreH:"누비의 다른 공간", inUse:"이용 중", soon:"준비 중",
-  // Разделы во вкладке «Нуби». Ключи старые (их ждёт app.js), содержимое — под идеи команды:
+  // Раздел «Bakkok»
+  moreH:"밖콕의 다른 공간", inUse:"이용 중", soon:"준비 중",
+  // Разделы во вкладке «Bakkok». Ключи старые (их ждёт app.js), содержимое — под идеи команды:
   // meet = футзал, gear = кемпинг, cup = рыбалка, cult = турниры и челленджи
   sec:{walk:["전설산책","전설 장소 방문하고 도장 모으기"], meet:["풋살 매칭","실력 등급·매너 평가로 팀 매칭, 지역 팀 순위"], gear:["캠핑","캠핑장 정보, 후기, 함께 갈 사람 찾기"],
        cup:["낚시","낚시 포인트, 조황 기록, 낚시 모임"], cult:["대회·챌린지","지역 대회, 기간 한정 챌린지"]},
@@ -117,7 +117,7 @@ Object.assign(I18N.ko, {
 // ===== Вход через Kakao =====
 Object.assign(I18N.ko, {
   kakaoStart:"카카오로 시작하기", kakaoLink:"카카오 계정 연결하기", orNick:"또는 닉네임만으로 시작",
-  kakaoIn:"카카오로 로그인되었습니다. 누비에서 쓸 닉네임만 정해 주세요.",
+  kakaoIn:"카카오로 로그인되었습니다. 밖콕에서 쓸 닉네임만 정해 주세요.",
   accountH:"계정", kakaoLinked:"카카오 계정으로 연결됨",
   accountKakao:"다른 휴대폰에서도 카카오로 로그인하면 도장과 점수가 그대로 이어집니다.",
   // Выход из аккаунта и тексты для уже вошедших через Kakao
@@ -129,7 +129,7 @@ Object.assign(I18N.ko, {
   talkSoonIn:"곧 열려요",
   secDemoNoteIn:"스포츠·낚시·캠핑은 지자체 공공데이터로 만든 데모입니다. 소통과 예약 기능은 곧 열려요. 이미 카카오로 로그인하셔서 따로 하실 일은 없어요.",
   // Кнопка админ-панели в профиле (только владелец и админы)
-  adminH:"누비 팀",
+  adminH:"밖콕 팀",
   adminOpen:"관리자 페이지 열기",
   adminNote:"관리자입니다: 전설, 안내판, 위치, 소원등, 신고를 확인합니다.",
   adminOwnerNote:"소유자입니다: 모든 확인과 관리자 지정을 할 수 있습니다.",
@@ -174,9 +174,9 @@ Object.assign(I18N.ko, {
   cityPick:"도시 선택",
   citySearch:"도시 검색: 수원, Suwon…",
   cityRecent:"최근 본 곳",
-  cityNone:"아직 누비에 없는 도시예요",
+  cityNone:"아직 밖콕에 없는 도시예요",
   kakaoOk:"카카오 계정이 연결되었습니다",
-  kakaoTaken:"이 카카오 계정은 이미 다른 누비 프로필과 연결되어 있습니다. 그 프로필로 로그인할 수 있지만, 이 휴대폰의 임시 기록은 옮겨지지 않습니다.",
+  kakaoTaken:"이 카카오 계정은 이미 다른 밖콕 프로필과 연결되어 있습니다. 그 프로필로 로그인할 수 있지만, 이 휴대폰의 임시 기록은 옮겨지지 않습니다.",
   kakaoSwitch:"그 프로필로 로그인", kakaoErr:"카카오 로그인에 실패했습니다: {e}"
 });
 
@@ -224,10 +224,10 @@ Object.assign(I18N.ko, {
   claimSent:"신청을 보냈습니다! 확인 후 장소를 관리할 수 있습니다.",
   claimErr:{not_kakao:"먼저 카카오로 로그인해 주세요.", has_owner:"이 장소에는 이미 인증된 주인이 있습니다.", pending:"이미 신청이 확인 중입니다.", bad:"연락처와 사진을 넣어 주세요.", banned:"이용이 제한된 계정입니다.", no_user:"서버에 연결되지 않았습니다."},
   shareBtn:"도장 사진 공유하기", shareHint:"카카오톡, 인스타그램 등 어디로든 보낼 수 있어요. '내 사진으로'를 누르면 내 사진 위에 도장이 찍혀요. 사진은 휴대폰에만 있어요.",
-  shareText:"‘{n}’에서 도장 찍었어요! — 누비", shareMaking:"카드를 만드는 중…", shareErr:"카드를 만들지 못했어요. 다른 사진으로 해 보세요.",
+  shareText:"‘{n}’에서 도장 찍었어요! — 밖콕", shareMaking:"카드를 만드는 중…", shareErr:"카드를 만들지 못했어요. 다른 사진으로 해 보세요.",
   shareSaved:"카드를 휴대폰에 저장하고 링크를 복사했어요.",
-  shareStampBtn:"도장 자랑하기", sharePhotoBtn:"내 사진으로", shareMini:"공유", shareErr2:"카드를 만들지 못했어요. 다시 해 보세요.", cardStamp:"도장 획득", cardStampTotal:"누비에서 모은 도장: {n}개", cardWish_lantern:"소원 등불", cardWish_ribbon:"소원 리본", cardWish_lock:"사랑의 자물쇠", cardWish_coin:"행운의 동전", cardWishSecret:"소원을 빌었어요 — 내용은 비밀 🤫", cardWishJoin:"누비에서 소원 명소를 찾아 소원을 빌어 보세요", wishShareText_lantern:"‘{n}’에서 소원 등불을 띄웠어요 🏮 — 누비", wishShareText_ribbon:"‘{n}’에 소원 리본을 묶었어요 🎀 — 누비", wishShareText_lock:"‘{n}’에 자물쇠를 걸었어요 🔒 — 누비", wishShareText_coin:"‘{n}’에 행운의 동전을 던졌어요 🪙 — 누비", wishShareAsk:"소원을 빌었어요! 친구들에게 알려 보세요", cardCh:"챌린지 완료", cardChTitle:"칭호: {t}", chShareText:"‘{n}’ 챌린지를 완료했어요 🏆 — 누비", cardTitle:"새 칭호", titleShareText:"누비에서 새 칭호를 얻었어요: ‘{n}’ 🎖️",
-  albShoot:"현장 사진 찍기", albHint:"장소를 찍으면 필터와 도장이 들어간 사진이 만들어져 '내 앨범'에 저장돼요.", albH:"내 앨범", albEmpty:"전설 장소에서 찍은 사진이 여기에 모여요. 장소 화면의 '📷 현장 사진 찍기'를 눌러 보세요.", albKakaoNote:"사진은 이 휴대폰에만 있어요. 카카오로 로그인하면 휴대폰을 바꿔도 앨범이 남아요.", albTooFar:"현장 사진은 가까이에서만 찍을 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", albF_paper:"옛 한지", albF_ink:"수묵", albF_frame:"액자", albF_plain:"필터 없음", albSave:"저장", albDone:"완료", albErr:"사진을 저장하지 못했어요.", albSaved:"'내 앨범'에 사진을 담았어요.", albDownloaded:"사진을 휴대폰(다운로드 폴더)과 '내 앨범'에 저장했어요.", albShareText:"‘{n}’에 다녀왔어요 — 누비", albToPlace:"장소 보기", albDel:"삭제", albDelSure:"정말 삭제할까요?", albDeleted:"사진을 삭제했어요.", albRotate:"회전", shareKakao:"카카오톡", shareOther:"다른 앱", shareKakaoDesc:"누비 — 전설과 유래 따라 걷고 도장 모으기", shareKakaoBtn:"누비에서 보기", shareLinkCopied:"링크를 복사했어요. 채팅창에 붙여 넣을 수 있어요.", careH:"지금 많이 힘드신가요?", careText:"혼자가 아니에요. 이야기를 들어 줄 사람이 필요하면 24시간 무료 상담을 받을 수 있어요. 109 자살예방 상담전화, 1577-0199 정신건강 위기상담 전화. 지금 바로 전화해 보세요.", careNote:"본인이나 주변 사람이 위험하다면 119 또는 112에 전화하세요.", wishTooFar:"소원은 현장에서 빌 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", fulfillSure:"정말 이루어졌나요?", unfulfillBtn:"하늘로 되돌리기", unfulfilledOk:"소원이 다시 하늘에 떠올랐어요.",
+  shareStampBtn:"도장 자랑하기", sharePhotoBtn:"내 사진으로", shareMini:"공유", shareErr2:"카드를 만들지 못했어요. 다시 해 보세요.", cardStamp:"도장 획득", cardStampTotal:"밖콕에서 모은 도장: {n}개", cardWish_lantern:"소원 등불", cardWish_ribbon:"소원 리본", cardWish_lock:"사랑의 자물쇠", cardWish_coin:"행운의 동전", cardWishSecret:"소원을 빌었어요 — 내용은 비밀 🤫", cardWishJoin:"밖콕에서 소원 명소를 찾아 소원을 빌어 보세요", wishShareText_lantern:"‘{n}’에서 소원 등불을 띄웠어요 🏮 — 밖콕", wishShareText_ribbon:"‘{n}’에 소원 리본을 묶었어요 🎀 — 밖콕", wishShareText_lock:"‘{n}’에 자물쇠를 걸었어요 🔒 — 밖콕", wishShareText_coin:"‘{n}’에 행운의 동전을 던졌어요 🪙 — 밖콕", wishShareAsk:"소원을 빌었어요! 친구들에게 알려 보세요", cardCh:"챌린지 완료", cardChTitle:"칭호: {t}", chShareText:"‘{n}’ 챌린지를 완료했어요 🏆 — 밖콕", cardTitle:"새 칭호", titleShareText:"밖콕에서 새 칭호를 얻었어요: ‘{n}’ 🎖️",
+  albShoot:"현장 사진 찍기", albHint:"장소를 찍으면 필터와 도장이 들어간 사진이 만들어져 '내 앨범'에 저장돼요.", albH:"내 앨범", albEmpty:"전설 장소에서 찍은 사진이 여기에 모여요. 장소 화면의 '📷 현장 사진 찍기'를 눌러 보세요.", albKakaoNote:"사진은 이 휴대폰에만 있어요. 카카오로 로그인하면 휴대폰을 바꿔도 앨범이 남아요.", albTooFar:"현장 사진은 가까이에서만 찍을 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", albF_paper:"옛 한지", albF_ink:"수묵", albF_frame:"액자", albF_plain:"필터 없음", albSave:"저장", albDone:"완료", albErr:"사진을 저장하지 못했어요.", albSaved:"'내 앨범'에 사진을 담았어요.", albDownloaded:"사진을 휴대폰(다운로드 폴더)과 '내 앨범'에 저장했어요.", albShareText:"‘{n}’에 다녀왔어요 — 밖콕", albToPlace:"장소 보기", albDel:"삭제", albDelSure:"정말 삭제할까요?", albDeleted:"사진을 삭제했어요.", albRotate:"회전", shareKakao:"카카오톡", shareOther:"다른 앱", shareKakaoDesc:"밖콕 — 전설과 유래 따라 걷고 도장 모으기", shareKakaoBtn:"밖콕에서 보기", shareLinkCopied:"링크를 복사했어요. 채팅창에 붙여 넣을 수 있어요.", careH:"지금 많이 힘드신가요?", careText:"혼자가 아니에요. 이야기를 들어 줄 사람이 필요하면 24시간 무료 상담을 받을 수 있어요. 109 자살예방 상담전화, 1577-0199 정신건강 위기상담 전화. 지금 바로 전화해 보세요.", careNote:"본인이나 주변 사람이 위험하다면 119 또는 112에 전화하세요.", wishTooFar:"소원은 현장에서 빌 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", fulfillSure:"정말 이루어졌나요?", unfulfillBtn:"하늘로 되돌리기", unfulfilledOk:"소원이 다시 하늘에 떠올랐어요.",
   reportBtn:"신고하기", reportOk:"감사합니다! 관리자가 확인하겠습니다.",
   starsBtn:"이루어진 소원 별자리 · {n}", starsH:"이루어진 소원 별자리", starsText:"이 소원들은 이루어졌어요. 영원히 꺼지지 않습니다.", starsBack:"하늘로 돌아가기",
   wishStep3:"소원등을 걸면 이름 없이 바로 하늘에 불이 켜집니다",
@@ -254,9 +254,9 @@ Object.assign(I18N.ko, {
   issNotePh:"예: 글씨가 바래서 읽을 수 없어요",
   issNoteHist:"역사 내용 중 무엇이 틀렸나요?",
   issNoteHistPh:"잘못된 내용과 올바른 내용 (알고 있다면 출처도)",
-  issPrivacy:"사람 얼굴이나 차량 번호는 찍지 말아 주세요. 제보는 누비 팀만 볼 수 있어요.",
+  issPrivacy:"사람 얼굴이나 차량 번호는 찍지 말아 주세요. 제보는 밖콕 팀만 볼 수 있어요.",
   issSend:"보내기",
-  issThanks:"감사합니다! 누비 팀에 제보가 전달됐어요.",
+  issThanks:"감사합니다! 밖콕 팀에 제보가 전달됐어요.",
   issNeedPhoto:"불편한 곳의 사진이 필요해요.",
   issNeedNote:"역사 내용 중 무엇이 틀렸는지 적어 주세요.",
   issTooFar:"현장에서만 제보할 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).",
@@ -305,10 +305,10 @@ Object.assign(I18N.ko, {
   mHowH:"모임 만드는 법",
   mHow:"‘장소’ 탭에서 장소를 열고 ‘여기서 모임 만들기’를 누르세요.",
   mToPlaces:"장소 보기",
-  mRulesShort:"모임은 누비에 있는 공공장소에서만, 만 19세 이상.",
+  mRulesShort:"모임은 밖콕에 있는 공공장소에서만, 만 19세 이상.",
   mRulesBtn:"모임 규칙",
   mRulesH:"모임 규칙",
-  mRulesList:"모임은 누비에 있는 장소에서만 열려요: 체육시설, 공원, 전설 장소, 낚시터, 캠핑장. 밤 10시 이후에는 운동과 캠핑만 가능해요.|만 19세 이상만 참여할 수 있어요.|못 가게 되면 최소 24시간 전에 취소해 주세요. 빈자리는 대기자에게 바로 넘어가요.|도착하면 ‘📍 도착했어요’를 눌러 주세요. 출석이 기록되고 ‘함께 걷기’ 도장을 받아요.|연락 없이 안 오면: 1회 — 알림, 2회 — 7일간 모임 1개만, 3회 — 30일간 모임 참여 불가. 5번 연속 출석하면 노쇼 1회가 지워져요.|날씨, 장소 폐쇄, 모임장 취소로 모임이 안 열리면 아무도 불이익이 없어요.|채팅에 전화번호, 링크(카카오 오픈채팅 제외), 욕설은 안 돼요. 판매, 투자 권유, 다단계는 금지예요.|정확한 만남 장소와 채팅은 참여자만 볼 수 있어요. 세 명이 신고하면 모임은 확인 전까지 숨겨져요.|긴급 상황에는 112 또는 119에 전화하세요.|누비는 만남을 연결하고, 모임은 참여자가 책임져요.",
+  mRulesList:"모임은 밖콕에 있는 장소에서만 열려요: 체육시설, 공원, 전설 장소, 낚시터, 캠핑장. 밤 10시 이후에는 운동과 캠핑만 가능해요.|만 19세 이상만 참여할 수 있어요.|못 가게 되면 최소 24시간 전에 취소해 주세요. 빈자리는 대기자에게 바로 넘어가요.|도착하면 ‘📍 도착했어요’를 눌러 주세요. 출석이 기록되고 ‘함께 걷기’ 도장을 받아요.|연락 없이 안 오면: 1회 — 알림, 2회 — 7일간 모임 1개만, 3회 — 30일간 모임 참여 불가. 5번 연속 출석하면 노쇼 1회가 지워져요.|날씨, 장소 폐쇄, 모임장 취소로 모임이 안 열리면 아무도 불이익이 없어요.|채팅에 전화번호, 링크(카카오 오픈채팅 제외), 욕설은 안 돼요. 판매, 투자 권유, 다단계는 금지예요.|정확한 만남 장소와 채팅은 참여자만 볼 수 있어요. 세 명이 신고하면 모임은 확인 전까지 숨겨져요.|긴급 상황에는 112 또는 119에 전화하세요.|밖콕은 만남을 연결하고, 모임은 참여자가 책임져요.",
   mGoingTag:"참여",
   mHostTag:"모임장",
   mWaitTag:"대기",
@@ -324,7 +324,7 @@ Object.assign(I18N.ko, {
   mBlock2:"노쇼 2회로 {d}까지 모임은 1개만 참여할 수 있어요.",
   mBlock3:"노쇼로 {d}까지 모임을 이용할 수 없어요. 전설, 도장, 등불은 그대로 쓸 수 있어요.",
   mRel:"{n}번 중 {y}번 참석",
-  mRelNew:"누비 새내기",
+  mRelNew:"밖콕 새내기",
   mCreateH:"새 모임",
   mActivity:"종목",
   mTitle:"제목",
@@ -408,7 +408,7 @@ Object.assign(I18N.ko, {
   mJoinedWait:"대기 명단에 올랐어요.",
   mWarnNoShow:"못 오게 되면 꼭 미리 취소해 주세요.",
   mTooFar:"모임 장소에서 멀어요 ({d}). 300m 안에서 확인할 수 있어요.",
-  mShareText:"누비 모임 ‘{t}’, {w}, {p}. 같이 가요!",
+  mShareText:"밖콕 모임 ‘{t}’, {w}, {p}. 같이 가요!",
   mErr_no_user:"서버에 연결할 수 없어요.",
   mErr_need_kakao:"모임은 카카오 로그인 후 이용할 수 있어요.",
   mErr_banned:"계정이 차단되었습니다.",
@@ -439,23 +439,23 @@ Object.assign(I18N.ko, {
 
 // 사장님 쿠폰과 사장님 화면
 Object.assign(I18N.ko, {
-  ownerText:"이곳의 주인이나 운영자라면 인증해 주세요. 장소 정보를 직접 관리하고, 방문 통계를 보고, 누비 손님을 위한 쿠폰을 낼 수 있습니다.",
+  ownerText:"이곳의 주인이나 운영자라면 인증해 주세요. 장소 정보를 직접 관리하고, 방문 통계를 보고, 밖콕 손님을 위한 쿠폰을 낼 수 있습니다.",
   ownerManage:"정보 수정",
   cpGiftShort:"선물",
   cpHowStamp:"받는 방법: {p}에서 도장 찍기",
   cpHowStampN:"받는 방법: 근처 이야기 장소({n}곳) 중 한 곳에서 도장 찍기",
   cpHowChal:"받는 방법: 챌린지 완료 — {p}",
-  cpHowMeet:"받는 방법: 이곳에서 열리는 누비 모임에 와서 ‘도착’ 체크하기",
+  cpHowMeet:"받는 방법: 이곳에서 열리는 밖콕 모임에 와서 ‘도착’ 체크하기",
   cpHowHere:"받는 방법: 이곳에 와서 ‘지금 여기 있어요’ 누르기",
   cpOfferH:"여기서 도장 찍으면 근처 가게 선물",
   cpHave:"받은 쿠폰",
   cpOfferHint:"도장을 찍으면 쿠폰이 자동으로 들어옵니다. 할인은 가게에서 제공합니다.",
   cpOfferHintKakao:"카카오로 로그인하면 도장과 함께 쿠폰이 들어옵니다. 할인은 가게에서 제공합니다.",
-  cpPlaceH:"누비 손님 혜택",
+  cpPlaceH:"밖콕 손님 혜택",
   cpLeft:"{n}장 남음 · {d}까지",
   cpShow:"내 쿠폰 보기",
   cpGetHere:"지금 여기 있어요 — 쿠폰 받기",
-  cpPlaceNote:"혜택은 가게에서 직접 진행합니다. 누비는 쿠폰으로 돈을 받지 않습니다.",
+  cpPlaceNote:"혜택은 가게에서 직접 진행합니다. 밖콕은 쿠폰으로 돈을 받지 않습니다.",
   cpMineH:"내 쿠폰",
   cpUntil:"{d}까지",
   cpSt_used:"사용 완료",
@@ -471,7 +471,7 @@ Object.assign(I18N.ko, {
   cpShowHint:"계산대에서 이 화면을 보여 주세요. 직원이 QR을 찍거나 코드를 입력합니다. 시계가 움직여서 캡처 화면이 아닌 걸 알 수 있어요.",
   cpOpenPlace:"가게 보기",
   cpReport:"쿠폰을 안 받아 줬나요?",
-  cpReportSure:"누비 팀에 신고하기",
+  cpReportSure:"밖콕 팀에 신고하기",
   cpReportOk:"알려 주셔서 감사합니다. 가게에 확인하겠습니다.",
   odOpen:"사장님 화면",
   odCardText:"방문 통계, 손님 쿠폰, 쿠폰 사용 처리를 한곳에서 하세요.",
@@ -486,14 +486,14 @@ Object.assign(I18N.ko, {
   odRecent:"최근 사용된 쿠폰",
   odPrivacy:"숫자만 보여 드립니다. 손님의 이름이나 개인정보는 보이지 않습니다.",
   odEditInfo:"가게 정보 수정",
-  odCpExplain:"쿠폰은 누비 손님을 위한 사장님의 혜택입니다. 할인은 가게에서 제공하고 누비는 돈을 받지 않습니다. 실제로 온 사람만 받습니다: 이야기 장소 도장, 챌린지, 모임, 또는 가게 앞 GPS.",
+  odCpExplain:"쿠폰은 밖콕 손님을 위한 사장님의 혜택입니다. 할인은 가게에서 제공하고 밖콕은 돈을 받지 않습니다. 실제로 온 사람만 받습니다: 이야기 장소 도장, 챌린지, 모임, 또는 가게 앞 GPS.",
   odNew:"새 쿠폰 만들기",
   odNoCoupons:"아직 쿠폰이 없습니다.",
   odSt_active:"진행 중", odSt_paused:"일시 중지", odSt_ended:"종료", odSt_hidden:"팀에서 숨김",
   odProg:"{n}장 중 {i}장 발급 · {u}장 사용",
   odTill:"{d}까지",
   odPause:"일시 중지", odResume:"다시 시작", odEnd:"종료", odEndSure:"정말 종료할까요?",
-  odHiddenNote:"손님 신고로 혜택이 숨겨졌습니다. 누비 팀이 연락드리겠습니다.",
+  odHiddenNote:"손님 신고로 혜택이 숨겨졌습니다. 밖콕 팀이 연락드리겠습니다.",
   odTitle:"손님이 받는 혜택",
   odTitlePh:"예: 아메리카노 1,000원 할인",
   odKind:"종류", odKind_pct:"할인 %", odKind_won:"할인 ₩", odKind_gift:"선물",
@@ -503,9 +503,9 @@ Object.assign(I18N.ko, {
   odTrig_stamp:"이야기 장소 도장", odTrig_challenge:"챌린지", odTrig_meet:"우리 가게 모임", odTrig_here:"가게 방문",
   odTrigHint_stamp:"근처(10km 이내) 이야기 장소를 최대 10곳 고르세요. 그곳에서 도장을 찍은 사람이 쿠폰을 받습니다.",
   odTrigHint_challenge:"챌린지를 최대 3개 고르세요. 챌린지를 완료한 사람이 쿠폰을 받습니다.",
-  odTrigHint_meet:"가게에서 열린 누비 모임 참가자가 ‘도착’ 체크를 하면 쿠폰을 받습니다.",
+  odTrigHint_meet:"가게에서 열린 밖콕 모임 참가자가 ‘도착’ 체크를 하면 쿠폰을 받습니다.",
   odTrigHint_here:"가게 앞(GPS 150m 이내)에서 버튼을 누른 사람이 쿠폰을 받습니다.",
-  odNoLegends:"근처에 누비 이야기 장소가 아직 없습니다. 다른 조건을 골라 주세요.",
+  odNoLegends:"근처에 밖콕 이야기 장소가 아직 없습니다. 다른 조건을 골라 주세요.",
   odTotal:"쿠폰 수량", odDays:"사용 기간(일)", odEnds:"혜택 종료일",
   odTerms:"이용 조건 (선택)",
   odTermsPh:"예: 1회 주문당 1장, 다른 할인과 중복 불가",
@@ -513,7 +513,7 @@ Object.assign(I18N.ko, {
   odRules:"쿠폰은 무료이며 판매할 수 없습니다. 쿠폰을 받아 주지 않으면 손님이 신고할 수 있고, 신고가 3건이면 확인 전까지 혜택이 숨겨집니다.",
   odCreate:"쿠폰 시작하기",
   odCreated:"쿠폰이 시작되었습니다",
-  odNoCoords:"가게의 지도 위치가 없습니다. 누비 팀에 문의해 주세요.",
+  odNoCoords:"가게의 지도 위치가 없습니다. 밖콕 팀에 문의해 주세요.",
   odNeedRefs:"장소나 챌린지를 하나 이상 골라 주세요.",
   odRefsMax:"더 고를 수 없습니다.",
   odAcceptLead:"손님 휴대폰의 QR에 카메라를 대거나 6자리 코드를 입력하세요.",
@@ -541,7 +541,7 @@ Object.assign(I18N.ko, {
   odErr_not_found:"내 가게의 쿠폰이 아닙니다.",
   odErr_already_used:"이미 사용된 쿠폰입니다.",
   odErr_expired:"기간이 지난 쿠폰입니다.",
-  odErr_hidden:"누비 팀이 숨긴 혜택입니다."
+  odErr_hidden:"밖콕 팀이 숨긴 혜택입니다."
 });
 
 // 지금만 혜택, 가게 모임, 알림, 걸어서 도장
@@ -565,21 +565,21 @@ Object.assign(I18N.ko, {
   odFlashFrom:"시작", odFlashTo:"끝",
   odErr_bad_flash:"혜택 시간: 30분~12시간, 시작은 7일 이내.",
   odErr_bad_trig:"지금만 혜택은 가게에 온 손님에게만 드릴 수 있어요.",
-  odDealH:"누비 모임 단체 할인",
-  odDealText:"누비 모임이 가게에 오면 참가자들이 모임 카드에서 이 할인을 봅니다.",
+  odDealH:"밖콕 모임 단체 할인",
+  odDealText:"밖콕 모임이 가게에 오면 참가자들이 모임 카드에서 이 할인을 봅니다.",
   odDealMin:"최소 인원", odDealWhat:"혜택 내용",
   odDealPh:"예: 코트 대여 15% 할인",
   odDealOn:"가게에서 열리는 모임에 할인이 표시됩니다.",
   odDealBad:"인원: 2~30명.",
   mVenueTag:"가게 주최",
   mDeal:"{n}명 이상 단체: {d}",
-  mDealNote:"할인은 가게에서 제공합니다. 현장에서 누비 모임이라고 말해 주세요.",
+  mDealNote:"할인은 가게에서 제공합니다. 현장에서 밖콕 모임이라고 말해 주세요.",
   pushH:"알림",
   pushText:"모임 채팅 메시지, 모임 1시간 전 알림, 쿠폰 만료 예정, 구독한 가게의 새 혜택을 알려 드립니다.",
   pushIsOn:"이 휴대폰에서 알림이 켜져 있습니다.",
   pushOn:"알림 켜기", pushOnShort:"켜기", pushOff:"알림 끄기",
   pushDeniedLong:"브라우저 설정에서 알림이 차단되어 있습니다. 이 사이트의 알림을 허용한 뒤 다시 와 주세요.",
-  pushIosHint:"아이폰에서는 누비를 홈 화면에 추가해야 알림이 옵니다: ‘공유’ → ‘홈 화면에 추가’ 후 홈 화면에서 누비를 열어 주세요.",
+  pushIosHint:"아이폰에서는 밖콕을 홈 화면에 추가해야 알림이 옵니다: ‘공유’ → ‘홈 화면에 추가’ 후 홈 화면에서 밖콕을 열어 주세요.",
   pushNo:"이 브라우저는 알림을 지원하지 않습니다.",
   pushDenied:"허용하지 않으면 알림이 오지 않습니다.",
   pushOnOk:"알림을 켰습니다",
@@ -597,10 +597,10 @@ Object.assign(I18N.ko, {
   nbH:"근처에 있는 곳", nbTab_legends:"이야기 장소", nbTab_food:"맛집·카페", nbTab_places:"운동·여가", nbTab_meet:"모임",
   nbNone:"3km 안에 찾지 못했어요.", nbVisited:"가 봤어요", nbNoMeet:"근처에 아직 모임이 없어요.",
   nbFoodErr:"근처 카페를 불러오지 못했어요. 인터넷을 확인해 주세요.",
-  nbFoodNote:"식당·카페 정보는 카카오맵 기준입니다. 🎁 — 쿠폰이 있는 누비 제휴 가게.",
+  nbFoodNote:"식당·카페 정보는 카카오맵 기준입니다. 🎁 — 쿠폰이 있는 밖콕 제휴 가게.",
   listen:"전설 듣기", listenStop:"멈추기",
-  instH:"누비 설치하기", instText:"누비를 휴대폰 홈 화면에 추가하면 브라우저 없이 더 빨리 열리고 알림도 받을 수 있어요.",
-  instIos:"아이폰: Safari 아래 ‘공유’ → ‘홈 화면에 추가’를 누르고, 이후에는 아이콘으로 누비를 열어 주세요.",
+  instH:"밖콕 설치하기", instText:"밖콕을 휴대폰 홈 화면에 추가하면 브라우저 없이 더 빨리 열리고 알림도 받을 수 있어요.",
+  instIos:"아이폰: Safari 아래 ‘공유’ → ‘홈 화면에 추가’를 누르고, 이후에는 아이콘으로 밖콕을 열어 주세요.",
   instBtn:"설치",
   offNet:"인터넷이 없어요 — 휴대폰에 저장된 내용만 보여 드려요.",
   areasH:"내가 가 본 지역", areasOf:"경기도 {n}개 시·군 중",
@@ -660,12 +660,36 @@ Object.assign(I18N.ko, {
   pkBest:"가장 잘 맞는 곳", pkGo:"길찾기", pkShare:"공유하기", pkMore:"다른 {n}곳",
   pkNone:"이 조건으로는 근처에 장소가 없어요. 조건을 하나 빼 보세요.",
   pkNeedGps:"근처 장소를 추천하려면 현재 위치가 필요해요.",
-  pkShareText:"누비에서 ‘{p}’이(가) 나왔어요 — 너는?", pkCopied:"링크를 복사했어요",
+  pkShareText:"밖콕에서 ‘{p}’이(가) 나왔어요 — 너는?", pkCopied:"링크를 복사했어요",
   pkWhy_study:"공부를 빌던 곳", pkWhy_health:"건강·치유의 장소", pkWhy_love:"사랑 이야기",
   pkWhy_children:"아이를 빌던 곳", pkWhy_work:"행운과 힘의 장소", pkWhy_family:"가족 이야기",
   pkWhyWish:"소원 비는 곳", pkWhyFlat:"오르막 없음", pkWhyMount:"산행", pkWhyWater:"물가", pkWhyNew:"아직 안 가 본 곳", pkWhyCoupon:"근처에 쿠폰 카페"
 });
 
 // Профиль, «Мои люди», встречи рядом (people.js)
-Object.assign(I18N.ko, {"pPhoto": "사진 고르기", "pPresets": "그림 고르기", "pNoAva": "사진 빼기", "pOfflineAva": "사진은 서버에 연결되면 바꿀 수 있어요.", "pPhotoNote": "사진은 모임 참여자와 순위에서 보여요. 얼굴이 부담되면 그림을 골라도 돼요.", "pArea": "우리 동네", "pAreaNone": "선택 안 함", "pAreaHint": "모임 목록이 이 동네부터 보여요. 정확한 주소는 아무도 못 봐요.", "pInterests": "관심사", "pInterestsHint": "맞는 모임과 장소를 먼저 보여 드려요.", "pBio": "한 줄 소개", "pBioPh": "예: 주말 아침에 산책해요", "pPhotoErr": "사진을 올리지 못했어요. 다른 사진으로 해 보세요.", "pBioBad": "소개에 쓸 수 없는 말이 있어요 (욕설, 링크, 전화번호).", "pFill": "프로필 꾸미기", "pplH": "내 사람들", "pplNeedKakao": "카카오로 로그인하면 모임에서 만난 사람들을 '내 사람들'로 추가할 수 있어요.", "pplN": "내 사람들 {n}명", "pplNone": "아직 내 사람들이 없어요", "pplInc": "요청 {n}", "pplCardHint": "함께 모임에 간 사람만 추가할 수 있어요", "pplIntro": "모임에서 같이 운동하고 걸은 사람들이에요. 서로 동의해야 연결되고, 위치와 방문 시간은 서로 보이지 않아요.", "pplInvite": "카카오톡으로 친구 초대", "pplIncH": "나를 추가하고 싶어 해요", "pplAccept": "수락", "pplDecline": "거절", "pplMeetH": "내 사람들이 가는 모임", "pplHosts": "{n}님이 여는 모임", "pplGoes": "{n}님도 가요", "pplBoardH": "이번 달 우리끼리 순위", "pplWeek": "이번 주 도장 {n}개", "pplBoardNote": "이번 달 점수예요. 어디를 갔는지는 보이지 않아요.", "pplEmpty": "모임이 끝난 뒤 함께한 사람의 이름을 눌러 '내 사람들에 추가'를 해 보세요. 카카오톡으로 친구를 초대할 수도 있어요.", "pplOutH": "보낸 요청", "pplCancelReq": "요청 취소", "pplBlockedH": "차단한 사람 {n}명", "pplUnblock": "차단 해제", "pplPrivacy": "내 사람들도 내 위치, 방문한 장소와 시간은 볼 수 없어요. 개인 메시지 기능도 없어요.", "pplRes_out": "요청을 보냈어요. 상대가 수락하면 연결돼요.", "pplRes_friend": "이제 서로 '내 사람들'이에요!", "pplRes_none": "정리했어요.", "pplRes_blocked": "차단했어요. 서로의 모임이 보이지 않아요.", "pplRes_not_met": "같은 모임에 함께 간 사람만 추가할 수 있어요.", "pplRes_limit": "오늘은 요청을 너무 많이 보냈어요. 내일 다시 해 보세요.", "pplRes_need_kakao": "카카오로 로그인해야 해요.", "pplRes_no_user": "사용자를 찾지 못했어요.", "pplInviteText": "{n}님이 누비에서 함께하자고 초대했어요! 같이 걷고, 운동하고, 우리 동네 전설을 찾아봐요.", "pplInviteBtn": "초대 받기", "pplInvNeedKakao": "초대를 받으려면 카카오로 로그인해 주세요. 로그인하면 자동으로 연결돼요.", "pplInvOk": "{n}님과 '내 사람들'이 됐어요!", "pplInv_expired": "초대 링크가 만료됐어요. 새 링크를 받아 주세요.", "pplInv_self": "내가 보낸 초대예요.", "pplInv_blocked": "연결할 수 없어요.", "pplInv_need_kakao": "카카오로 로그인해야 해요.", "pplTag": "내 사람", "pcH": "프로필", "pcGone": "이 프로필은 볼 수 없어요.", "pcFriend": "내 사람들이에요", "pcRemove": "내 사람들에서 빼기", "pcRemoveSure": "정말 뺄까요? 한 번 더 누르세요", "pcOut": "요청을 보냈어요. 기다리는 중이에요.", "pcBlocked": "차단한 사람이에요.", "pcAdd": "내 사람들에 추가", "pcCantAdd": "같은 모임에 함께 간 뒤에 추가할 수 있어요.", "pcBlock": "차단", "pcBlockSure": "정말 차단할까요? 한 번 더 누르세요", "pcReport": "사진·소개 신고", "pcHidden": "이 사람의 정보는 볼 수 없어요.", "pcKakao": "카카오 인증", "pcCame": "모임 출석", "pcNoShow": "노쇼", "pcSince": "{d}부터 누비 사용", "pcPrivacy": "어디를 언제 갔는지는 누구에게도 보이지 않아요.", "mfAll": "전체", "mfAnyArea": "경기도 전체", "mfNear": "내 주변 {n}km", "mfLocate": "내 위치 찾기", "mfW_all": "언제든", "mfW_today": "오늘", "mfW_weekend": "주말", "mfW_week": "7일 안", "mIntroAll": "전설 산책, 운동, 낚시, 캠핑 — 동네 모임을 한곳에서 찾아 참여해요. 직접 만들지 않아도 돼요.", "mEmptyHere": "이 지역에는 아직 모임이 없어요.", "mHowAll": "원하는 모임이 없으면 장소나 전설 화면에서 '여기서 모임 만들기'를 눌러 직접 열 수 있어요.", "mNearH": "가까운 모임", "mNearNone": "근처에 아직 모임이 없어요.", "mNearAll": "모임 전체 보기", "mFriendsGo": "내 사람들 {n}명이 가요", "delAcc": "계정 삭제", "delAccSure": "계정을 삭제할까요?", "delAccSure2": "정말 삭제할까요? 되돌릴 수 없어요.", "delAccWhat": "도장, 점수, 소원, 앨범, 모임 기록, 내 사람들이 모두 지워져요. 승인된 전설은 앱에 남아요.", "delAccGo": "삭제", "delAccGo2": "네, 영구 삭제", "delAccRole": "관리자 계정은 여기서 삭제할 수 없어요.", "delAccDone": "계정을 삭제했어요.", "int_legend": "전설", "int_hike": "등산", "int_run": "러닝", "int_bike": "자전거", "int_soccer": "축구·풋살", "int_tennis": "테니스", "int_badm": "배드민턴", "int_pingpong": "탁구", "int_basket": "농구", "int_base": "야구", "int_golf": "골프", "int_bowl": "볼링", "int_pool": "수영", "int_gym": "헬스", "int_climb": "클라이밍", "int_fish": "낚시", "int_camp": "캠핑", "int_photo": "사진"});
+Object.assign(I18N.ko, {"pPhoto": "사진 고르기", "pPresets": "그림 고르기", "pNoAva": "사진 빼기", "pOfflineAva": "사진은 서버에 연결되면 바꿀 수 있어요.", "pPhotoNote": "사진은 모임 참여자와 순위에서 보여요. 얼굴이 부담되면 그림을 골라도 돼요.", "pArea": "우리 동네", "pAreaNone": "선택 안 함", "pAreaHint": "모임 목록이 이 동네부터 보여요. 정확한 주소는 아무도 못 봐요.", "pInterests": "관심사", "pInterestsHint": "맞는 모임과 장소를 먼저 보여 드려요.", "pBio": "한 줄 소개", "pBioPh": "예: 주말 아침에 산책해요", "pPhotoErr": "사진을 올리지 못했어요. 다른 사진으로 해 보세요.", "pBioBad": "소개에 쓸 수 없는 말이 있어요 (욕설, 링크, 전화번호).", "pFill": "프로필 꾸미기", "pplH": "내 사람들", "pplNeedKakao": "카카오로 로그인하면 모임에서 만난 사람들을 '내 사람들'로 추가할 수 있어요.", "pplN": "내 사람들 {n}명", "pplNone": "아직 내 사람들이 없어요", "pplInc": "요청 {n}", "pplCardHint": "함께 모임에 간 사람만 추가할 수 있어요", "pplIntro": "모임에서 같이 운동하고 걸은 사람들이에요. 서로 동의해야 연결되고, 위치와 방문 시간은 서로 보이지 않아요.", "pplInvite": "카카오톡으로 친구 초대", "pplIncH": "나를 추가하고 싶어 해요", "pplAccept": "수락", "pplDecline": "거절", "pplMeetH": "내 사람들이 가는 모임", "pplHosts": "{n}님이 여는 모임", "pplGoes": "{n}님도 가요", "pplBoardH": "이번 달 우리끼리 순위", "pplWeek": "이번 주 도장 {n}개", "pplBoardNote": "이번 달 점수예요. 어디를 갔는지는 보이지 않아요.", "pplEmpty": "모임이 끝난 뒤 함께한 사람의 이름을 눌러 '내 사람들에 추가'를 해 보세요. 카카오톡으로 친구를 초대할 수도 있어요.", "pplOutH": "보낸 요청", "pplCancelReq": "요청 취소", "pplBlockedH": "차단한 사람 {n}명", "pplUnblock": "차단 해제", "pplPrivacy": "내 사람들도 내 위치, 방문한 장소와 시간은 볼 수 없어요. 개인 메시지 기능도 없어요.", "pplRes_out": "요청을 보냈어요. 상대가 수락하면 연결돼요.", "pplRes_friend": "이제 서로 '내 사람들'이에요!", "pplRes_none": "정리했어요.", "pplRes_blocked": "차단했어요. 서로의 모임이 보이지 않아요.", "pplRes_not_met": "같은 모임에 함께 간 사람만 추가할 수 있어요.", "pplRes_limit": "오늘은 요청을 너무 많이 보냈어요. 내일 다시 해 보세요.", "pplRes_need_kakao": "카카오로 로그인해야 해요.", "pplRes_no_user": "사용자를 찾지 못했어요.", "pplInviteText": "{n}님이 밖콕에서 함께하자고 초대했어요! 같이 걷고, 운동하고, 우리 동네 전설을 찾아봐요.", "pplInviteBtn": "초대 받기", "pplInvNeedKakao": "초대를 받으려면 카카오로 로그인해 주세요. 로그인하면 자동으로 연결돼요.", "pplInvOk": "{n}님과 '내 사람들'이 됐어요!", "pplInv_expired": "초대 링크가 만료됐어요. 새 링크를 받아 주세요.", "pplInv_self": "내가 보낸 초대예요.", "pplInv_blocked": "연결할 수 없어요.", "pplInv_need_kakao": "카카오로 로그인해야 해요.", "pplTag": "내 사람", "pcH": "프로필", "pcGone": "이 프로필은 볼 수 없어요.", "pcFriend": "내 사람들이에요", "pcRemove": "내 사람들에서 빼기", "pcRemoveSure": "정말 뺄까요? 한 번 더 누르세요", "pcOut": "요청을 보냈어요. 기다리는 중이에요.", "pcBlocked": "차단한 사람이에요.", "pcAdd": "내 사람들에 추가", "pcCantAdd": "같은 모임에 함께 간 뒤에 추가할 수 있어요.", "pcBlock": "차단", "pcBlockSure": "정말 차단할까요? 한 번 더 누르세요", "pcReport": "사진·소개 신고", "pcHidden": "이 사람의 정보는 볼 수 없어요.", "pcKakao": "카카오 인증", "pcCame": "모임 출석", "pcNoShow": "노쇼", "pcSince": "{d}부터 밖콕 사용", "pcPrivacy": "어디를 언제 갔는지는 누구에게도 보이지 않아요.", "mfAll": "전체", "mfAnyArea": "경기도 전체", "mfNear": "내 주변 {n}km", "mfLocate": "내 위치 찾기", "mfW_all": "언제든", "mfW_today": "오늘", "mfW_weekend": "주말", "mfW_week": "7일 안", "mIntroAll": "전설 산책, 운동, 낚시, 캠핑 — 동네 모임을 한곳에서 찾아 참여해요. 직접 만들지 않아도 돼요.", "mEmptyHere": "이 지역에는 아직 모임이 없어요.", "mHowAll": "원하는 모임이 없으면 장소나 전설 화면에서 '여기서 모임 만들기'를 눌러 직접 열 수 있어요.", "mNearH": "가까운 모임", "mNearNone": "근처에 아직 모임이 없어요.", "mNearAll": "모임 전체 보기", "mFriendsGo": "내 사람들 {n}명이 가요", "delAcc": "계정 삭제", "delAccSure": "계정을 삭제할까요?", "delAccSure2": "정말 삭제할까요? 되돌릴 수 없어요.", "delAccWhat": "도장, 점수, 소원, 앨범, 모임 기록, 내 사람들이 모두 지워져요. 승인된 전설은 앱에 남아요.", "delAccGo": "삭제", "delAccGo2": "네, 영구 삭제", "delAccRole": "관리자 계정은 여기서 삭제할 수 없어요.", "delAccDone": "계정을 삭제했어요.", "int_legend": "전설", "int_hike": "등산", "int_run": "러닝", "int_bike": "자전거", "int_soccer": "축구·풋살", "int_tennis": "테니스", "int_badm": "배드민턴", "int_pingpong": "탁구", "int_basket": "농구", "int_base": "야구", "int_golf": "골프", "int_bowl": "볼링", "int_pool": "수영", "int_gym": "헬스", "int_climb": "클라이밍", "int_fish": "낚시", "int_camp": "캠핑", "int_photo": "사진"});
 I18N.ko.pEdit = "프로필 수정";
+// Замочек на двоих: код на 10 минут + проверка GPS (wishes.js)
+Object.assign(I18N.ko, {
+  hint_lock:"자물쇠는 두 사람이 함께 걸어요. 한 사람이 코드를 만들고, 옆에 있는 다른 사람이 10분 안에 코드를 입력하면 두 이름이 새겨진 자물쇠가 걸려요.",
+  lockMake:"자물쇠 만들고 코드 받기", lockHow:"코드는 10분 동안 유효해요. 두 사람 모두 이곳에 있어야 해요(GPS 확인).",
+  lockHave:"코드를 받았어요", lockCodePh:"6자리 코드", lockJoinBtn:"함께 자물쇠 걸기",
+  lockJoinNote:"코드를 만든 사람 옆에서 입력하세요. 위치를 확인해요.",
+  lockWaitH:"함께 온 사람에게 이 코드를 보여 주거나 QR을 스캔하게 하세요.", lockCodeH:"자물쇠 코드",
+  lockLeft:"남은 시간 약 {n}분", lockExpired:"코드 시간이 지났어요. 다시 만들어 주세요.",
+  lockStep2:"함께 온 사람과 같은 자리에 서세요", lockStep3:"코드를 만들고 상대가 입력하면 완성!",
+  lockNeedName:"이름을 적어 주세요", lockDone:"두 사람의 자물쇠가 걸렸어요 🔒",
+  lockErr:{bad_code:"코드가 맞지 않거나 시간이 지났어요.", used:"이미 사용된 코드예요.", self:"코드는 함께 온 다른 사람이 입력해야 해요.", lock_pair:"자물쇠는 두 사람이 코드로 함께 걸어요.", busy:"잠시 후 다시 시도해 주세요."}
+});
+// Праздники и события из TourAPI (events.js)
+Object.assign(I18N.ko, { evH:"행사·축제", evLive:"진행 중", evMore:"자세히 보기", evLess:"접기", evAll:"전체 {n}개 보기", evSrc:"출처: 한국관광공사", evNote:"일정은 바뀔 수 있으니 방문 전 확인하세요." });
+// Оценки только после печати / отметки на месте (ratings.js)
+Object.assign(I18N.ko, {
+  rateH:"평점과 후기", rateN:"평가 {n}개", rateNone:"아직 평가가 없어요. 첫 평가를 남겨 보세요!", rateMine:"내 평가", ratePending:"검토 후 공개돼요", rateChange:"수정", ratePh:"짧은 후기 (선택, 200자까지)", rateSend:"평가 남기기", rateNeedStamp:"이곳에서 도장을 받으면 평가할 수 있어요.", rateHere:"지금 여기 있어요 (위치 확인)", rateHereNote:"현장에 있는 사람만 평가할 수 있어요. 위치를 한 번 확인해요.", rateOnly:"실제로 다녀간 사람만 평가할 수 있어요", rateReport:"신고", rateMore:"후기 전체 보기 ({n})", rateReported:"신고했어요. 확인할게요.", rateHereOk:"확인됐어요! 이제 평가할 수 있어요.", rateTooFar:"{d} 떨어져 있어요. {r}m 안으로 와 주세요.", rateNeedStars:"별을 골라 주세요", rateOk:"평가를 남겼어요. 고마워요!",
+  rateErr:{not_visited:"먼저 이곳에 다녀와야 해요.", no_coords:"이 장소는 아직 위치 확인을 할 수 없어요.", need_location:"위치 정확도가 낮아요. 밖에서 다시 시도해 주세요.", bad_text:"후기는 200자까지예요.", limit:"오늘은 평가를 너무 많이 남겼어요.", no_profile:"먼저 닉네임을 만들어 주세요.", banned:"이용이 제한된 계정입니다.", bad_stars:"별을 골라 주세요."}
+});
+// Согласие на геоданные (geo.js)
+Object.assign(I18N.ko, { locH:"위치 정보 이용 동의", locText:"밖콕은 도장 찍기, 소원·자물쇠, 평점처럼 현장 확인이 필요할 때만 그 순간의 위치를 한 번 확인해요. 계속 추적하지 않고, 다른 사람에게 내 위치를 보여 주지 않아요.", locAgree:"동의하고 계속", locNo:"동의 안 함", locTerms:"위치기반서비스 이용약관", locPrivacy:"개인정보 처리방침" });
+
+// Названия новых языков
+Object.assign(I18N.ko.langName, { ja:"일본어", zh:"중국어" });

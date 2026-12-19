@@ -153,7 +153,7 @@ window.Pick = {
     const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "?l=" + encodeURIComponent(id);
     const text = t("pkShareText", { p: tr(l.name) });
     try {
-      if (navigator.share) await navigator.share({ title: "누비", text, url });
+      if (navigator.share) await navigator.share({ title: "밖콕", text, url });
       else { await navigator.clipboard.writeText(text + " " + url); toast(t("pkCopied")); }
     } catch (e) {}
   },

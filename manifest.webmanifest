@@ -1,7 +1,7 @@
 {
-  "name": "누비 — 전설산책",
-  "short_name": "누비",
-  "description": "우리 동네를 누비다 — 전설 따라 걷고, 도장 모으는 앱",
+  "name": "밖콕 — 전설산책",
+  "short_name": "밖콕",
+  "description": "집콕 말고 밖콕 — 전설 따라 걷고, 도장 모으는 앱",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — «Загадать желание» и «Стена фонариков» (소원의 벽)
+// 밖콕 — «Загадать желание» и «Стена фонариков» (소원의 벽)
 // Желание можно загадать только там, где стоит твоя печать (проверяет сервер).
 // По умолчанию желание видит только автор. Если повесить фонарик на стену —
 // он сразу загорится на небе без имени (если автофильтр нашёл ссылку, телефон
@@ -85,10 +85,20 @@ Object.assign(Server, {
     if (error) throw error.message;
     return data;
   },
+  // Замочек на двоих: код на 10 минут, второй человек подтверждает рядом
+  async lockRpc(fn, args) {
+    const { data, error } = await this.db.rpc(fn, args);
+    if (error) throw error.message;
+    return data;
+  },
+  lockBegin(place, name, note, pub, h) { return this.lockRpc("lock_begin", { p_place: place, p_name: name, p_note: note, p_public: pub, p_lat: h.lat, p_lng: h.lng, p_acc: h.acc }); },
+  lockPeek(code) { return this.lockRpc("lock_peek", { p_code: code }); },
+  lockJoin(code, name, h) { return this.lockRpc("lock_join", { p_code: code, p_name: name, p_lat: h.lat, p_lng: h.lng, p_acc: h.acc }); },
+  lockStatus(code) { return this.lockRpc("lock_status", { p_code: code }); },
   async myWishes() {
     const { data, error } = await this.db.from("wishes")
       .select("id, place_id, text, is_public, status, cheers, fulfilled_at, created_at, kind")
-      .eq("user_id", this.user.id).order("created_at", { ascending: false }).limit(200);
+      .or(`user_id.eq.${this.user.id},partner_id.eq.${this.user.id}`).order("created_at", { ascending: false }).limit(200);
     if (error) throw error.message;
     return data || [];
   }
@@ -107,13 +117,16 @@ window.Wish = {
   stars: {},        // id места -> сбывшиеся (созвездие)
   consty: null,     // id места, где открыто «Созвездие сбывшихся»
   kindSel: {},      // id места -> выбранный способ (lantern | ribbon | lock | coin)
+  lockWait: null,   // мой замок ждёт второго: {place, code, expires, timer}
+  joinCode: null,   // код замка, который ввожу я как второй человек (из QR или вручную)
+  joinOpen: {},     // id места -> открыта ли форма «У меня есть код»
 
   // Запоминаем фонарики в общем списке (чтобы открыть любой по id)
   keep(list) { return list.map(w => { const old = this.pool.get(w.id); if (old) return Object.assign(old, w); this.pool.set(w.id, w); return w; }); },
 
   // Обрабатывает ли Wish это нажатие
   handles(d) {
-    return !!(d.wishSend || d.wkind || d.cheer || d.fulfill || d.lopen || d.lcatch || d.lbrowse || d.lstars || d.lreport || d.wshare || d.wshareLast || d.wcareClose || d.unfulfill)
+    return !!(d.lockMake || d.lockJoin || d.lockHave || d.lockCancel || d.wishSend || d.wkind || d.cheer || d.fulfill || d.lopen || d.lcatch || d.lbrowse || d.lstars || d.lreport || d.wshare || d.wshareLast || d.wcareClose || d.unfulfill)
       || ["wishGoto", "lclose", "lnext", "lstop", "lstarsOff"].some(k => d[k] !== undefined);
   },
 
@@ -138,17 +151,14 @@ window.Wish = {
         ${wishIco(x)}${t("k_" + x)}</button>`).join("")}</div>`;
     let form;
     if (!srv.ready) form = `<p class="meta">${t("offlineBanner")}</p>`;
+    else if (k === "lock") form = this.lockForm(l, v);
     else if (!v || v.test || v.offline) form = `<ol class="wsteps">
         <li>${t("wishStep1")}</li><li>${t("wishStep2")}</li><li>${t("wishStep3")}</li></ol>
       <button class="btn lantern-btn" data-wish-goto>${Ico("pin")} ${t("wishGoStamp")}</button>`;
     else {
-      const fields = k === "lock"
-        ? `<div class="lockrow"><input id="wish-a" maxlength="12" placeholder="${esc(t("lockA"))}"><span aria-hidden="true">♥</span>
-             <input id="wish-b" maxlength="12" placeholder="${esc(t("lockB"))}"></div>
-           <textarea id="wish-text" maxlength="60" rows="2" placeholder="${esc(t("lockPh"))}"></textarea>`
-        : `<textarea id="wish-text" maxlength="120" rows="2" placeholder="${esc(t(k === "coin" ? "coinPh" : k === "ribbon" ? "ribbonPh" : "wishPh"))}"></textarea>`;
+      const fields = `<textarea id="wish-text" maxlength="120" rows="2" placeholder="${esc(t(k === "coin" ? "coinPh" : k === "ribbon" ? "ribbonPh" : "wishPh"))}"></textarea>`;
       const pub = k === "coin" ? `<p class="note">🤫 ${t("coinPrivate")}</p>`
-        : `<label class="wcheck"><input type="checkbox" id="wish-public"> <span>${t(k === "lantern" ? "wishPublic" : k === "ribbon" ? "ribbonPublic" : "lockPublic")}</span></label>`;
+        : `<label class="wcheck"><input type="checkbox" id="wish-public"> <span>${t(k === "lantern" ? "wishPublic" : "ribbonPublic")}</span></label>`;
       form = `${fields}${pub}
       <button class="btn lantern-btn k-${k}" data-wish-send="${id}" data-wsk="${k}" ${ui.busy ? "disabled" : ""}>${wishIco(k, "sm")} ${t("send_" + k)}</button>
       <p class="note">${t("wishRules")}</p>`;
@@ -169,6 +179,108 @@ window.Wish = {
       ${form}
       ${wall == null ? `<h3 class="wall-h">${t("skyH")}</h3><p class="meta">…</p>` : this.places(l.id, wall, k, fly === "coin")}
     </section>`;
+  },
+
+  // ===== Замочек на двоих =====
+  // Три состояния: жду второго (мой код + QR) · ввожу чужой код · создаю новый замок
+  lockForm(l, v) {
+    const id = esc(l.id), w = this.lockWait && this.lockWait.place === l.id ? this.lockWait : null;
+    if (w) {
+      setTimeout(() => this.drawLockQr(), 0);
+      const left = Math.max(0, Math.round((new Date(w.expires) - Date.now()) / 60000));
+      return `<div class="lockwait">
+        <p class="meta">${t("lockWaitH")}</p>
+        <div class="lockcode" aria-label="${esc(t("lockCodeH"))}">${esc(w.code.slice(0, 3))} ${esc(w.code.slice(3))}</div>
+        <div class="lockqr" id="lock-qr"></div>
+        <p class="note">${w.expired ? t("lockExpired") : t("lockLeft", { n: left })}</p>
+        <button class="link" data-lock-cancel="${id}">${t("cancel")}</button></div>`;
+    }
+    const join = this.joinCode || this.joinOpen[l.id];
+    const joinForm = `<div class="lockjoin">
+        <input id="lock-code" inputmode="numeric" maxlength="6" placeholder="${esc(t("lockCodePh"))}" value="${esc(this.joinCode || "")}">
+        <input id="lock-name2" maxlength="12" placeholder="${esc(t("lockA"))}" value="${esc((typeof profile !== "undefined" && profile && profile.nick) || "")}">
+        <button class="btn lantern-btn k-lock" data-lock-join="${id}" ${ui.busy ? "disabled" : ""}>${wishIco("lock", "sm")} ${t("lockJoinBtn")}</button>
+        <p class="note">${t("lockJoinNote")}</p></div>`;
+    if (join) return joinForm;
+    const make = (!v || v.test || v.offline)
+      ? `<ol class="wsteps"><li>${t("wishStep1")}</li><li>${t("lockStep2")}</li><li>${t("lockStep3")}</li></ol>
+         <button class="btn lantern-btn" data-wish-goto>${Ico("pin")} ${t("wishGoStamp")}</button>`
+      : `<input id="lock-name" maxlength="12" placeholder="${esc(t("lockA"))}" value="${esc((typeof profile !== "undefined" && profile && profile.nick) || "")}">
+         <textarea id="lock-note" maxlength="60" rows="2" placeholder="${esc(t("lockPh"))}"></textarea>
+         <label class="wcheck"><input type="checkbox" id="lock-public"> <span>${t("lockPublic")}</span></label>
+         <button class="btn lantern-btn k-lock" data-lock-make="${id}" ${ui.busy ? "disabled" : ""}>${wishIco("lock", "sm")} ${t("lockMake")}</button>`;
+    return `${make}<p class="note">${t("lockHow")}</p>
+      <button class="link" data-lock-have="${id}">🔑 ${t("lockHave")}</button>`;
+  },
+
+  // QR-код со ссылкой: второй человек сканирует камерой телефона и сразу попадает в форму
+  drawLockQr() {
+    const w = this.lockWait, box = document.getElementById("lock-qr");
+    if (!w || !box || box.dataset.code === w.code) return;
+    box.dataset.code = w.code;
+    loadLib("js/vendor/qrcode-1.4.4.min.js").then(() => {
+      const q = qrcode(0, "M");
+      q.addData(location.origin + location.pathname + "?l=" + encodeURIComponent(w.place) + "&lock=" + w.code); q.make();
+      box.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+    }).catch(() => {});
+  },
+
+  // Опрос: подключился ли второй (каждые 3 секунды, пока жду)
+  lockPoll() {
+    const w = this.lockWait; if (!w) return;
+    clearTimeout(w.timer);
+    w.timer = setTimeout(async () => {
+      if (this.lockWait !== w) return;
+      let r = null; try { r = await Server.lockStatus(w.code); } catch (e) {}
+      if (this.lockWait !== w) return;
+      if (r && r.done) {
+        this.lockWait = null; this.mine = undefined; delete this.walls[w.place];
+        this.fly = { place: w.place, kind: "lock" }; setTimeout(() => { this.fly = null; }, 2600);
+        this.last = { place_id: w.place, kind: "lock", text: r.text, is_public: r.status !== "private", created_at: new Date().toISOString() };
+        toast(t("lockDone"), true); render(); return;
+      }
+      if (r && r.expired) { w.expired = true; render(); return; }
+      this.lockPoll();
+    }, 3000);
+  },
+
+  // Ошибка сервера понятными словами
+  lockToast(r) {
+    if (r && r.reason === "too_far") return toast(t("wishTooFar", { d: Geo.format(r.dist, lang), r: r.radius }), true);
+    const m = Object.assign({}, I18N.ko.wishErr, I18N[lang].wishErr, I18N.ko.lockErr, I18N[lang].lockErr);
+    toast(m[r && r.reason] || t("wishErrAny"), true);
+  },
+
+  async lockClick(b) {
+    const d = b.dataset, val = id => ((document.getElementById(id) || {}).value || "").trim();
+    if (d.lockHave) { this.joinOpen[d.lockHave] = true; render(); return; }
+    if (d.lockCancel) { if (this.lockWait) clearTimeout(this.lockWait.timer); this.lockWait = null; render(); return; }
+    const place = d.lockMake || d.lockJoin;
+    const name = val(d.lockMake ? "lock-name" : "lock-name2"), code = val("lock-code").replace(/\D/g, "");
+    if (!name) { toast(t("lockNeedName")); return; }
+    if (d.lockJoin && code.length !== 6) { toast(t("lockCodePh")); return; }
+    ui.busy = true; b.disabled = true;
+    let here = null;
+    try { here = await Geo.locate(); }
+    catch (err) { toast(err === "denied" ? t("gpsDenied") : t("gpsErr"), true); ui.busy = false; render(); return; }
+    try {
+      if (d.lockMake) {
+        const pubBox = document.getElementById("lock-public");
+        const r = await Server.lockBegin(place, name, val("lock-note"), !!(pubBox && pubBox.checked), here);
+        if (!r || !r.ok) this.lockToast(r);
+        else { this.lockWait = { place, code: r.code, expires: r.expires }; this.lockPoll(); }
+      } else {
+        const r = await Server.lockJoin(code, name, here);
+        if (!r || !r.ok) this.lockToast(r);
+        else {
+          this.joinCode = null; this.joinOpen = {}; this.mine = undefined; delete this.walls[r.place];
+          this.fly = { place: r.place, kind: "lock" }; setTimeout(() => { this.fly = null; }, 2600);
+          this.last = { place_id: r.place, kind: "lock", text: r.text, is_public: r.status !== "private", created_at: new Date().toISOString() };
+          toast(t("lockDone"), true);
+        }
+      }
+    } catch (e) { toast(t("wishErrAny"), true); }
+    ui.busy = false; render();
   },
 
   // Что висит у места: небо фонариков, верёвка с ленточками, решётка замочков, колодец монеток.
@@ -366,6 +478,7 @@ window.Wish = {
   // Нажатия на кнопки желаний. Возвращает true, если нажатие обработано.
   async click(b) {
     const d = b.dataset;
+    if (d.lockMake || d.lockJoin || d.lockHave || d.lockCancel) { await this.lockClick(b); return true; }
     // Кнопка «К печати» — прокручиваем к кнопке «Поставить печать»
     if (d.wishGoto !== undefined) {
       const c = document.querySelector("[data-checkin]");
@@ -381,12 +494,6 @@ window.Wish = {
       const place = d.wishSend, kind = d.wsk || "lantern";   // data-wsk (не data-kind — тот занят фильтром спорта)
       const val = id => ((document.getElementById(id) || {}).value || "").trim();
       let text = val("wish-text");
-      // Замочек: «Имя ♥ Имя» и, если есть, короткая надпись
-      if (kind === "lock") {
-        const a = val("wish-a"), c = val("wish-b");
-        if (!a || !c) { toast(t("lockNeedNames")); return true; }
-        text = `${a} ♥ ${c}` + (text ? " · " + text : "");
-      }
       const pubBox = document.getElementById("wish-public");
       const pub = kind !== "coin" && !!(pubBox && pubBox.checked);
       if (!text) { toast(t("wishEmptyText")); return true; }

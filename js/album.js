@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — «Мой альбом»: фото на месте легенды с фильтром и печатью
+// 밖콕 — «Мой альбом»: фото на месте легенды с фильтром и печатью
 // 1) В карточке места — «📷 Фото на месте»: камера приложения, проверка, что ты рядом.
 // 2) Выбор фильтра (старая бумага, тушь, рамка минхва, без фильтра) — всё рисует телефон.
 // 3) Сохранить в телефон / поделиться / просто оставить в альбоме.
@@ -152,7 +152,7 @@ window.Album = {
       let ty = y + h + 100 * k;
       nl.forEach(s => { ctx.fillText(s, x, ty); ty += 66 * k; });
       ctx.font = `500 ${30 * k}px ${Share.sans}`; ctx.fillStyle = "#5c6378";
-      ctx.fillText(`📍 ${regionName(l.region)} · ${date} · 누비`, x, H - 50 * k);
+      ctx.fillText(`📍 ${regionName(l.region)} · ${date} · 밖콕`, x, H - 50 * k);
       Share.seal(ctx, W - 190 * k, y + h + 120 * k, 250 * k, Share.sealName(l), date);
       return c;
     }
@@ -175,7 +175,7 @@ window.Album = {
     nl.forEach(s => { ctx.fillText(s, 60 * k, y); y += 74 * k; });
     ctx.font = `500 ${30 * k}px ${Share.sans}`;
     ctx.fillText(`📍 ${regionName(l.region)} · ${date}`, 60 * k, H - 90 * k);
-    ctx.font = `700 ${34 * k}px ${Share.serif}`; ctx.fillText("누비", 60 * k, H - 40 * k);
+    ctx.font = `700 ${34 * k}px ${Share.serif}`; ctx.fillText("밖콕", 60 * k, H - 40 * k);
     ctx.shadowBlur = 0;
     Share.seal(ctx, W - 170 * k, 180 * k, 260 * k, Share.sealName(l), date);
     return c;

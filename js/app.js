@@ -1,5 +1,5 @@
 // ============================================================
-// 누비 — основная логика приложения
+// 밖콕 — основная логика приложения
 // ============================================================
 
 // ===== Хранилище на телефоне =====
@@ -59,10 +59,12 @@ const plural = (n, forms) => {
   if (lang === "ru") { const a = n % 100, b = n % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2] ?? f[f.length - 1]; }
   return n === 1 ? f[0] : (f[1] ?? f[0]);
 };
-const t = (k, vars = {}) => String(I18N[lang][k] ?? I18N.ko[k] ?? k)
+// для японского и китайского недостающие строки берём из английского
+const t = (k, vars = {}) => String(I18N[lang][k] ?? ((lang === "ja" || lang === "zh") ? I18N.en[k] : undefined) ?? I18N.ko[k] ?? k)
   .replace(/\{(\w)(?::([^}]+))?\}/g, (_, v, forms) => forms ? plural(vars[v], forms) : (vars[v] ?? ""));
-const tr = obj => obj[lang] ?? obj.ko ?? Object.values(obj)[0];   // текст на нужном языке, иначе оригинал
-const regionName = c => REGIONS[c] ? REGIONS[c][lang] : c;
+// текст на нужном языке; для японского и китайского, если перевода ещё нет, — английский, иначе оригинал
+const tr = obj => obj[lang] ?? ((lang === "ja" || lang === "zh") ? obj.en : undefined) ?? obj.ko ?? Object.values(obj)[0];
+const regionName = c => REGIONS[c] ? (REGIONS[c][lang] || REGIONS[c].en) : c;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const all = () => LEGENDS.concat(srv.others, mine);
 // Всего легенд: во всех районах (даже не загруженных) + народные
@@ -115,7 +117,7 @@ function citySheet() {
   const recent = store.get("areas", []).filter(a => have.includes(a)).slice(0, 5);
   const groups = PROVINCES.map(([codes, nm]) => {
     const l = codes.filter(a => have.includes(a));
-    return l.length ? `<h4>${esc(nm[lang] || nm.ko)}</h4>${l.map(item).join("")}` : "";
+    return l.length ? `<h4>${esc(nm[lang] || nm.en || nm.ko)}</h4>${l.map(item).join("")}` : "";
   }).join("") + have.filter(a => !PROVINCES.some(([c]) => c.includes(a))).map(item).join("");
   return `<button class="sheet-bg" data-city-close aria-label="${esc(t("closeBtn"))}"></button>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t("cityPick"))}">
@@ -354,7 +356,7 @@ function thumbHtml(l, cls) {
 
 function welcomeView() {
   return `<div class="welcome">
-    <div class="brand">누비</div>
+    <div class="brand">밖콕</div>
     <h2>${t("wTitle")}</h2>
     <p>${t("wText")}</p>
     <div><div class="meta" style="margin-bottom:6px">${t("wLang")}</div>
@@ -387,12 +389,13 @@ function walkView() {
   const next = CHALLENGES.filter(c => !progress(c).done)
     .sort((a, b) => progress(b).got / progress(b).total - progress(a).got / progress(a).total)[0];
   return topBar() + `
-  <div class="top"><div class="brand">누비<small>${t("sub")}</small></div>
+  <div class="top"><div class="brand">밖콕<small>${t("sub")}</small></div>
     <div class="stampcount">${t("stamps")} <b>${count()}</b> / ${totalLegends()}</div></div>
   ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
   ${Meet.banner()}
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   ${Meet.nearBlock("walk")}
+  ${Ev.block()}
   <div class="filters">${cityButton("legends", "region")}
     ${Pick.bar()}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
@@ -478,6 +481,7 @@ function detailView(l) {
           : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>${Ico("route")} ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
       </div>` : ""}
     ${Wish.card(l)}
+    ${l.user ? "" : Rate.block(l.id, "legend")}
     ${Nearby.block(l)}
     ${!pending && !l.user ? Meet.placeBlock("walk", l.id) : ""}
     ${!pending ? Issue.block(l) : ""}
@@ -502,7 +506,7 @@ function addView() {
   <form id="addForm">
     <label for="f-name">${t("fName")}<input id="f-name" required maxlength="100" placeholder="${t("fNamePh")}"></label>
     <label for="f-region">${t("fRegion")}<select id="f-region">
-      ${Object.keys(REGIONS).map(r => `<option value="${r}">${REGIONS[r][lang]}</option>`).join("")}
+      ${Object.keys(REGIONS).map(r => `<option value="${r}">${REGIONS[r][lang] || REGIONS[r].en}</option>`).join("")}
     </select></label>
     <label for="f-place">${t("fPlace")}<input id="f-place" required maxlength="200" placeholder="${t("fPlacePh")}"></label>
     <label for="f-story">${t("fStory")}<textarea id="f-story" required maxlength="10000" placeholder="${t("fStoryPh")}"></textarea></label>
@@ -542,7 +546,7 @@ function findView() {
 async function shareFind(id) {
   const f = finds.find(x => x.id === id); if (!f) return;
   const src = await Photos.get(id);
-  const text = `누비 · ${t("findH")}\n${f.lat.toFixed(6)}, ${f.lng.toFixed(6)}\n${new Date(f.time).toLocaleString(t("locale"))}${f.note ? "\n" + f.note : ""}`;
+  const text = `밖콕 · ${t("findH")}\n${f.lat.toFixed(6)}, ${f.lng.toFixed(6)}\n${new Date(f.time).toLocaleString(t("locale"))}${f.note ? "\n" + f.note : ""}`;
   try {
     const blob = await (await fetch(src)).blob();
     const file = new File([blob], `nubi-${id}.jpg`, { type: "image/jpeg" });
@@ -568,7 +572,8 @@ async function uploadFind(f) {
 function mapView() {
   return topBar() + `<div class="mapwrap"><div id="map"></div>
     <button class="mapbtn mapadd" data-add-from-map>${t("addBtn")}</button>
-    <button class="mapbtn" data-locate>${t("myLoc")}</button></div>`;
+    <button class="mapbtn" data-locate>${t("myLoc")}</button>
+    ${Ev.list && Ev.list.length ? `<button class="mapbtn evtoggle" data-ev-toggle aria-pressed="${Ev.onMap}">🎉 ${t("evH")}</button>` : ""}</div>`;
 }
 // Общая основа карты: подложка, группы-кружки для близких точек, подгрузка районов при сдвиге
 function baseMap(center, zoom) {
@@ -595,7 +600,7 @@ function drawMarkers(focusId) {
   if (!map || !map._nubi) return;
   map._nubi.clearLayers();
   let focusMarker = null;
-  const items = (ui.tab === "pmap" ? placesMarkers() : legendMarkers()).concat(Meet.markers(ui.tab === "pmap" ? sec : "walk"));
+  const items = (ui.tab === "pmap" ? placesMarkers() : legendMarkers()).concat(Meet.markers(ui.tab === "pmap" ? sec : "walk"), Ev.markers());
   for (const [id, m] of items) { map._nubi.addLayer(m); if (id === focusId) focusMarker = m; }
   if (focusMarker) map._nubi.zoomToShowLayer ? map._nubi.zoomToShowLayer(focusMarker, () => focusMarker.openPopup()) : focusMarker.openPopup();
 }
@@ -769,7 +774,7 @@ function pinsText() {
   }).join("\n");
 }
 
-// ===== Вкладка «Нуби» — выбор раздела (код в js/sections.js) =====
+// ===== Вкладка «Bakkok» — выбор раздела (код в js/sections.js) =====
 const moreView = () => sectionsView();
 
 // ===== Отрисовка =====
@@ -956,6 +961,8 @@ document.addEventListener("click", async e => {
   else if (Coupon.handles(d)) await Coupon.click(b);
   else if (Push.handles(d)) await Push.click(b);
   else if (Nearby.handles(d)) await Nearby.click(b);
+  else if (Ev.handles(d)) Ev.click(b);
+  else if (Rate.handles(d)) await Rate.click(b);
   else if (Routes.handles(d, b)) Routes.click(b);
   else if (Amulet.handles(d)) await Amulet.click(b);
   else if (Pick.handles(d, b)) Pick.click(b);
@@ -1214,6 +1221,9 @@ async function boot() {
   }
   // Ссылка из соцсетей вида ?l=<id места> — сразу открываем это место
   const deep = new URLSearchParams(location.search).get("l");
+  // Ссылка из QR замочка: ?l=<место>&lock=<код> — открываем форму «подтвердить замок»
+  const lockQ = (new URLSearchParams(location.search).get("lock") || "").replace(/\D/g, "");
+  if (lockQ.length === 6) Wish.joinCode = lockQ;
   if (deep) {
     history.replaceState(null, "", location.pathname);
     if (profile && byId(deep)) { ui = { ...ui, tab: "walk", openId: deep }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } }
@@ -1234,6 +1244,8 @@ async function boot() {
     Coupon.gotoPlace({ place_id: qs.get("pl"), place_sec: ["sport", "fish", "camp"].includes(qs.get("s")) ? qs.get("s") : "sport", lat: la, lng: ln });
   }
   if (profile && srv.ready) Push.refresh();
+  // Праздники и события Кёнгидо (TourAPI) — для главной и карты
+  if (srv.ready) Ev.load().then(() => { if (ui.tab === "map" || ui.tab === "pmap") drawMarkers(); else render(); });
   if (profile && srv.ready) {
     Meet.loadMine().then(() => render());
     if (meetDeep && /^[0-9a-f-]{36}$/.test(meetDeep)) Meet.open(meetDeep);
@@ -1243,7 +1255,7 @@ async function boot() {
   // Тихо узнаём местоположение, если доступ уже разрешён, — чтобы показать расстояния
   if (profile && navigator.permissions) {
     navigator.permissions.query({ name: "geolocation" }).then(p => {
-      if (p.state === "granted") Geo.locate().then(async () => {
+      if (p.state === "granted") Geo.locate(false, true).then(async () => {
         await Data.loadMany(Data.areasAt(Geo.last));          // район, где человек сейчас
         if (ui.tab !== "map" && ui.tab !== "pmap") render(); else { drawMarkers(); drawMe(); }
       }).catch(() => {});
@@ -1258,7 +1270,7 @@ document.addEventListener("visibilitychange", () => {
   if (Geo.last && Date.now() - Geo.last.time < 120000) return;   // не чаще раза в 2 минуты
   navigator.permissions.query({ name: "geolocation" }).then(p => {
     if (p.state !== "granted") return;
-    Geo.locate().then(() => {
+    Geo.locate(false, true).then(() => {
       if (ui.tab === "map" || ui.tab === "pmap") { drawMe(); return; }
       if (!document.querySelector("input:focus, textarea:focus, .aled")) render();   // не мешаем, если человек что-то пишет
     }).catch(() => {});

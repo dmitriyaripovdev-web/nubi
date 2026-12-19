@@ -4,7 +4,9 @@
 window.LANGS = [
   ["ko", "한", "한국어"],
   ["ru", "RU", "Русский"],
-  ["en", "EN", "English"]
+  ["en", "EN", "English"],
+  ["ja", "日", "日本語"],
+  ["zh", "中", "中文"]
 ];
 // Язык по умолчанию
 window.DEFAULT_LANG = "ko";
