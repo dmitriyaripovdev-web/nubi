@@ -27,11 +27,11 @@ window.BackNav = {
 
   // Один шаг назад. true — что-то закрыли, false — уже на главной
   step() {
-    if (!profile) return false;
     // 1. Полноэкранные окна (встречи, купоны, подбор, обереги…) — закрываем верхнее
     const boxes = document.querySelectorAll(".mscreen");
     if (boxes.length) { const b = boxes[boxes.length - 1]; b.close ? b.close() : b.remove(); return true; }
-    // 2. Панель выбора города
+    // 2. Знакомство и панель выбора города
+    if (ui.join) { ui.join = null; render(); return true; }
     if (ui.citySheet) { ui.citySheet = null; render(); return true; }
     // 3. Карточка легенды, добавление, поиск находки — как кнопка «Назад» на экране
     if (ui.openId || ui.adding || ui.finding || ui.viewFind) {

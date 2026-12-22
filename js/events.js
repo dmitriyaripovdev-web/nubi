@@ -16,7 +16,7 @@ window.Ev = {
 
   async load() {
     this.onMap = store.get("evMap", true);
-    if (!srv.ready || !Server.db) return;
+    if ((!srv.ready && !srv.guest) || !Server.db) return;
     try {
       const { data, error } = await Server.db.from("events")
         .select("id,title,addr,start_date,end_date,lat,lng,image,tel")

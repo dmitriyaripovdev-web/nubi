@@ -7,7 +7,7 @@
 //  • данные районов data/<район>/…?v=… — из копии, если такая версия уже есть (номер в адресе меняется
 //    при обновлении данных);
 //  • оглавление data/index.json — из сети, но не дольше 2,5 с, иначе из копии.
-const CACHE = "nubi-v81";
+const CACHE = "nubi-v82";
 
 // Установка: сразу кладём в копию всё, без чего приложение не откроется (страница, скрипты, стили,
 // оглавление данных). Раньше копия наполнялась только при следующем запуске, и после первого визита
@@ -26,7 +26,7 @@ async function precache() {
   const urls = new Set([base + "data/index.json", base + "manifest.webmanifest"]);
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const u = new URL(m[1], base);
-    if (u.origin === location.origin ? !u.pathname.endsWith(".html") : u.host === "unpkg.com") urls.add(u.href);
+    if (u.origin === location.origin ? !u.pathname.endsWith(".html") : false) urls.add(u.href);
   }
   await Promise.all([...urls].map(u =>
     fetch(u, { cache: "reload", mode: u.startsWith(location.origin) ? "same-origin" : "cors" })
@@ -72,7 +72,7 @@ self.addEventListener("fetch", e => {
   // Кэшируем только файлы приложения (включая данные районов из data/), библиотеку карты и шрифты.
   // Запросы к серверу (Supabase) и картинки карты идут мимо кэша — там всегда нужны свежие данные.
   const u = new URL(req.url), host = u.host, own = host === location.host;
-  const ok = own || host === "unpkg.com" || host.endsWith("fonts.googleapis.com") || host.endsWith("fonts.gstatic.com");
+  const ok = own || host.endsWith("fonts.googleapis.com") || host.endsWith("fonts.gstatic.com");
   if (!ok) return;
   // свои файлы сверяем с сервером мимо кэша браузера (для страниц-переходов настройки в req не передать — берём по адресу)
   const url = own ? req.url : null;

@@ -150,7 +150,7 @@ window.Wish = {
     const kinds = `<div class="wkinds">${WISH_KINDS.map(x => `<button class="wkind" data-wkind="${x}" data-place="${id}" aria-pressed="${x === k}">
         ${wishIco(x)}${t("k_" + x)}</button>`).join("")}</div>`;
     let form;
-    if (!srv.ready) form = `<p class="meta">${t("offlineBanner")}</p>`;
+    if (!srv.ready && !srv.guest) form = offNote();
     else if (k === "lock") form = this.lockForm(l, v);
     else if (!v || v.test || v.offline) form = `<ol class="wsteps">
         <li>${t("wishStep1")}</li><li>${t("wishStep2")}</li><li>${t("wishStep3")}</li></ol>
@@ -443,7 +443,7 @@ window.Wish = {
 
   // Подгрузка данных после отрисовки (вызывается из render)
   load() {
-    if (!srv.ready) return;
+    if (!srv.ready && !srv.guest) return;
     const id = ui.openId;
     if (ui.tab === "walk" && id && this.is(id) && this.walls[id] === undefined) {
       this.walls[id] = null;   // уже загружаем
@@ -455,7 +455,7 @@ window.Wish = {
       this.cheersGiven = null;
       Server.myCheersCount().then(n => { this.cheersGiven = n; if (ui.tab === "me") render(); }).catch(() => { this.cheersGiven = 0; });
     }
-    if (ui.tab === "me" && this.mine === undefined) {
+    if (ui.tab === "me" && srv.ready && this.mine === undefined) {
       this.mine = null;
       Server.myWishes().then(w => { this.mine = w; if (ui.tab === "me") render(); }).catch(() => { this.mine = []; });
     }

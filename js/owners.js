@@ -72,7 +72,7 @@ window.Owner = {
   },
 
   load() {
-    if (!srv.ready || this.info) return;
+    if ((!srv.ready && !srv.guest) || this.info) return;
     this.info = {};
     Server.placeInfoAll().then(rows => {
       this.info = Object.fromEntries(rows.map(r => [r.place_id, r]));
@@ -123,7 +123,7 @@ window.Owner = {
     }
     if (i && i.owner_id) return "";   // у места уже есть владелец
     const head = `<div class="card soft"><h3>${t("ownerH")}</h3>`;
-    if (!srv.ready) return head + `<p class="meta">${t("offlineBanner")}</p></div>`;
+    if (!srv.ready) return head + (srv.guest ? `<p class="meta">${t("ownerText")}</p><button class="btn ghost" data-join>${t("ownerBtn")}</button>` : offNote()) + "</div>";
     const my = (this.claims || []).find(c => c.place_id === p.id);
     if (my && my.status === "pending") return head + `<div class="msg">⏳ ${t("claimPending")}</div></div>`;
     const rejected = my && my.status === "rejected"

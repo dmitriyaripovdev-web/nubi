@@ -1234,3 +1234,7 @@ I18N.zh = {
 "locTerms": "位置服务条款",
 "locPrivacy": "隐私政策"
 };
+
+// Гость, новая главная и оценки через Kakao (22.12.2026)
+Object.assign(I18N.zh, { heroT:"别宅家，出门走走", heroText:"步行可到的本地传说有{n}处。去看看，收集印章吧。", heroNear:"查找附近的传说", heroNearest:"最近的传说", allLegendsH:"全部传说", joinLater:"先看看", joinNote:"取个昵称就能使用。", secOpen:"打开", secDataNote:"运动、钓鱼和露营信息来自城市公开数据和Kakao地图。如有错误，请告诉我们。", rateNeedKakao:"只有去过的人才能评价。登录Kakao后即可打分。", joinWhy:{"stamp": "收集印章需要一个昵称", "add": "添加故事需要一个昵称", "rate": "评价前请先取个昵称", "wish": "许愿需要一个昵称", "all": "开始使用밖콕"} });
+Object.assign(I18N.zh.rateErr, { need_kakao:"登录Kakao后才能评价。", teleport:"两地之间移动过快，请稍后再试。" });

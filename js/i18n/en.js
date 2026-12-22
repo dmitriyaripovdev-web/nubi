@@ -693,3 +693,7 @@ Object.assign(I18N.en, { locH:"Consent to use your location", locText:"The app c
 
 // Названия новых языков
 Object.assign(I18N.en.langName, { ja:"Japanese", zh:"Chinese" });
+
+// Гость, новая главная и оценки через Kakao (22.12.2026)
+Object.assign(I18N.en, { heroT:"Get out of the house", heroText:"{n} local legends you can walk to. Go there and collect stamps.", heroNear:"Find legends near me", heroNearest:"Nearest legend", allLegendsH:"All legends", joinLater:"Just looking", joinNote:"Pick a nickname and you're ready to go.", secOpen:"Open", secDataNote:"Sports, fishing and camping places come from city open data and Kakao Map. If something is wrong, let us know.", rateNeedKakao:"Only people who have been here can rate. Sign in with Kakao to leave stars.", joinWhy:{"stamp": "Pick a nickname to collect stamps", "add": "Pick a nickname to add a story", "rate": "Pick a nickname to rate this place", "wish": "Pick a nickname to make a wish", "all": "Start with Bakkok"} });
+Object.assign(I18N.en.rateErr, { need_kakao:"Sign in with Kakao to rate.", teleport:"You moved between places too fast. Please try again a little later." });

@@ -156,7 +156,7 @@ window.Meet = {
     const areaLbl = area === "any" ? t("mfAnyArea") : area === "all" ? (Geo.last ? t("mfNear", { n: this.NEAR_KM }) : t("cityNear")) : regionName(area);
     return topBar() + (sec === "walk" ? `<div class="top"><div class="brand">밖콕<small>${t("sub")}</small></div></div>` : secTop(sec)) + `<h2 class="sec-h">${t("mH")}</h2>
     <p class="meta">${t("mIntroAll")}</p>
-    ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
+    ${!srv.ready ? offNote("msg") : ""}
     ${srv.ready && !kakao ? `<div class="card soft"><p style="margin:0 0 8px">${t("mNeedKakao")}</p>
       <button class="kakao-btn" data-kakao-link>${KAKAO_SVG}${t("kakaoLink")}</button></div>` : ""}
     ${blk && blk.level >= 1 ? `<div class="msg ${blk.level >= 2 ? "err" : ""}">${t("mBlock" + Math.min(blk.level, 3), { d: blk.until ? this.fmt(blk.until, { month: "short", day: "numeric" }) : "" })}</div>` : ""}
@@ -170,7 +170,7 @@ window.Meet = {
     ${mine.length ? `<h3 class="sub-h">${t("mMine")}</h3><div class="list">${mine.map(m => this.item(Object.assign({ going: "·", max_people: "·", level: "any", booking: "none", wait: 0 }, (c && c.list.find(x => x.id === m.id)) || m))).join("")}</div>` : ""}
     ${ppl.length ? `<h3 class="sub-h">${Ico("users")} ${t("pplMeetH")}</h3><div class="list">${ppl.map(m => this.item(Object.assign({ going: "·", max_people: "·", level: "any", booking: "none", wait: 0 }, (c && c.list.find(x => x.id === m.id)) || m, { pplWho: m.who }))).join("")}</div>` : ""}
     <h3 class="sub-h">${t("mUpcoming")}</h3>
-    ${!c ? `<p class="meta">${t("loading")}</p>` : list.length ? `<div class="list">${this.groupByDay(list)}</div>`
+    ${!srv.ready ? "" : !c ? `<p class="meta">${t("loading")}</p>` : list.length ? `<div class="list">${this.groupByDay(list)}</div>`
       : `<div class="empty-feed"><span>${Ico("users")}</span><p class="meta">${t(area === "any" ? "mEmpty" : "mEmptyHere")}</p>
          ${area !== "any" ? `<button class="btn ghost" data-mf-any>${t("mfAnyArea")}</button>` : ""}</div>`}
     <div class="card soft"><h3>${t("mHowH")}</h3><p class="meta" style="margin:0">${t("mHowAll")}</p>
@@ -187,8 +187,7 @@ window.Meet = {
     const myIds = new Set(((this.mine && this.mine.list) || []).map(x => x.id));
     const area = s === "walk" ? (ui.region && ui.region !== "all" && ui.region !== "wish" ? ui.region : "all") : (ui.area && ui.area !== "all" ? ui.area : "all");
     let l = this.pick(c.list.filter(m => !myIds.has(m.id) && m.status === "open" && new Date(m.starts_at) > Date.now()), { sec: s, when: "all" }, area);
-    if (!l.length) return `<div class="card soft meet-near"><h3>${Ico("users")} ${t("mNearH")}</h3><p class="meta" style="margin:0">${t("mNearNone")}</p>
-      <button class="link" data-tab="talk">${t("mNearAll")} ›</button></div>`;
+    if (!l.length) return "";   // пустой блок «встреч нет» на главной только портит впечатление; вкладка «Встречи» есть внизу
     return `<div class="meet-near"><div class="meet-near-h"><h3 class="sub-h">${Ico("users")} ${t("mNearH")}</h3>
       <button class="link" data-mf-go="${s}">${t("mNearAll")} ›</button></div>
       <div class="list">${l.slice(0, 3).map(m => this.item(m)).join("")}</div></div>`;

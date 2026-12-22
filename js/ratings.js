@@ -20,7 +20,7 @@ window.Rate = {
   more: {},      // id места -> показать все отзывы
 
   async load(target) {
-    if (!srv.ready || !Server.db) return;
+    if ((!srv.ready && !srv.guest) || !Server.db) return;
     try { this.data[target] = await Server.rateRpc("place_ratings", { p_target: target }); } catch (e) { this.data[target] = null; }
     render();
   },
@@ -29,7 +29,7 @@ window.Rate = {
 
   // Блок на странице места. kind: "legend" — легенда (печать), иначе зал/рыбалка/кемпинг (GPS)
   block(target, kind) {
-    if (!srv.ready) return "";
+    if (!srv.ready && !srv.guest) return "";
     const r = this.data[target];
     if (r === undefined) { this.data[target] = null; this.load(target); }
     const id = esc(target);
@@ -37,7 +37,10 @@ window.Rate = {
       ? `<div class="rhead">${this.stars(r.avg, "big")} <b>${r.avg}</b> <span class="meta">${t("rateN", { n: r.n })}</span></div>`
       : `<p class="meta">${t("rateNone")}</p>`;
     let form = "";
-    if (r && (r.can || this.edit[target])) {
+    // Оценки — только со входом через Kakao: иначе отзывы легко накрутить временными аккаунтами
+    if (r && !r.mine && profile && !Server.isKakao()) form = `<p class="note">${t("rateNeedKakao")}</p>
+        <button class="kakao-btn" data-kakao-link>${KAKAO_SVG}${t("kakaoLink")}</button>`;
+    else if (r && (r.can || this.edit[target])) {
       if (r.mine && !this.edit[target]) form = `<div class="rmine">${t("rateMine")} ${this.stars(r.mine.stars)}
           ${r.mine.status === "pending" ? `<span class="meta">${t("ratePending")}</span>` : ""}
           <button class="link" data-rate-edit="${id}">${t("rateChange")}</button></div>`;

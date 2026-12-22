@@ -1060,3 +1060,25 @@ body.noscroll{overflow:hidden}
 .locask-card{background:var(--surface,#fff);color:inherit;border-radius:18px;padding:18px;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .locask-card h3{margin:0 0 8px}
 .locask-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ===== Гость и новая главная (22.12.2026) ===== */
+.lang-pick{position:relative;display:inline-flex;align-items:center;flex:none;margin-left:auto;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--muted);font-size:13px;padding:0 12px;min-height:34px}
+.lang-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.lang-pick:focus-within{outline:2px solid var(--indigo);outline-offset:2px}
+.join-btn{border:0;border-radius:999px;background:var(--indigo);color:var(--bg);font:inherit;font-weight:700;font-size:14px;padding:0 16px;min-height:34px;cursor:pointer}
+.join-sheet form{display:grid;gap:4px}
+.join-sheet .kakao-btn{margin-top:4px}
+.join-sheet .or{margin:14px 0 10px}
+.join-sheet .btn{margin-top:12px}
+.join-note{margin:10px 0}
+.hero{position:relative;display:block;width:100%;padding:0;margin:0 0 20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);
+  color:var(--ink);font:inherit;text-align:left}
+button.hero,.hero-pic{cursor:pointer}
+.hero-pic{display:block;width:100%;padding:0;border:0;background:none}
+.hero-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-txt{display:grid;gap:4px;padding:14px 16px 16px}
+.hero-txt b{font-family:var(--display);font-size:22px;line-height:1.3}
+.hero-txt .btn{margin-top:10px}
+.join-sheet.still{animation:none}
+.toast{z-index:2000;width:max-content;max-width:min(88vw,420px);box-sizing:border-box}

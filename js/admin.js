@@ -235,6 +235,9 @@ async function load() {
       const cp = A.rows.some(g => g.kind === "coupon") ? await db().rpc("admin_coupons") : { data: [] };
       const src = { wish: w.data, legend: l.data, meetup: mt.data, mmsg: ms.data, coupon: cp.data };
       for (const g of A.rows) g.item = (src[g.kind] || []).find(x => String(x.id) === g.target) || null;
+      // Отзывы, которые ждут проверки: сработал фильтр слов или пришло 3 жалобы
+      const rt = await db().rpc("admin_ratings", { p_status: "pending" });
+      for (const x of rt.data || []) A.rows.push({ id: "rating:" + x.id, kind: "rating", target: x.id, n: x.reports, reasons: x.flag ? [x.flag] : [], item: x });
     } else if (A.tab === "coupons") {
       const { data, error } = await db().rpc("admin_coupons");
       if (error) throw error; A.rows = data || [];
@@ -443,13 +446,13 @@ function cardView(r) {
     const it = r.item;
     return `<div class="acard">
     <div class="wishtxt">${r.kind === "wish" ? "🏮 " + esc(it ? it.text : "—") : r.kind === "meetup" ? "👥 " + esc(it ? it.title + " · " + it.place_name : "—")
-      : r.kind === "mmsg" ? "💬 " + esc(it ? it.body : "—") : r.kind === "coupon" ? "🎁 " + esc(it ? it.title + " · " + (it.place_name || it.place_id) : "—")
+      : r.kind === "mmsg" ? "💬 " + esc(it ? it.body : "—") : r.kind === "rating" ? "★".repeat(it.stars) + " " + esc(it.body || "") : r.kind === "coupon" ? "🎁 " + esc(it ? it.title + " · " + (it.place_name || it.place_id) : "—")
       : "📜 " + esc(it ? it.name : "—")}</div>
     ${r.kind === "coupon" && it ? `<p class="ameta" style="margin:0">${tx("cpOwner")}: ${esc(it.owner_nick || "?")} · ${tx("cpIssued").replace("{i}", it.issued).replace("{u}", it.used)} · ${esc(it.status)}</p>` : ""}
     ${r.kind === "meetup" && it ? `<p class="ameta" style="margin:0">${dt(it.starts_at)}${it.note ? " · " + esc(it.note) : ""}${it.hidden ? " · 🙈" : ""}</p>` : ""}
     ${r.kind === "mmsg" && it && it.hidden ? `<p class="ameta" style="margin:0">🙈</p>` : ""}
     ${r.kind === "legend" && it ? `<p class="ameta" style="margin:0">${esc(String(it.story || "").slice(0, 300))}</p>` : ""}
-    <div class="ameta">${r.kind === "wish" && it ? esc(placeName(it.place_id)) + " · " : ""}${tx("reportsN")}: <b>${r.n}</b></div>
+    <div class="ameta">${r.kind === "wish" && it ? esc(placeName(it.place_id)) + " · " : r.kind === "rating" ? esc(it.nick || "?") + " · " + esc(placeName(it.target)) + " · " : ""}${tx("reportsN")}: <b>${r.n}</b></div>
     ${r.reasons.length ? `<div class="ameta">${tx("reasons")}: ${r.reasons.map(esc).join(" · ")}</div>` : ""}
     <div class="arow"><button class="btn no" data-arep="${esc(r.id)}" data-act="hide">${tx("hideIt")}</button>
       <button class="btn ok" data-arep="${esc(r.id)}" data-act="keep">${tx("keepIt")}</button></div>
@@ -731,6 +734,11 @@ document.addEventListener("click", async e => {
   });
   else if (d.arep) act(async () => {
     const g = A.rows.find(x => x.id === d.arep); if (!g) return;
+    if (g.kind === "rating") {
+      const { error } = await db().rpc("admin_rating_set", { p_id: g.target, p_status: d.act === "hide" ? "hidden" : "ok" });
+      if (error) throw error;
+      return;
+    }
     if (g.kind === "coupon") {
       // скрыть купон или вернуть хозяину (на паузу — сам включит), жалобы закрываются
       const { error } = await db().rpc("admin_coupon_hide", { p_id: g.target, p_hide: d.act === "hide" });

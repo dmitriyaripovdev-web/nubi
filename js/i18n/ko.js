@@ -693,3 +693,7 @@ Object.assign(I18N.ko, { locH:"위치 정보 이용 동의", locText:"밖콕은 
 
 // Названия новых языков
 Object.assign(I18N.ko.langName, { ja:"일본어", zh:"중국어" });
+
+// Гость, новая главная и оценки через Kakao (22.12.2026)
+Object.assign(I18N.ko, { heroT:"집콕 말고 밖콕", heroText:"걸어서 만나는 동네 전설 {n}곳. 찾아가서 도장을 모아 보세요.", heroNear:"내 주변 전설 찾기", heroNearest:"가장 가까운 전설", allLegendsH:"전설 목록", joinLater:"둘러보기", joinNote:"닉네임만 정하면 바로 이용할 수 있어요.", secOpen:"열기", secDataNote:"운동·낚시·캠핑 정보는 시·군 공공데이터와 카카오맵을 바탕으로 만들었어요. 다른 점이 있으면 알려 주세요.", rateNeedKakao:"직접 다녀온 분의 평가만 받아요. 별점은 카카오로 로그인한 뒤 남길 수 있어요.", joinWhy:{"stamp": "도장을 모으려면 닉네임이 필요해요", "add": "이야기를 남기려면 닉네임이 필요해요", "rate": "평가하려면 먼저 시작해 주세요", "wish": "소원을 빌려면 닉네임이 필요해요", "all": "밖콕 시작하기"} });
+Object.assign(I18N.ko.rateErr, { need_kakao:"카카오로 로그인한 뒤 평가할 수 있어요.", teleport:"두 장소 사이를 너무 빨리 이동한 것으로 나와요. 잠시 후 다시 시도해 주세요." });

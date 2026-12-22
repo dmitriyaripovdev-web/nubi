@@ -205,6 +205,7 @@ window.Art = (function () {
       if (!SCENES[id]) return `<div class="art art-none ${cls}"></div>`;
       return `<div class="art ${cls}">${svg(id)}</div>`;
     },
+    pic(id) { return ART_IMAGES.includes(id); },     // есть готовая нарисованная картинка
     has(id) { return !!SCENES[id] || ART_IMAGES.includes(id); },
     svg, SCENES
   };

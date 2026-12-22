@@ -52,7 +52,7 @@ window.Nearby = {
   },
 
   meet(l, p) {
-    if (!srv.ready) return `<p class="meta">${t("offlineBanner")}</p>`;
+    if (!srv.ready) return offNote();
     if (!this.meets) { this.meets = []; Server.meetList(null).then(x => { this.meets = x || []; render(); }).catch(() => {}); return `<p class="meta">${t("loading")}</p>`; }
     const list = this.near(p, this.meets.filter(m => m.status === "open" && new Date(m.starts_at) > Date.now()), m => m.lat != null ? m : null);
     return list.length ? list.map(o => this.row(`<span class="nb-ico">${Ico("users")}</span>`, o.x.title,

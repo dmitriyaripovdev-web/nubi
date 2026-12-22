@@ -5,14 +5,14 @@
 <!-- Не даём Chrome/Safari автоматически «переводить» приложение: у нас свои языки (한/RU/EN) -->
 <meta name="google" content="notranslate">
 <!-- Защита: страница может загружать код только со своего сайта, а данные — только с нашего сервера -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://dapi.kakao.com https://*.kakaocdn.net https://*.daumcdn.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.daumcdn.net https://*.kakaocdn.net https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://wkqiijukqaeksmfpiwuj.supabase.co; connect-src 'self' https://dapi.kakao.com https://wkqiijukqaeksmfpiwuj.supabase.co wss://wkqiijukqaeksmfpiwuj.supabase.co; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://dapi.kakao.com https://*.kakaocdn.net https://*.daumcdn.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.daumcdn.net https://*.kakaocdn.net https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://wkqiijukqaeksmfpiwuj.supabase.co; connect-src 'self' https://dapi.kakao.com https://wkqiijukqaeksmfpiwuj.supabase.co wss://wkqiijukqaeksmfpiwuj.supabase.co; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>밖콕 · Админка</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="icons/icon-32.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/leaflet-1.9.4.css">
+<script src="js/vendor/leaflet-1.9.4.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <style>
   /* ===== Админка: только то, чего нет в основном стиле ===== */

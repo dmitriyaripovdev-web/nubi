@@ -13,11 +13,12 @@ const store = {
 let visits  = store.get("visits", {});      // id места -> {t: время, test, server, day}
 let mine    = store.get("mine", []);        // легенды, добавленные без сервера (старые)
 let lang    = store.get("lang", guessLang());
-// Первый запуск: язык берём из настроек телефона (корейский / русский / иначе английский)
+// Первый запуск: язык берём из настроек телефона (корейский / русский / японский / китайский / иначе английский)
 function guessLang() {
   const l = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().slice(0, 2);
   if (l === "ko") return "ko";
   if (["ru", "uk", "be", "kk", "ky"].includes(l)) return "ru";
+  if (l === "ja" || l === "zh") return l;
   return l ? "en" : DEFAULT_LANG;
 }
 let profile = store.get("profile", null);   // {nick, title}
@@ -33,6 +34,8 @@ if (!["walk", "sport", "fish", "camp"].includes(sec)) sec = "walk";
 // Данные с сервера (не сохраняются — грузятся при запуске)
 let srv = {
   ready: false,          // сервер доступен и профиль создан
+  guest: false,          // сервер доступен, но человек ещё не назвался: всё можно смотреть
+  checked: false,        // проверка связи закончена (до этого не пугаем надписью «нет связи»)
   places: {},            // id -> {lat, lng, approx, difficulty}
   others: [],            // легенды игроков с сервера
   totals: null,          // {collection, hikes_month, visits}
@@ -65,7 +68,7 @@ const t = (k, vars = {}) => String(I18N[lang][k] ?? ((lang === "ja" || lang === 
 // текст на нужном языке; для японского и китайского, если перевода ещё нет, — английский, иначе оригинал
 const tr = obj => obj[lang] ?? ((lang === "ja" || lang === "zh") ? obj.en : undefined) ?? obj.ko ?? Object.values(obj)[0];
 const regionName = c => REGIONS[c] ? (REGIONS[c][lang] || REGIONS[c].en) : c;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const all = () => LEGENDS.concat(srv.others, mine);
 // Всего легенд: во всех районах (даже не загруженных) + народные
 const totalLegends = () => Math.max(all().length, (Data.index ? Data.total("legends") : LEGENDS.length) + srv.others.length + mine.length);
@@ -322,13 +325,50 @@ function distTo(l) { const p = pos(l); return Geo.last && p ? Geo.distance(Geo.l
 
 // ===== Общие части экранов =====
 function langSwitch() {
-  return `<div class="lang" role="group" aria-label="Language">${LANGS.map(([c, s]) =>
-    `<button data-lang="${c}" aria-pressed="${c === lang}">${s}</button>`).join("")}</div>`;
+  // Одна маленькая кнопка вместо пяти: язык меняют один раз, а место сверху нужно всегда
+  return `<label class="lang-pick"><span aria-hidden="true">${(LANGS.find(([c]) => c === lang) || LANGS[0])[2]} ▾</span>
+    <select data-lang-pick aria-label="Language">${LANGS.map(([c, , full]) => `<option value="${c}" ${c === lang ? "selected" : ""}>${full}</option>`).join("")}</select></label>`;
+}
+
+// ===== Гость =====
+// Раньше первым экраном была анкета: человек по ссылке от друга не видел ни одной легенды, пока не назовётся.
+// Теперь смотреть можно всё сразу, а ник или Kakao просим, когда он сам что-то делает (печать, желание, отзыв…).
+// Кнопка (data-…) → зачем просим назваться; тексты joinWhy в i18n
+const JOIN_ACTS = { checkin: "stamp", ascent: "stamp", wishGoto: "stamp", find: "add", add: "add", addFromMap: "add",
+                    rateHere: "rate", rateReport: "rate", cheer: "wish", lockJoin: "wish", wishSend: "wish", join: "all" };
+let afterJoin = null;                          // что сделать сразу после знакомства
+const joinReason = d => { const k = Object.keys(JOIN_ACTS).find(x => d[x] !== undefined); return k ? JOIN_ACTS[k] : null; };
+// Вместо «нет связи»: гостю предлагаем назваться, остальным честно говорим про связь
+function offNote(cls = "meta") {
+  if (!srv.checked) return `<p class="meta">…</p>`;
+  if (srv.guest) return `<div class="card soft join-note"><p style="margin:0">${t("joinNote")}</p><button class="btn ghost" data-join>${t("wStart")}</button></div>`;
+  return cls === "msg" ? `<div class="msg">${t("offlineBanner")}</div>` : `<p class="${cls}">${t("offlineBanner")}</p>`;
+}
+// Форма знакомства — одна и та же в профиле гостя и во всплывающей панели
+function joinForm() {
+  return `${Server.isKakao()
+      ? `<div class="msg">${t("kakaoIn")}</div>`
+      : `<button class="kakao-btn" data-kakao-start>${KAKAO_SVG}${t("kakaoStart")}</button>
+         <div class="or"><span>${t("orNick")}</span></div>`}
+    <form id="nickForm">
+      <label for="w-nick">${t("wNick")}<input id="w-nick" maxlength="12" placeholder="${t("wNickPh")}" autocomplete="nickname" value="${esc(Server.kakaoName().slice(0, 12))}"></label>
+      <button class="btn" type="submit" ${ui.busy ? "disabled" : ""}>${ui.busy ? t("sending") : t("wStart")}</button>
+    </form>
+    <p class="note">${t("privacyAgree")} <a href="privacy.html?lang=${lang}">${t("privacyLink")}</a></p>`;
+}
+function joinSheet() {
+  if (profile || !ui.join || ui.tab === "me") { joinSheet.on = false; return ""; }
+  const still = joinSheet.on ? "still" : ""; joinSheet.on = true;   // при обновлении экрана панель не выезжает заново
+  const why = (I18N[lang].joinWhy || I18N.en.joinWhy)[ui.join] || (I18N[lang].joinWhy || I18N.en.joinWhy).all;
+  return `<button class="sheet-bg" data-join-close aria-label="${esc(t("closeBtn"))}"></button>
+  <div class="sheet join-sheet ${still}" role="dialog" aria-modal="true" aria-label="${esc(why)}">
+    <div class="sheet-h"><b>${why}</b><button class="link" data-join-close>${t("joinLater")}</button></div>
+    ${joinForm()}</div>`;
 }
 function topBar() {
   return offlineStrip() + `<div class="bar">
-    <button class="who" data-tab="me">${Ava.mine()}
-      <span class="who-txt"><b>${esc(profile.nick)}</b>${wornName() ? `<span class="ttl">${esc(wornName())}</span>` : ""}</span></button>
+    ${!profile ? `<button class="join-btn" data-join>${t("wStart")}</button>` : `<button class="who" data-tab="me">${Ava.mine()}
+      <span class="who-txt"><b>${esc(profile.nick)}</b>${wornName() ? `<span class="ttl">${esc(wornName())}</span>` : ""}</span></button>`}
     ${langSwitch()}</div>`;
 }
 function chCard(c) {
@@ -354,23 +394,22 @@ function thumbHtml(l, cls) {
   return Art.html(l.id, cls);
 }
 
-function welcomeView() {
-  return `<div class="welcome">
-    <div class="brand">밖콕</div>
-    <h2>${t("wTitle")}</h2>
-    <p>${t("wText")}</p>
-    <div><div class="meta" style="margin-bottom:6px">${t("wLang")}</div>
-      <div class="langbig">${LANGS.map(([c, , full]) => `<button data-lang="${c}" aria-pressed="${c === lang}">${full}</button>`).join("")}</div></div>
-    ${Server.isKakao()
-      ? `<div class="msg">${t("kakaoIn")}</div>`
-      : `<button class="kakao-btn" data-kakao-start>${KAKAO_SVG}${t("kakaoStart")}</button>
-         <div class="or"><span>${t("orNick")}</span></div>`}
-    <form id="nickForm">
-      <label for="w-nick">${t("wNick")}<input id="w-nick" maxlength="12" placeholder="${t("wNickPh")}" autocomplete="nickname" value="${esc(Server.kakaoName().slice(0, 12))}"></label>
-      <button class="btn" type="submit" ${ui.busy ? "disabled" : ""}>${ui.busy ? t("sending") : t("wStart")}</button>
-    </form>
-    <p class="note">${t("privacyAgree")} <a href="privacy.html?lang=${lang}">${t("privacyLink")}</a></p>
-  </div>`;
+// ===== Большая карточка наверху главной =====
+// Знаем, где человек, — показываем ближайшую легенду, где он ещё не был. Не знаем — предлагаем найти.
+function homeHero() {
+  if (Geo.last) {
+    const near = all().filter(l => !visits[l.id] && l.status !== "pending" && distTo(l) != null).sort((a, b) => distTo(a) - distTo(b))[0];
+    if (near && distTo(near) < 60000) return `<button class="hero" data-open="${esc(near.id)}">
+      ${thumbHtml(near, "hero-img")}
+      <span class="hero-txt"><span class="eyebrow">${t("heroNearest")} · ${t("distAway", { d: Geo.format(distTo(near), lang) })}</span>
+        <b>${esc(tr(near.name))}</b><span class="meta">${esc(tr(near.place))}</span></span></button>`;
+  }
+  // Каждый день — другая картинка
+  const pool = all().filter(l => !l.user && Art.pic(l.id) && !visits[l.id]);
+  const pic = pool.length ? pool[Math.floor(Date.now() / 864e5) % pool.length] : null;
+  return `<section class="hero">${pic ? `<button class="hero-pic" data-open="${esc(pic.id)}" aria-label="${esc(tr(pic.name))}">${thumbHtml(pic, "hero-img")}</button>` : ""}
+    <div class="hero-txt"><b>${t("heroT")}</b><span class="meta">${t("heroText", { n: totalLegends() })}</span>
+      <button class="btn" data-near>${Ico("pin")} ${t("heroNear")}</button></div></section>`;
 }
 
 // ===== Вкладка «Легенды» =====
@@ -388,20 +427,24 @@ function walkView() {
   if (picking && Geo.last) list = list.slice(1);
   const next = CHALLENGES.filter(c => !progress(c).done)
     .sort((a, b) => progress(b).got / progress(b).total - progress(a).got / progress(a).total)[0];
+  // Человек ничего не выбирал — показываем витрину; выбрал город или фильтр — сразу список
+  const plain = !picking && ui.region === "all";
   return topBar() + `
   <div class="top"><div class="brand">밖콕<small>${t("sub")}</small></div>
     <div class="stampcount">${t("stamps")} <b>${count()}</b> / ${totalLegends()}</div></div>
-  ${!srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
+  ${profile && srv.checked && !srv.ready ? `<div class="msg">${t("offlineBanner")}</div>` : ""}
   ${Meet.banner()}
+  ${plain ? `${homeHero()}${Routes.strip()}
   ${next ? `<div class="mini">${chCard(next)}<button class="link" data-tab="chal">${t("seeAll")}</button></div>` : ""}
   ${Meet.nearBlock("walk")}
   ${Ev.block()}
+  <h3 class="sub-h">${Ico("pin")} ${t("allLegendsH")}</h3>` : ""}
   <div class="filters">${cityButton("legends", "region")}
     ${Pick.bar()}
     <button class="chip lantern-chip" data-region="${ui.region === "wish" ? "all" : "wish"}" aria-pressed="${ui.region === "wish"}">🏮 ${t("wishChip")}</button></div>
   ${Pick.chips()}
-  ${picking ? pickTop : Routes.strip()}
-  <div class="addrow">${Geo.last ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}<button class="link" data-find>${Ico("camera")} ${t("findBtn")}</button><button class="link" data-add>${Ico("plus")} ${t("addBtn").replace(/^\+\s*/, "")}</button></div>
+  ${picking ? pickTop : plain ? "" : Routes.strip()}
+  <div class="addrow">${Geo.last || plain ? "" : `<button class="link" data-near>${Ico("pin")} ${t("nearMe").replace(/^📍\s*/, "")}</button>`}<button class="link" data-find>${Ico("camera")} ${t("findBtn")}</button><button class="link" data-add>${Ico("plus")} ${t("addBtn").replace(/^\+\s*/, "")}</button></div>
   <div class="list">${list.map(l => {
     const d = distTo(l);
     return `<button class="item" data-open="${esc(l.id)}">
@@ -642,7 +685,7 @@ function chalView() {
 // Одна цифра «очки» (походы + бонусы) — за месяц и за всё время
 const BOARDS = { "pts-month": ["points", true], "pts-all": ["points", false] };
 function boardView() {
-  if (!srv.ready) return `<p class="sample">${t("offlineBanner")}</p>`;
+  if (!srv.ready) return offNote("sample");
   const tabs = `<div class="filters">${[["pts-month", "boardPts"], ["pts-all", "boardPtsAll"]]
     .map(([k, lbl]) => `<button class="chip" data-board="${k}" aria-pressed="${srv.boardKey === k}">${t(lbl)}</button>`).join("")}</div>`;
   if (!srv.board) return tabs + `<p class="meta">${t("boardLoading")}</p>`;
@@ -668,7 +711,7 @@ const KAKAO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 
 // Блок «Аккаунт» в профиле: временный аккаунт → предложить Kakao; уже Kakao → галочка
 function accountCard() {
-  if (!srv.ready) return `<p class="meta">${t("offlineBanner")}</p>`;
+  if (!srv.ready) return offNote();
   if (Server.isKakao()) return (srv.role === "owner" || srv.role === "admin" ? `<h3 class="sub-h">${t("adminH")}</h3>
     <div class="card"><p class="meta" style="margin:0">${t(srv.role === "owner" ? "adminOwnerNote" : "adminNote")}</p>
       <a class="btn" href="admin.html">${Ico("edit")} ${t("adminOpen")}</a></div>` : "") + `<h3 class="sub-h">${t("accountH")}</h3>
@@ -687,6 +730,8 @@ function accountCard() {
 }
 
 function meView() {
+  if (!profile) return `<div class="bar"><span></span>${langSwitch()}</div>
+    <div class="welcome"><div class="brand">밖콕</div><h2>${t("wTitle")}</h2><p>${t("wText")}</p>${joinForm()}</div>`;
   const visited = all().filter(l => visits[l.id]).sort((a, b) => vTime(b.id) - vTime(a.id));
   if (srv.ready && !srv.board) loadBoard();
   const staff = srv.role === "owner" || srv.role === "admin";
@@ -783,13 +828,16 @@ function render() {
   if (Listen.on && (ui.openId !== Listen.on || ui.tab !== "walk")) Listen.stop();   // ушли со страницы — замолкаем
   if (map) { map.remove(); map = null; drawMe.m = null; }
   const nav = document.getElementById("nav");
-  if (!profile) { nav.hidden = true; app.innerHTML = welcomeView(); return; }
+  // Человек пишет ник, а экран обновился (пришли данные) — не теряем набранное
+  const nk = document.getElementById("w-nick"), keepNick = nk && nk.value ? { v: nk.value, f: document.activeElement === nk } : null;
   nav.hidden = false;
   // Нижняя панель своя для каждого раздела
   nav.querySelector(".in").innerHTML = navHtml();
   const views = { walk: walkView, map: mapView, chal: chalView, me: meView, more: moreView,
                   plist: placesView, pmap: placesMapView, talk: talkView };
-  app.innerHTML = (views[ui.tab] || views.more)() + citySheet();
+  app.innerHTML = (views[ui.tab] || views.more)() + citySheet() + joinSheet();
+  const nk2 = keepNick && document.getElementById("w-nick");
+  if (nk2) { nk2.value = keepNick.v; if (keepNick.f) nk2.focus(); }
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
   if (ui.tab === "map") initMap();
   if (ui.tab === "walk" && ui.routeId && !ui.openId && !ui.adding && !ui.finding) Routes.initMap(ui.routeId);
@@ -832,6 +880,19 @@ document.addEventListener("error", e => {
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
+  // Гость нажал то, для чего нужен аккаунт: просим назваться и после этого продолжаем с того же места
+  if (!profile) {
+    if (d.joinClose !== undefined) { ui.join = null; afterJoin = null; store.del("deepL"); render(); return; }
+    const why = joinReason(d);
+    if (why) {
+      const place = ui.openId;
+      afterJoin = d.checkin ? () => tryCheckin(d.checkin) : d.find !== undefined || d.add !== undefined || d.addFromMap !== undefined
+        ? () => { ui = { ...ui, tab: "walk", openId: null, finding: d.find !== undefined, adding: d.find === undefined, draft: null, findDraft: null, camMsg: null }; render(); }
+        : null;
+      ui.join = why; if (place) store.set("deepL", place);   // вернётся с Kakao — откроем то же место
+      render(); return;
+    }
+  }
   // Желания разбираем первыми: у их кнопок есть data-place, который иначе перехватит «Спорт»
   if (Wish.handles(d)) { await Wish.click(b); return; }
   if (d.lang) { lang = d.lang; store.set("lang", lang); if (profile) saveProfile(); render(); }
@@ -948,7 +1009,7 @@ document.addEventListener("click", async e => {
     if (Server.db) await Server.db.auth.signOut({ scope: "local" }).catch(() => {});
     Server.user = null; srv = { ...srv, ready: false, others: [], totals: null, board: null, keeper: {} };
     Owner.info = null; Owner.claims = null; People.data = null;
-    finds = []; visits = {}; mine = []; profile = null; seen = []; testMode = false; markMode = false; ascent = null;
+    finds = []; visits = {}; mine = []; profile = null; srv.guest = !!Server.db; Rate.data = {}; seen = []; testMode = false; markMode = false; ascent = null;
     srv.role = null; ui.delAcc = 0; toast(t("delAccDone"), true);
     go("walk");
   }
@@ -1005,7 +1066,7 @@ document.addEventListener("click", async e => {
     if (Server.db) await Server.db.auth.signOut({ scope: "local" }).catch(() => {});
     Server.user = null; srv = { ...srv, ready: false, others: [], totals: null, board: null, keeper: {} };
     Owner.info = null; Owner.claims = null;
-    finds = []; visits = {}; mine = []; profile = null; seen = []; testMode = false; markMode = false; ascent = null;
+    finds = []; visits = {}; mine = []; profile = null; srv.guest = !!Server.db; Rate.data = {}; seen = []; testMode = false; markMode = false; ascent = null;
     srv.role = null; ui.confirmLogout = false; People.data = null; toast(t("loggedOut"), true);
     go("walk");
   }
@@ -1017,7 +1078,7 @@ document.addEventListener("click", async e => {
     if (Server.db) await Server.db.auth.signOut().catch(() => {});
     Server.user = null; srv = { ...srv, ready: false, others: [], totals: null, board: null, keeper: {} };
     Owner.info = null; Owner.claims = null;
-    finds = []; visits = {}; mine = []; profile = null; seen = []; testMode = false; markMode = false; ascent = null;
+    finds = []; visits = {}; mine = []; profile = null; srv.guest = !!Server.db; Rate.data = {}; seen = []; testMode = false; markMode = false; ascent = null;
     go("walk");
   }
 });
@@ -1025,6 +1086,9 @@ document.addEventListener("click", async e => {
 // Переключатели
 document.addEventListener("change", e => {
   if (e.target.id === "pd-file") return Prof.file(e.target);
+  if (e.target.hasAttribute("data-lang-pick")) {
+    lang = e.target.value; store.set("lang", lang); if (profile) saveProfile(); render(); return;
+  }
   // Выбрали другой район: загружаем и показываем только его
   if (e.target.hasAttribute("data-area-pick") && e.target.value) {
     const a = e.target.value; rememberArea(a);
@@ -1061,7 +1125,8 @@ document.addEventListener("submit", async e => {
         // Сервер недоступен — продолжаем без него, подключимся при следующем запуске
       }
     }
-    ui.busy = false;
+    ui.busy = false; ui.join = null; srv.guest = false;
+    Rate.data = {};                             // теперь видно и «моя оценка», и «можно оценить»
     profile = { nick, title: null };
     const got = earned(); seen = got.map(x => x.id); store.set("seenTitles", seen);
     if (got.length) profile.title = got[got.length - 1].id;
@@ -1071,7 +1136,9 @@ document.addEventListener("submit", async e => {
     const pend = store.get("deepL", null);
     if (pend) { store.del("deepL"); await Data.loadMany([Data.areaOf(pend)].filter(Boolean)).catch(() => {});
       if (byId(pend)) { ui = { ...ui, tab: "walk", openId: pend }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } } }
-    render(); return;
+    render();
+    const next = afterJoin; afterJoin = null; if (next) next();
+    return;
   }
 
   if (e.target.id === "editForm") {
@@ -1177,6 +1244,8 @@ async function boot() {
     .then(() => Data.loadMany([...visitedAreas(), Data.areaOf(deepId)].filter(Boolean)));
   // Первый запуск: запоминаем район по умолчанию, чтобы он грузился и дальше
   if (!store.get("areas", []).length && Data.loaded.size) store.set("areas", [...Data.loaded].slice(0, 5));
+  // Ссылка на место открывается сразу, не дожидаясь сервера
+  if (deepId && byId(deepId)) { sec = "walk"; ui = { ...ui, tab: "walk", openId: deepId }; }
   render();
   const authErr = readAuthError();
   const ok = await Server.init();
@@ -1219,6 +1288,21 @@ async function boot() {
       }
     } catch (e) { srv.ready = false; }
   }
+  srv.checked = true;
+  // Гость: берём с сервера то, что открыто всем, — точные координаты и исправленные тексты
+  if (ok && !profile) {
+    srv.guest = true;
+    if (Server.isKakao()) ui.join = "all";      // вошёл через Kakao впервые — осталось выбрать ник
+    TextFix.load();
+    try { for (const p of await Server.places()) srv.places[p.id] = p; } catch (e) {}
+  }
+  // Уходил на вход через Kakao со страницы места — возвращаем туда же
+  const back = kakaoTry && store.get("deepL", null);
+  if (back && !deepId) {
+    if (profile) store.del("deepL");
+    await Data.loadMany([Data.areaOf(back)].filter(Boolean)).catch(() => {});
+    if (byId(back)) { sec = "walk"; store.set("sec", sec); ui = { ...ui, tab: "walk", openId: back }; }
+  }
   // Ссылка из соцсетей вида ?l=<id места> — сразу открываем это место
   const deep = new URLSearchParams(location.search).get("l");
   // Ссылка из QR замочка: ?l=<место>&lock=<код> — открываем форму «подтвердить замок»
@@ -1226,8 +1310,7 @@ async function boot() {
   if (lockQ.length === 6) Wish.joinCode = lockQ;
   if (deep) {
     history.replaceState(null, "", location.pathname);
-    if (profile && byId(deep)) { ui = { ...ui, tab: "walk", openId: deep }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } }
-    else if (!profile) store.set("deepL", deep);
+    if (byId(deep)) { ui = { ...ui, tab: "walk", openId: deep }; if (sec !== "walk") { sec = "walk"; store.set("sec", sec); } }
   }
   render();
   // Мои встречи (для баннера и непрочитанных) и ссылка на встречу вида ?m=<id>
@@ -1245,7 +1328,7 @@ async function boot() {
   }
   if (profile && srv.ready) Push.refresh();
   // Праздники и события Кёнгидо (TourAPI) — для главной и карты
-  if (srv.ready) Ev.load().then(() => { if (ui.tab === "map" || ui.tab === "pmap") drawMarkers(); else render(); });
+  if (srv.ready || srv.guest) Ev.load().then(() => { if (ui.tab === "map" || ui.tab === "pmap") drawMarkers(); else render(); });
   if (profile && srv.ready) {
     Meet.loadMine().then(() => render());
     if (meetDeep && /^[0-9a-f-]{36}$/.test(meetDeep)) Meet.open(meetDeep);
@@ -1253,7 +1336,7 @@ async function boot() {
   if (profile && invTok && /^[A-Za-z0-9]{6,20}$/.test(invTok)) People.acceptInvite(invTok);
   else if (!profile && qs.get("inv")) store.set("pplInv", qs.get("inv"));
   // Тихо узнаём местоположение, если доступ уже разрешён, — чтобы показать расстояния
-  if (profile && navigator.permissions) {
+  if (navigator.permissions) {
     navigator.permissions.query({ name: "geolocation" }).then(p => {
       if (p.state === "granted") Geo.locate(false, true).then(async () => {
         await Data.loadMany(Data.areasAt(Geo.last));          // район, где человек сейчас
@@ -1266,7 +1349,7 @@ boot();
 
 // Вернулись в приложение — тихо обновляем местоположение (если доступ уже есть), чтобы ближайшие места были сверху
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible" || !profile || !navigator.permissions) return;
+  if (document.visibilityState !== "visible" || !navigator.permissions) return;
   if (Geo.last && Date.now() - Geo.last.time < 120000) return;   // не чаще раза в 2 минуты
   navigator.permissions.query({ name: "geolocation" }).then(p => {
     if (p.state !== "granted") return;

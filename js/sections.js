@@ -237,14 +237,14 @@ function talkViewOld() {
 // ===== Вкладка «Bakkok»: выбор раздела =====
 function sectionsView() {
   const s = I18N[lang].secs;
-  const cnt = k => k === "walk" ? t("legendsN", { n: all().length }) : k === "cult" ? "" : t("placesN", { n: secPlaces(k).length });
+  const cnt = k => k === "walk" ? t("legendsN", { n: totalLegends() }) : k === "cult" ? "" : t("placesN", { n: Data.index ? Data.total(k) : secPlaces(k).length });
   return topBar() + `<h2 class="sec-h">${t("moreH")}</h2>
-  <div class="secs">${SECTIONS.map(k => `<button class="secbtn ${k === sec ? "on" : ""}" ${SEC_LIVE[k] ? `data-sec="${k}"` : "disabled"}>
+  <div class="secs">${SECTIONS.filter(k => SEC_LIVE[k]).map(k => `<button class="secbtn ${k === sec ? "on" : ""}" data-sec="${k}">
       <span class="sicon ${k}"><img src="img/ui/sec-${k}.webp" alt="" data-fb="${SEC_ICON[k]}"></span>
       <span class="stxt"><b>${esc(s[k][0])}</b><span class="meta">${esc(s[k][1])}</span>${cnt(k) ? `<span class="meta">${cnt(k)}</span>` : ""}</span>
-      <em>${k === sec ? t("nubiNow") : !SEC_LIVE[k] ? t("soon") : k === "walk" ? t("inUse") : t("demo")}</em>
+      <em>${k === sec ? t("nubiNow") : t("secOpen")}</em>
     </button>`).join("")}</div>
-  <p class="note">${t(Server.isKakao() ? "secDemoNoteIn" : "secDemoNote")}</p>`;
+  <p class="note">${t("secDataNote")}</p>`;
 }
 
 // ===== Нижняя панель: своя для каждого раздела =====
