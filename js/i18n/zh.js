@@ -17,10 +17,10 @@ I18N.zh = {
 "addBtn": "+ 投稿传说",
 "checkin": "在现场盖章",
 "locating": "正在获取位置…",
-"tooFar": "您距离还有{d}。靠近到{r}米以内即可盖章。",
+"tooFar": "您距离还有{d}。靠近到{r}以内即可盖章。",
 "gpsDenied": "无法获取位置权限。请在浏览器设置中允许定位。",
 "gpsErr": "无法获取位置。请到室外再试一次。",
-"checkinHint": "只有在距离该地点{r}米以内才能盖章。",
+"checkinHint": "只有在距离该地点{r}以内才能盖章。",
 "distAway": "距离{d}",
 "kakao": "在Kakao地图中打开",
 "showMap": "在地图上查看",
@@ -121,7 +121,7 @@ I18N.zh = {
 "hFact": "真实历史",
 "hFind": "现场寻找",
 "noPin": "位置待定",
-"approxNote": "大致位置：在{r}米以内即可盖章。",
+"approxNote": "大致位置：在{r}以内即可盖章。",
 "noCoords": "确切位置尚未标注。如果您在现场，请打开“我的 → 标注模式”进行记录。",
 "markMode": "标注模式",
 "markHint": "站在传说所在地点击按钮，即可将该处保存为位置。",
@@ -522,7 +522,7 @@ I18N.zh = {
 "albH": "我的相册",
 "albEmpty": "在传说之地拍的照片会汇集在这里：在地点页面点击“📷 现场拍照”。",
 "albKakaoNote": "照片只保存在本手机。登录Kakao后，换手机相册也不会丢。",
-"albTooFar": "现场拍照仅限附近：您距离还有{d}（需在{r}米以内）。",
+"albTooFar": "现场拍照仅限附近：您距离还有{d}（需在{r}以内）。",
 "albF_paper": "旧纸",
 "albF_ink": "水墨",
 "albF_frame": "边框",
@@ -546,7 +546,7 @@ I18N.zh = {
 "careH": "听起来你现在很难受",
 "careText": "你并不孤单。如果想和真人聊聊，韩国有免费的24小时热线：109——自杀预防，1577-0199——心理危机热线。现在就可以拨打。",
 "careNote": "如果你或身边的人处于危险中，请拨打119或112。",
-"wishTooFar": "愿望要在现场许：您距离还有{d}（需在{r}米以内）。",
+"wishTooFar": "愿望要在现场许：您距离还有{d}（需在{r}以内）。",
 "fulfillSure": "真的实现了吗？",
 "unfulfillBtn": "放回天空",
 "unfulfilledOk": "愿望已放回天空。",
@@ -583,7 +583,7 @@ I18N.zh = {
 "issThanks": "谢谢！您的报告已发送给밖콕团队。",
 "issNeedPhoto": "需要问题的照片。",
 "issNeedNote": "请描述故事哪里有误。",
-"issTooFar": "报告只能在现场发送：您距离还有{d}（需在{r}米以内）。",
+"issTooFar": "报告只能在现场发送：您距离还有{d}（需在{r}以内）。",
 "issErr": "发送失败，请重试。",
 "issErr_need_location": "请开启定位：只能在现场报告。",
 "issErr_limit": "今天的报告已经够多了，谢谢！",
@@ -1214,7 +1214,7 @@ I18N.zh = {
 "rateMore": "全部评价（{n}）",
 "rateReported": "已举报，我们会查看。",
 "rateHereOk": "已确认！现在可以评分了。",
-"rateTooFar": "您距离还有{d}，请靠近到{r}米以内。",
+"rateTooFar": "您距离还有{d}，请靠近到{r}以内。",
 "rateNeedStars": "请选择星级",
 "rateOk": "感谢您的评分！",
 "rateErr": {
@@ -1238,3 +1238,5 @@ I18N.zh = {
 // Гость, новая главная и оценки через Kakao (22.12.2026)
 Object.assign(I18N.zh, { heroT:"别宅家，出门走走", heroText:"步行可到的本地传说有{n}处。去看看，收集印章吧。", heroNear:"查找附近的传说", heroNearest:"最近的传说", allLegendsH:"全部传说", joinLater:"先看看", joinNote:"取个昵称就能使用。", secOpen:"打开", secDataNote:"运动、钓鱼和露营信息来自城市公开数据和Kakao地图。如有错误，请告诉我们。", rateNeedKakao:"只有去过的人才能评价。登录Kakao后即可打分。", joinWhy:{"stamp": "收集印章需要一个昵称", "add": "添加故事需要一个昵称", "rate": "评价前请先取个昵称", "wish": "许愿需要一个昵称", "all": "开始使用밖콕"} });
 Object.assign(I18N.zh.rateErr, { need_kakao:"登录Kakao后才能评价。", teleport:"两地之间移动过快，请稍后再试。" });
+// Карта Kakao
+Object.assign(I18N.zh, { mapWait:"正在加载地图…", mapFail:"地图加载失败，请检查网络。", naver:"Naver地图", kakao:"Kakao地图" });

@@ -79,13 +79,7 @@ window.Nearby = {
   kakao: null,
   loadKakao() {
     if (this.kakao) return this.kakao;
-    this.kakao = new Promise((ok, no) => {
-      const s = document.createElement("script");
-      s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${Share.KAKAO_KEY}&libraries=services&autoload=false`;
-      s.onload = () => kakao.maps.load(() => ok(new kakao.maps.services.Places()));
-      s.onerror = () => { this.kakao = null; no("kakao"); };
-      document.head.appendChild(s);
-    });
+    this.kakao = MapEngine.kakaoSdk().then(() => new kakao.maps.services.Places()).catch(e => { this.kakao = null; throw e; });
     return this.kakao;
   },
   async loadFood(id, p) {

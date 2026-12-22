@@ -1082,3 +1082,28 @@ button.hero,.hero-pic{cursor:pointer}
 .hero-txt .btn{margin-top:10px}
 .join-sheet.still{animation:none}
 .toast{z-index:2000;width:max-content;max-width:min(88vw,420px);box-sizing:border-box}
+
+/* ===== Карта Kakao (22.12.2026) ===== */
+.km-pin{position:relative}
+.km-pin.tap{cursor:pointer}
+.km-popwrap{box-sizing:border-box}
+.km-pop{position:relative;box-sizing:border-box;width:max-content;max-width:240px;background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 34px 12px 14px;
+  box-shadow:0 4px 16px rgba(0,0,0,.28);font-family:var(--body);font-size:14px;line-height:1.45;white-space:normal;text-align:left}
+.km-pop b{font-family:var(--display);font-size:16px}
+.km-pop::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.km-pop .popbtn{min-width:56px;min-height:34px;font-size:15px}
+.km-x{position:absolute;right:4px;top:4px;width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:14px;cursor:pointer}
+.map-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--muted)}
+/* логотип и масштаб Kakao внизу слева закрывать нельзя — кнопки чуть выше */
+.mapwrap .mapbtn{bottom:34px}
+.mapwrap .mapbtn.evtoggle{bottom:auto}
+/* По-корейски слова не рвём посередине («저장돼 / 요») */
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:anywhere}
+/* Карта на весь экран между шапкой и нижней панелью, без пустой полосы и прокрутки */
+.mapwrap{height:calc(100vh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin-bottom:-100px}
+.rbox{gap:8px}
+.rbox p{margin:0;text-align:left}
+.rbox .kakao-btn{margin-top:4px}
+.links{align-items:center}
+/* короткие экраны больше не прокручиваются впустую */
+.app{box-sizing:border-box;max-width:552px}

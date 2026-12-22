@@ -124,7 +124,7 @@ window.Album = {
     const p = pos(l);
     if (p && !testMode) {
       const d = Geo.distance(shot, p);
-      if (d > radius(l)) return toast(t("albTooFar", { d: Geo.format(d, lang), r: radius(l) }), true);
+      if (d > radius(l)) return toast(t("albTooFar", { d: Geo.format(d, lang), r: Geo.format(radius(l), lang) }), true);
     }
     this.editor(l, shot);
   },

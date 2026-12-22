@@ -195,15 +195,15 @@ window.Meet = {
 
   // ---------- Значки встреч на карте ----------
   markers(s) {
-    if (!srv.ready || typeof L === "undefined") return [];
+    if (!srv.ready || !LM) return [];
     this.load("all");
     const c = this.cache.all; if (!c) return [];
     return c.list.filter(m => m.sec === s && m.lat != null && m.status === "open" && new Date(m.starts_at).getTime() + m.dur_min * 6e4 > Date.now())
       .map(m => {
         const day = this.fmt(m.starts_at, { month: "numeric", day: "numeric" });
-        const icon = L.divIcon({ className: "", html: `<div class="mpin"><span>${Ico("users")}</span><b>${esc(day)}</b></div>`, iconSize: [54, 30], iconAnchor: [27, 30], popupAnchor: [0, -28] });
-        return ["meet-" + m.id, L.marker([m.lat, m.lng], { icon, zIndexOffset: 500 })
-          .bindPopup(`<b>${esc(m.title)}</b><br>${esc(this.whenShort(m.starts_at))}<br>${esc(m.place_name)} · ${Ico("users")} ${m.going}/${m.max_people}<br><button class="popbtn" data-meet-open="${esc(m.id)}">→</button>`)];
+        const icon = LM.divIcon({ className: "", html: `<div class="mpin"><span>${Ico("users")}</span><b>${esc(day)}</b></div>`, iconSize: [54, 30], iconAnchor: [27, 30], popupAnchor: [0, -28] });
+        return ["meet-" + m.id, LM.marker([m.lat, m.lng], { icon, zIndexOffset: 500 })
+          .bindPopup(`<b>${esc(m.title)}</b><br>${esc(this.whenShort(m.starts_at))}<br>${esc(m.place_name)} · ${Ico("users")} ${m.going}/${m.max_people}<br><button class="popbtn" data-meet-open="${esc(m.id)}">${t("secOpen")} →</button>`)];
       });
   },
 

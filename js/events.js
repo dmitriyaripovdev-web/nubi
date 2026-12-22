@@ -66,10 +66,10 @@ window.Ev = {
 
   // Точки на карте (значок праздника)
   markers() {
-    if (!this.onMap || !this.list || typeof L === "undefined") return [];
+    if (!this.onMap || !this.list || !LM) return [];
     return this.list.filter(e => e.lat && e.lng).map(e => {
-      const icon = L.divIcon({ className: "", html: `<div class="evpin">🎉</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
-      return ["ev:" + e.id, L.marker([e.lat, e.lng], { icon }).bindPopup(
+      const icon = LM.divIcon({ className: "", html: `<div class="evpin">🎉</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+      return ["ev:" + e.id, LM.marker([e.lat, e.lng], { icon }).bindPopup(
         `<b>${esc(e.title)}</b><br>${esc(this.dates(e))}${e.addr ? "<br>" + esc(e.addr) : ""}<br>
          <a href="${esc(this.link(e))}" target="_blank" rel="noopener">${t("evMore")}</a><br><small>${t("evSrc")}</small>`)];
     });
@@ -83,8 +83,8 @@ window.Ev = {
     else if (d.evMap) {
       const e = (this.list || []).find(x => x.id === d.evMap); if (!e) return;
       this.onMap = true; store.set("evMap", true);
+      mapSpot.map = { c: [e.lat, e.lng], z: 15 }; ui.mapOpen = "ev:" + e.id;   // карта откроется здесь и покажет событие
       go("map");
-      setTimeout(() => { if (map) { map.setView([e.lat, e.lng], 15); drawMarkers("ev:" + e.id); } }, 50);
     }
   }
 };

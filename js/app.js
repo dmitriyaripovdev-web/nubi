@@ -52,7 +52,7 @@ let ui = { tab: sec === "walk" ? "walk" : "plist", openPlace: null, area: "all",
            checkMsg: null, checking: false, draft: null, camMsg: null, mapFocus: null, busy: false, kakaoTaken: false };
 
 const app = document.getElementById("app");
-let map = null; // объект карты Leaflet
+let map = null; // объект карты (Kakao или запасная Leaflet, см. js/kmap.js)
 
 // ===== Помощники =====
 // Склонение по числу. В строке перевода пишется {d:день|дня|дней} (ru) или {d:day|days} (en).
@@ -241,7 +241,7 @@ async function tryCheckin(id) {
   if (!srv.ready) {
     ui.checking = false;
     const d = Geo.distance(here, p);
-    if (d > radius(l)) { ui.checkMsg = { err: true, text: t("tooFar", { d: Geo.format(d, lang), r: radius(l) }) }; return render(); }
+    if (d > radius(l)) { ui.checkMsg = { err: true, text: t("tooFar", { d: Geo.format(d, lang), r: Geo.format(radius(l), lang) }) }; return render(); }
     stampLocal(id, { offline: true }); ui.checkMsg = { err: true, text: t("offlineNote") };
     checkNewTitles(); return render();
   }
@@ -257,7 +257,7 @@ async function tryCheckin(id) {
     ui.checking = false;
     if (!r || !r.ok) {
       ui.checkMsg = { err: true, text: ({
-        too_far: t("tooFar", { d: Geo.format(r.dist, lang), r: r.radius }),
+        too_far: t("tooFar", { d: Geo.format(r.dist, lang), r: Geo.format(r.radius, lang) }),
         low_accuracy: t("errAcc", { a: r.acc }),
         already_today: t("errAlready"),
         teleport: t("errTeleport"),
@@ -322,6 +322,9 @@ function isApprox(l) { const s = srv.places[l.id]; return !pins[l.id] && (s ? s.
 // Радиус печати: у маленьких мест (алтарь, дерево, колодец) свой, поменьше — его задаёт сервер
 function radius(l) { const s = srv.places[l.id]; if (s && s.radius && !pins[l.id]) return s.radius; return isApprox(l) ? CHECKIN_RADIUS_APPROX : CHECKIN_RADIUS; }
 function distTo(l) { const p = pos(l); return Geo.last && p ? Geo.distance(Geo.last, p) : null; }
+
+// Половина корейцев ходит по Naver Map — даём открыть точку и там (поиск по координатам)
+const naverLink = p => `https://map.naver.com/p/search/${encodeURIComponent(p.lat.toFixed(6) + "," + p.lng.toFixed(6))}`;
 
 // ===== Общие части экранов =====
 function langSwitch() {
@@ -483,6 +486,9 @@ function detailView(l) {
   const checkBtn = pending ? `<div class="msg">${t("pendingNote")}</div>`
     : visitedToday(l.id) && !testMode ? `<p class="note">${t("visitedTodayNote")}</p>`
     : `<button class="btn" data-checkin="${esc(l.id)}" ${ui.checking ? "disabled" : ""}>${v ? t("checkinAgain") : t("checkin")}</button>`;
+  // Человек уже на месте — кнопка печати сразу под картинкой, а не под длинным текстом
+  const nearNow = !pending && d != null && d <= radius(l) && !visitedToday(l.id);
+  const checkBlock = checkBtn + (ui.checkMsg ? `<div class="msg ${ui.checkMsg.err ? "err" : ""}">${ui.checkMsg.text}</div>` : "");
   return topBar() + `<button class="back" data-back>${t("back")}</button>
   ${l.artUrl ? `<img class="art hero" src="${esc(l.artUrl)}" alt="">` : Art.has(l.id) ? Art.html(l.id, "hero") : ""}
   <article class="detail">
@@ -493,23 +499,23 @@ function detailView(l) {
     <div class="place"><b>${t("where")}</b><span>${esc(tr(l.place))}</span>
       ${lang !== "ko" && !l.user ? `<span class="meta">${esc(l.place.ko)}</span>` : ""}
       ${d != null ? `<span class="dist">${t("distAway", { d: Geo.format(d, lang) })}</span>` : !p ? `<span class="meta">${t("noPin")}</span>` : ""}
-      ${isApprox(l) ? `<span class="meta">${t("approxNote", { r: radius(l) })}</span>` : ""}
+      ${isApprox(l) ? `<span class="meta">${t("approxNote", { r: Geo.format(radius(l), lang) })}</span>` : ""}
       ${!pending ? `<span class="meta">${t("diffLbl", { d: Math.round(diff / 10) })}</span>` : ""}
       ${srv.ready && !pending ? `<span class="meta" id="keeper">${srv.keeper[l.id] === undefined ? "" : srv.keeper[l.id] ? "👑 " + t("keeperLbl", { n: esc(srv.keeper[l.id].nick), c: srv.keeper[l.id].visits_count }) : t("keeperNone")}</span>` : ""}</div>
     <div class="links">
       ${p ? `<button data-showmap="${esc(l.id)}">${t("showMap")}</button>` : ""}
-      ${kakao ? `<a href="${kakao}" target="_blank" rel="noopener">${t("kakao")}</a>` : ""}
+      ${kakao ? `<a href="${kakao}" target="_blank" rel="noopener">${t("kakao")}</a><a href="${naverLink(p)}" target="_blank" rel="noopener">${t("naver")}</a>` : ""}
     </div>
     ${foreign ? `<div class="langnote">${t("origLang", { l: I18N[lang].langName[l.lang] || l.lang })}</div>` : ""}
     ${l.photoUrl ? `<img class="lphoto" src="${esc(l.photoUrl)}" alt="${esc(tr(l.name))}"><p class="note">${t("photoBy", { n: esc(l.author || "?"), d: dateFmt(l.photoTime) })}</p>`
       : l.hasPhoto ? `<img class="lphoto" id="lphoto" alt="${esc(tr(l.name))}"><p class="note">${t("photoBy", { n: esc(l.author || "?"), d: dateFmt(l.photoTime) })}</p>` : ""}
     ${Listen.btn(l)}
+    ${nearNow ? checkBlock : ""}
     <div class="story">${body}</div>
     ${v ? `<div class="bigseal">${esc(tr(l.name))}<br>${t("sealBig")}</div>
        <p class="note">${t("visited", { d: dateFmt(v.t) })}${v.test ? ` <span class="testtag">${t("testStamp")}</span>` : ""}${v.offline ? ` <span class="testtag">${t("offlineTag")}</span>` : ""}</p>
        <input type="file" id="share-pick" accept="image/*,video/*" hidden>` : ""}
-    ${checkBtn}
-    ${ui.checkMsg ? `<div class="msg ${ui.checkMsg.err ? "err" : ""}">${ui.checkMsg.text}</div>` : ""}
+    ${nearNow ? "" : checkBlock}
     ${!pending ? Amulet.legendCard(l) : ""}
     ${!pending ? Coupon.legendBlock(l) : ""}
     ${!pending && (v || !l.user) ? `<div class="acts">
@@ -518,7 +524,7 @@ function detailView(l) {
           <button class="act" data-share-pick>${Ico("image")}<span>${t("sharePhotoBtn")}</span></button>` : ""}
       </div>${!l.user ? Album.strip(l) : ""}
       <p class="note">${t(v ? "shareHint" : "albHint")}</p>` : ""}
-    ${!pending && !visitedToday(l.id) ? `<p class="note">${testMode ? t("testHint") : t("checkinHint", { r: radius(l) })}</p>` : ""}
+    ${!pending && !visitedToday(l.id) ? `<p class="note">${testMode ? t("testHint") : t("checkinHint", { r: Geo.format(radius(l), lang) })}</p>` : ""}
     ${canAscent ? `<div class="card ascent">
         ${ascentHere ? `<b>🥾 ${t("ascentOn", { t: timeFmt(ascent.at) })}</b><span class="meta">${t("ascentGo")}</span>`
           : `<button class="ghostbtn" data-ascent="${esc(l.id)}" ${ui.busy ? "disabled" : ""}>${Ico("route")} ${t("ascentBtn")}</button><span class="meta">${t("ascentHint")}</span>`}
@@ -618,21 +624,36 @@ function mapView() {
     <button class="mapbtn" data-locate>${t("myLoc")}</button>
     ${Ev.list && Ev.list.length ? `<button class="mapbtn evtoggle" data-ev-toggle aria-pressed="${Ev.onMap}">🎉 ${t("evH")}</button>` : ""}</div>`;
 }
+// Какая карта сейчас на экране. Пока ключ тот же, при обновлении экрана карту не создаём заново:
+// раньше она прыгала в начальное место от любого обновления, а у Kakao каждое создание ещё и тратит лимит
+const mapKey = () => ui.tab === "walk" ? (ui.routeId && !ui.openId && !ui.adding && !ui.finding ? "r:" + ui.routeId : "") : ui.tab === "map" || ui.tab === "pmap" ? ui.tab + ":" + sec : "";
+const mapSpot = {};      // вкладка -> {c, z}: где человек остановился на карте
+// Библиотека карты грузится при первом открытии. true — уже есть, можно рисовать
+function needMap() {
+  if (LM) return true;
+  const box = document.getElementById("map"), key = mapKey();
+  if (box) box.innerHTML = `<p class="map-wait">${t("mapWait")}</p>`;
+  MapEngine.load().then(x => { if (mapKey() !== key || map) return; if (x) render(); else { const b = document.getElementById("map"); if (b) b.innerHTML = `<p class="map-wait">${t("mapFail")}</p>`; } });
+  return false;
+}
 // Общая основа карты: подложка, группы-кружки для близких точек, подгрузка районов при сдвиге
 function baseMap(center, zoom) {
-  map = L.map("map", { zoomControl: false }).setView(center, zoom);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  map = LM.map("map", { zoomControl: false }).setView(center, zoom);
+  if (!LM.kakao) LM.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   // Близкие места собираются в кружок с числом (если библиотека кружков загрузилась)
-  map._nubi = L.markerClusterGroup
-    ? L.markerClusterGroup({ maxClusterRadius: 48, showCoverageOnHover: false, disableClusteringAtZoom: 15, spiderfyOnMaxZoom: false,
-        iconCreateFunction: c => L.divIcon({ className: "", html: `<div class="cluster"><span>${c.getChildCount()}</span></div>`, iconSize: [40, 40] }) })
-    : L.layerGroup();
+  map._nubi = LM.markerClusterGroup
+    ? LM.markerClusterGroup({ maxClusterRadius: 48, showCoverageOnHover: false, disableClusteringAtZoom: 15, spiderfyOnMaxZoom: false,
+        iconCreateFunction: c => LM.divIcon({ className: "", html: `<div class="cluster"><span>${c.getChildCount()}</span></div>`, iconSize: [40, 40] }) })
+    : LM.layerGroup();
   map._nubi.addTo(map);
+  map._key = mapKey(); map._box = document.getElementById("map");
   // Сдвинули карту в другой район — подгружаем его (только при достаточном приближении)
   map.on("moveend", () => {
-    if (!map || map.getZoom() < 9 || !Data.index) return;
+    if (!map) return;
+    if (!ui.routeId) { const c = map.getCenter(); mapSpot[ui.tab] = { c: [c.lat, c.lng], z: map.getZoom() }; }   // вернёмся на это же место
+    if (map.getZoom() < 9 || !Data.index) return;
     const b = map.getBounds();
     const need = Data.areasIn(b.getSouth(), b.getWest(), b.getNorth(), b.getEast()).filter(a => !Data.loaded.has(a)).slice(0, 4);
     if (need.length) loadAreas(need);
@@ -649,28 +670,28 @@ function drawMarkers(focusId) {
 }
 function legendMarkers() {
   return all().filter(l => pos(l)).map(l => {
-    const icon = L.divIcon({ className: "", html: `<div class="pin ${visits[l.id] ? "got" : ""} ${Wish.is(l.id) ? "wish" : ""}"></div>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
+    const icon = LM.divIcon({ className: "", html: `<div class="pin ${visits[l.id] ? "got" : ""} ${Wish.is(l.id) ? "wish" : ""}"></div>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
     const p = pos(l);
-    return [l.id, L.marker([p.lat, p.lng], { icon })
-      .bindPopup(`<b>${esc(tr(l.name))}</b><br>${esc(tr(l.place))}<br><button class="popbtn" data-open-map="${esc(l.id)}">→</button>`)];
+    return [l.id, LM.marker([p.lat, p.lng], { icon })
+      .bindPopup(`<b>${esc(tr(l.name))}</b><br>${esc(tr(l.place))}<br><button class="popbtn" data-open-map="${esc(l.id)}">${t("secOpen")} →</button>`)];
   });
 }
 function initMap() {
-  if (typeof L === "undefined") return; // библиотека карты не загрузилась (нет интернета)
-  const focus = ui.mapFocus && byId(ui.mapFocus);
+  if (!needMap()) return;
+  const focus = ui.mapFocus && byId(ui.mapFocus), spot = !focus && mapSpot.map;
   const fp = focus && pos(focus);
-  const center = fp ? [fp.lat, fp.lng] : Geo.last ? [Geo.last.lat, Geo.last.lng] : [37.21, 126.99];
-  baseMap(center, fp ? 15 : 10);
-  drawMarkers(focus ? focus.id : null);
+  const center = fp ? [fp.lat, fp.lng] : spot ? spot.c : Geo.last ? [Geo.last.lat, Geo.last.lng] : [37.21, 126.99];
+  baseMap(center, fp ? 15 : spot ? spot.z : Geo.last ? 12 : 10);
+  drawMarkers(focus ? focus.id : ui.mapOpen || null); ui.mapOpen = null;
   Areas.draw(map);   // свои районы — лёгкой заливкой
   if (Geo.last) drawMe();
   ui.mapFocus = null;
 }
 function drawMe() {
   if (!map || !Geo.last) return;
-  const icon = L.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+  const icon = LM.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
   if (drawMe.m) drawMe.m.remove();
-  drawMe.m = L.marker([Geo.last.lat, Geo.last.lng], { icon }).addTo(map);
+  drawMe.m = LM.marker([Geo.last.lat, Geo.last.lng], { icon }).addTo(map);
 }
 
 // ===== Вкладка «Челленджи» =====
@@ -826,7 +847,8 @@ const moreView = () => sectionsView();
 function render() {
   document.documentElement.lang = lang;
   if (Listen.on && (ui.openId !== Listen.on || ui.tab !== "walk")) Listen.stop();   // ушли со страницы — замолкаем
-  if (map) { map.remove(); map = null; drawMe.m = null; }
+  const keepMap = map && map._key && map._key === mapKey() ? map : null;
+  if (map && !keepMap) { map.remove(); map = null; drawMe.m = null; }
   const nav = document.getElementById("nav");
   // Человек пишет ник, а экран обновился (пришли данные) — не теряем набранное
   const nk = document.getElementById("w-nick"), keepNick = nk && nk.value ? { v: nk.value, f: document.activeElement === nk } : null;
@@ -839,9 +861,14 @@ function render() {
   const nk2 = keepNick && document.getElementById("w-nick");
   if (nk2) { nk2.value = keepNick.v; if (keepNick.f) nk2.focus(); }
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
-  if (ui.tab === "map") initMap();
-  if (ui.tab === "walk" && ui.routeId && !ui.openId && !ui.adding && !ui.finding) Routes.initMap(ui.routeId);
-  if (ui.tab === "pmap") initPlacesMap();
+  const slot = keepMap && document.getElementById("map");
+  if (slot) {                                  // та же карта: возвращаем её на экран и обновляем метки
+    slot.replaceWith(keepMap._box); keepMap.invalidateSize();
+    if (ui.tab !== "walk") drawMarkers();
+  }
+  else if (ui.tab === "map") initMap();
+  else if (ui.tab === "walk" && ui.routeId && !ui.openId && !ui.adding && !ui.finding) Routes.initMap(ui.routeId);
+  else if (ui.tab === "pmap") initPlacesMap();
   if (ui.tab === "plist" && !ui.openPlace) watchMore();
   document.querySelectorAll("[data-fimg]").forEach(im => Photos.get(im.dataset.fimg).then(src => { if (src) im.src = src; }));
   const big = document.getElementById("fbig");
@@ -861,11 +888,11 @@ function render() {
   }
 }
 function go(tab) {
-  ui = { ...ui, tab, openId: null, openPlace: null, routeId: null, adding: false, finding: false, viewFind: null, editing: false, confirmReset: false, checkMsg: null };
+  ui = { ...ui, tab, backTo: null, openId: null, openPlace: null, routeId: null, adding: false, finding: false, viewFind: null, editing: false, confirmReset: false, checkMsg: null };
   if (tab === "me") { srv.board = null; refreshTotals(); }
   render(); window.scrollTo(0, 0);
 }
-function openLegend(id) { ui = { ...ui, tab: "walk", openId: id, adding: false, checkMsg: null }; render(); window.scrollTo(0, 0); }
+function openLegend(id) { ui = { ...ui, backTo: null, tab: "walk", openId: id, adding: false, checkMsg: null }; render(); window.scrollTo(0, 0); }
 
 // Картинка не загрузилась: убираем её (или ставим запасной значок из data-fb).
 // Встроенный onerror="…" запрещён нашей CSP, поэтому ловим ошибку здесь, на всём документе.
@@ -877,7 +904,8 @@ document.addEventListener("error", e => {
 }, true);
 
 // ===== Нажатия =====
-document.addEventListener("click", async e => {
+document.addEventListener("click", onTap);
+async function onTap(e) {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   // Гость нажал то, для чего нужен аккаунт: просим назваться и после этого продолжаем с того же места
@@ -903,8 +931,8 @@ document.addEventListener("click", async e => {
     ui = { ...ui, kind: "all", bookOnly: false, ftype: "all" };
     go(sec === "walk" ? "walk" : "plist");
   }
-  else if (d.place) { ui = { ...ui, tab: "plist", openPlace: d.place }; render(); window.scrollTo(0, 0); }
-  else if (b.hasAttribute("data-back-place")) { ui.openPlace = null; render(); }
+  else if (d.place) { ui = { ...ui, backTo: ui.tab === "pmap" ? "pmap" : null, tab: "plist", openPlace: d.place }; render(); window.scrollTo(0, 0); }
+  else if (b.hasAttribute("data-back-place")) { if (ui.backTo) go(ui.backTo); else { ui.openPlace = null; render(); } }
   else if (d.placemap) { ui.mapFocus = d.placemap; go("pmap"); }
   else if (d.kind) { ui.kind = d.kind; render(); }
   else if (b.hasAttribute("data-more")) listMore();
@@ -936,8 +964,9 @@ document.addEventListener("click", async e => {
   else if (d.board) { srv.boardKey = d.board; srv.board = null; render(); }
   else if (d.open) openLegend(d.open);
   else if (d.openFromMe) openLegend(d.openFromMe);
-  else if (d.openMap) openLegend(d.openMap);
+  else if (d.openMap) { const from = ui.tab; openLegend(d.openMap); if (from === "map") ui.backTo = "map"; }   // «назад» вернёт на карту
   else if (d.showmap) { ui.mapFocus = d.showmap; go("map"); }
+  else if (b.hasAttribute("data-back") && ui.openId && ui.backTo) go(ui.backTo);
   else if (b.hasAttribute("data-back")) { ui.openId = null; ui.adding = false; ui.finding = false; ui.checkMsg = null; render(); }
   else if (b.hasAttribute("data-find")) { ui.finding = true; ui.findDraft = null; ui.camMsg = null; render(); window.scrollTo(0, 0); }
   else if (b.hasAttribute("data-shootfind")) {
@@ -1081,7 +1110,7 @@ document.addEventListener("click", async e => {
     finds = []; visits = {}; mine = []; profile = null; srv.guest = !!Server.db; Rate.data = {}; seen = []; testMode = false; markMode = false; ascent = null;
     go("walk");
   }
-});
+}
 
 // Переключатели
 document.addEventListener("change", e => {

@@ -34,6 +34,7 @@ window.BackNav = {
     if (ui.join) { ui.join = null; render(); return true; }
     if (ui.citySheet) { ui.citySheet = null; render(); return true; }
     // 3. Карточка легенды, добавление, поиск находки — как кнопка «Назад» на экране
+    if (ui.backTo && (ui.openId || ui.openPlace)) { go(ui.backTo); return true; }   // открывали с карты — на карту и вернёмся
     if (ui.openId || ui.adding || ui.finding || ui.viewFind) {
       ui = { ...ui, openId: null, adding: false, finding: false, viewFind: null, checkMsg: null };
       render(); return true;

@@ -60,7 +60,7 @@ window.Geo = {
   format(m, lang) {
     const ru = lang === "ru";
     if (m < 1000) return Math.round(m) + (ru ? " м" : " m");
-    let km = (m / 1000).toFixed(m < 10000 ? 1 : 0);
+    let km = (m / 1000).toFixed(m < 10000 ? 1 : 0).replace(/\.0$/, "");
     if (ru) km = km.replace(".", ",");          // в русском десятичная запятая
     return km + (ru ? " км" : " km");
   }

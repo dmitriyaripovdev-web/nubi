@@ -173,16 +173,17 @@ function placeView(p) {
     ${rows.join("")}
     ${Owner.block(p)}
     ${Coupon.placeBlock(p)}
-    ${Rate.block(p.id, sec)}
     ${Push.followBtn(p) ? `<div class="card soft follow-card">${Push.followBtn(p)}</div>` : ""}
     <div class="place info">${info.join("")}</div>
     <div class="links">
       <a href="${kakaoLink(p)}" target="_blank" rel="noopener" data-hit="${esc(p.id)}|route">${t("kakao")}</a>
+      ${p.lat != null ? `<a href="${naverLink(p)}" target="_blank" rel="noopener" data-hit="${esc(p.id)}|route">${t("naver")}</a>` : ""}
       ${p.lat != null ? `<button data-placemap="${esc(p.id)}" data-hit="${esc(p.id)}|route">${t("showMap")}</button>` : ""}
       ${p.tel ? `<a href="tel:${esc(String(p.tel).replace(/[^\d+\-]/g, ""))}" data-hit="${esc(p.id)}|call">${t("call")}</a>` : ""}
     </div>
     ${p.book ? `<div class="card soft"><h3>${t("bookingH")}</h3><p class="meta">${t("bookText")}</p>
       <a class="btn linkbtn" href="https://www.eshare.go.kr/" target="_blank" rel="noopener">${t("bookBtn")}</a></div>` : ""}
+    ${Rate.block(p.id, sec)}
     ${Meet.placeBlock(sec, p.id)}
     ${Owner.card(p)}
     <p class="note">${t("srcShort")}</p>
@@ -201,17 +202,17 @@ function placesMapView() {
 function placesMarkers() {
   return secPlaces(sec).filter(p => p.lat != null).map(p => {
     const ic = sec === "sport" ? KIND_ICON[mainKind(p)] : sec === "fish" ? "🎣" : "⛺";
-    const icon = L.divIcon({ className: "", html: `<div class="kpin ${sec}${p.book ? " book" : ""}"><span>${ic}</span></div>`,
+    const icon = LM.divIcon({ className: "", html: `<div class="kpin ${sec}${p.book ? " book" : ""}"><span>${ic}</span></div>`,
       iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
-    return [p.id, L.marker([p.lat, p.lng], { icon })
-      .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.addr)}<br><button class="popbtn" data-place="${esc(p.id)}">→</button>`)];
+    return [p.id, LM.marker([p.lat, p.lng], { icon })
+      .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.addr)}<br><button class="popbtn" data-place="${esc(p.id)}">${t("secOpen")} →</button>`)];
   });
 }
 function initPlacesMap() {
-  if (typeof L === "undefined") return;
-  const focus = ui.mapFocus && placeById(ui.mapFocus);
-  const center = focus && focus.lat != null ? [focus.lat, focus.lng] : Geo.last ? [Geo.last.lat, Geo.last.lng] : [37.17, 126.92];
-  baseMap(center, focus ? 16 : 11);
+  if (!needMap()) return;
+  const focus = ui.mapFocus && placeById(ui.mapFocus), spot = !focus && mapSpot.pmap;
+  const center = focus && focus.lat != null ? [focus.lat, focus.lng] : spot ? spot.c : Geo.last ? [Geo.last.lat, Geo.last.lng] : [37.17, 126.92];
+  baseMap(center, focus ? 16 : spot ? spot.z : Geo.last ? 13 : 11);
   drawMarkers(focus ? focus.id : null);
   if (Geo.last) drawMe();
   ui.mapFocus = null;

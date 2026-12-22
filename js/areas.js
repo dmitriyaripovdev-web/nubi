@@ -32,7 +32,7 @@ window.Areas = {
     if (!this.geo) { this.load()?.then(() => { if (map === m) this.draw(m); }); return; }
     const mine = this.mine(); if (!mine.size) return;
     if (m._areas) m._areas.remove();
-    m._areas = L.geoJSON(this.geo, {
+    m._areas = LM.geoJSON(this.geo, {
       filter: f => mine.has(f.properties.r),
       style: { color: "#C8402F", weight: 1.5, opacity: .55, fillColor: "#C8402F", fillOpacity: .07, interactive: false }
     }).addTo(m);

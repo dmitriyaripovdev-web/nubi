@@ -7,10 +7,10 @@ I18N.ko = {
   addBtn:"+ 전설 제보하기",
   // Отметка по GPS
   checkin:"현장에서 도장 찍기", locating:"현재 위치를 확인하는 중…",
-  tooFar:"이 장소에서 {d} 떨어져 있습니다. {r}m 안으로 들어가야 도장을 찍을 수 있습니다.",
+  tooFar:"이 장소에서 {d} 떨어져 있습니다. {r} 안으로 들어가야 도장을 찍을 수 있습니다.",
   gpsDenied:"위치 권한이 없습니다. 브라우저 설정에서 위치 접근을 허용해 주세요.",
   gpsErr:"위치를 확인하지 못했습니다. 야외에서 다시 시도해 주세요.",
-  checkinHint:"장소 {r}m 안에 있을 때만 도장이 찍힙니다.",
+  checkinHint:"장소 {r} 안에 있을 때만 도장이 찍힙니다.",
   distAway:"여기서 {d}", kakao:"카카오맵에서 보기", showMap:"지도에서 보기",
   visited:"{d} 방문", sealBig:"방문 인증", noTitle:"칭호 없음", testStamp:"테스트 도장",
   myLoc:"내 위치",
@@ -46,7 +46,7 @@ I18N.ko = {
   wLang:"언어", wNick:"닉네임", wNickPh:"2~12자", wStart:"시작하기", nickErr:"닉네임은 2~12자로 입력하세요.",
   langName:{ko:"한국어", ru:"러시아어", en:"영어"},
   hLegend:"전설", hFact:"실제로는", hFind:"현장에서 찾아보기",
-  noPin:"위치 확인 중", approxNote:"대략적인 위치입니다. {r}m 안에서 도장을 찍을 수 있습니다.",
+  noPin:"위치 확인 중", approxNote:"대략적인 위치입니다. {r} 안에서 도장을 찍을 수 있습니다.",
   noCoords:"아직 정확한 위치가 등록되지 않았습니다. 현장에 계시다면 ‘내 정보 → 위치 기록 모드’를 켜고 위치를 기록해 주세요.",
   markMode:"위치 기록 모드", markHint:"전설 장소에 서서 버튼을 누르면 그 자리가 장소 위치로 저장됩니다.",
   pinHere:"📍 지금 이 자리를 장소 위치로 기록", pinSaved:"기록됨: {c}", pinOk:"위치를 기록했습니다",
@@ -227,7 +227,7 @@ Object.assign(I18N.ko, {
   shareText:"‘{n}’에서 도장 찍었어요! — 밖콕", shareMaking:"카드를 만드는 중…", shareErr:"카드를 만들지 못했어요. 다른 사진으로 해 보세요.",
   shareSaved:"카드를 휴대폰에 저장하고 링크를 복사했어요.",
   shareStampBtn:"도장 자랑하기", sharePhotoBtn:"내 사진으로", shareMini:"공유", shareErr2:"카드를 만들지 못했어요. 다시 해 보세요.", cardStamp:"도장 획득", cardStampTotal:"밖콕에서 모은 도장: {n}개", cardWish_lantern:"소원 등불", cardWish_ribbon:"소원 리본", cardWish_lock:"사랑의 자물쇠", cardWish_coin:"행운의 동전", cardWishSecret:"소원을 빌었어요 — 내용은 비밀 🤫", cardWishJoin:"밖콕에서 소원 명소를 찾아 소원을 빌어 보세요", wishShareText_lantern:"‘{n}’에서 소원 등불을 띄웠어요 🏮 — 밖콕", wishShareText_ribbon:"‘{n}’에 소원 리본을 묶었어요 🎀 — 밖콕", wishShareText_lock:"‘{n}’에 자물쇠를 걸었어요 🔒 — 밖콕", wishShareText_coin:"‘{n}’에 행운의 동전을 던졌어요 🪙 — 밖콕", wishShareAsk:"소원을 빌었어요! 친구들에게 알려 보세요", cardCh:"챌린지 완료", cardChTitle:"칭호: {t}", chShareText:"‘{n}’ 챌린지를 완료했어요 🏆 — 밖콕", cardTitle:"새 칭호", titleShareText:"밖콕에서 새 칭호를 얻었어요: ‘{n}’ 🎖️",
-  albShoot:"현장 사진 찍기", albHint:"장소를 찍으면 필터와 도장이 들어간 사진이 만들어져 '내 앨범'에 저장돼요.", albH:"내 앨범", albEmpty:"전설 장소에서 찍은 사진이 여기에 모여요. 장소 화면의 '📷 현장 사진 찍기'를 눌러 보세요.", albKakaoNote:"사진은 이 휴대폰에만 있어요. 카카오로 로그인하면 휴대폰을 바꿔도 앨범이 남아요.", albTooFar:"현장 사진은 가까이에서만 찍을 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", albF_paper:"옛 한지", albF_ink:"수묵", albF_frame:"액자", albF_plain:"필터 없음", albSave:"저장", albDone:"완료", albErr:"사진을 저장하지 못했어요.", albSaved:"'내 앨범'에 사진을 담았어요.", albDownloaded:"사진을 휴대폰(다운로드 폴더)과 '내 앨범'에 저장했어요.", albShareText:"‘{n}’에 다녀왔어요 — 밖콕", albToPlace:"장소 보기", albDel:"삭제", albDelSure:"정말 삭제할까요?", albDeleted:"사진을 삭제했어요.", albRotate:"회전", shareKakao:"카카오톡", shareOther:"다른 앱", shareKakaoDesc:"밖콕 — 전설과 유래 따라 걷고 도장 모으기", shareKakaoBtn:"밖콕에서 보기", shareLinkCopied:"링크를 복사했어요. 채팅창에 붙여 넣을 수 있어요.", careH:"지금 많이 힘드신가요?", careText:"혼자가 아니에요. 이야기를 들어 줄 사람이 필요하면 24시간 무료 상담을 받을 수 있어요. 109 자살예방 상담전화, 1577-0199 정신건강 위기상담 전화. 지금 바로 전화해 보세요.", careNote:"본인이나 주변 사람이 위험하다면 119 또는 112에 전화하세요.", wishTooFar:"소원은 현장에서 빌 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).", fulfillSure:"정말 이루어졌나요?", unfulfillBtn:"하늘로 되돌리기", unfulfilledOk:"소원이 다시 하늘에 떠올랐어요.",
+  albShoot:"현장 사진 찍기", albHint:"장소를 찍으면 필터와 도장이 들어간 사진이 만들어져 '내 앨범'에 저장돼요.", albH:"내 앨범", albEmpty:"전설 장소에서 찍은 사진이 여기에 모여요. 장소 화면의 '📷 현장 사진 찍기'를 눌러 보세요.", albKakaoNote:"사진은 이 휴대폰에만 있어요. 카카오로 로그인하면 휴대폰을 바꿔도 앨범이 남아요.", albTooFar:"현장 사진은 가까이에서만 찍을 수 있어요. 지금 {d} 떨어져 있어요 ({r} 이내).", albF_paper:"옛 한지", albF_ink:"수묵", albF_frame:"액자", albF_plain:"필터 없음", albSave:"저장", albDone:"완료", albErr:"사진을 저장하지 못했어요.", albSaved:"'내 앨범'에 사진을 담았어요.", albDownloaded:"사진을 휴대폰(다운로드 폴더)과 '내 앨범'에 저장했어요.", albShareText:"‘{n}’에 다녀왔어요 — 밖콕", albToPlace:"장소 보기", albDel:"삭제", albDelSure:"정말 삭제할까요?", albDeleted:"사진을 삭제했어요.", albRotate:"회전", shareKakao:"카카오톡", shareOther:"다른 앱", shareKakaoDesc:"밖콕 — 전설과 유래 따라 걷고 도장 모으기", shareKakaoBtn:"밖콕에서 보기", shareLinkCopied:"링크를 복사했어요. 채팅창에 붙여 넣을 수 있어요.", careH:"지금 많이 힘드신가요?", careText:"혼자가 아니에요. 이야기를 들어 줄 사람이 필요하면 24시간 무료 상담을 받을 수 있어요. 109 자살예방 상담전화, 1577-0199 정신건강 위기상담 전화. 지금 바로 전화해 보세요.", careNote:"본인이나 주변 사람이 위험하다면 119 또는 112에 전화하세요.", wishTooFar:"소원은 현장에서 빌 수 있어요. 지금 {d} 떨어져 있어요 ({r} 이내).", fulfillSure:"정말 이루어졌나요?", unfulfillBtn:"하늘로 되돌리기", unfulfilledOk:"소원이 다시 하늘에 떠올랐어요.",
   reportBtn:"신고하기", reportOk:"감사합니다! 관리자가 확인하겠습니다.",
   starsBtn:"이루어진 소원 별자리 · {n}", starsH:"이루어진 소원 별자리", starsText:"이 소원들은 이루어졌어요. 영원히 꺼지지 않습니다.", starsBack:"하늘로 돌아가기",
   wishStep3:"소원등을 걸면 이름 없이 바로 하늘에 불이 켜집니다",
@@ -259,7 +259,7 @@ Object.assign(I18N.ko, {
   issThanks:"감사합니다! 밖콕 팀에 제보가 전달됐어요.",
   issNeedPhoto:"불편한 곳의 사진이 필요해요.",
   issNeedNote:"역사 내용 중 무엇이 틀렸는지 적어 주세요.",
-  issTooFar:"현장에서만 제보할 수 있어요. 지금 {d} 떨어져 있어요 ({r}m 이내).",
+  issTooFar:"현장에서만 제보할 수 있어요. 지금 {d} 떨어져 있어요 ({r} 이내).",
   issErr:"보내지 못했어요. 다시 시도해 주세요.",
   issErr_need_location:"위치 권한을 켜 주세요. 현장에서만 제보할 수 있어요.",
   issErr_limit:"오늘은 충분히 제보해 주셨어요. 감사합니다!",
@@ -685,7 +685,7 @@ Object.assign(I18N.ko, {
 Object.assign(I18N.ko, { evH:"행사·축제", evLive:"진행 중", evMore:"자세히 보기", evLess:"접기", evAll:"전체 {n}개 보기", evSrc:"출처: 한국관광공사", evNote:"일정은 바뀔 수 있으니 방문 전 확인하세요." });
 // Оценки только после печати / отметки на месте (ratings.js)
 Object.assign(I18N.ko, {
-  rateH:"평점과 후기", rateN:"평가 {n}개", rateNone:"아직 평가가 없어요. 첫 평가를 남겨 보세요!", rateMine:"내 평가", ratePending:"검토 후 공개돼요", rateChange:"수정", ratePh:"짧은 후기 (선택, 200자까지)", rateSend:"평가 남기기", rateNeedStamp:"이곳에서 도장을 받으면 평가할 수 있어요.", rateHere:"지금 여기 있어요 (위치 확인)", rateHereNote:"현장에 있는 사람만 평가할 수 있어요. 위치를 한 번 확인해요.", rateOnly:"실제로 다녀간 사람만 평가할 수 있어요", rateReport:"신고", rateMore:"후기 전체 보기 ({n})", rateReported:"신고했어요. 확인할게요.", rateHereOk:"확인됐어요! 이제 평가할 수 있어요.", rateTooFar:"{d} 떨어져 있어요. {r}m 안으로 와 주세요.", rateNeedStars:"별을 골라 주세요", rateOk:"평가를 남겼어요. 고마워요!",
+  rateH:"평점과 후기", rateN:"평가 {n}개", rateNone:"아직 평가가 없어요. 첫 평가를 남겨 보세요!", rateMine:"내 평가", ratePending:"검토 후 공개돼요", rateChange:"수정", ratePh:"짧은 후기 (선택, 200자까지)", rateSend:"평가 남기기", rateNeedStamp:"이곳에서 도장을 받으면 평가할 수 있어요.", rateHere:"지금 여기 있어요 (위치 확인)", rateHereNote:"현장에 있는 사람만 평가할 수 있어요. 위치를 한 번 확인해요.", rateOnly:"실제로 다녀간 사람만 평가할 수 있어요", rateReport:"신고", rateMore:"후기 전체 보기 ({n})", rateReported:"신고했어요. 확인할게요.", rateHereOk:"확인됐어요! 이제 평가할 수 있어요.", rateTooFar:"{d} 떨어져 있어요. {r} 안으로 와 주세요.", rateNeedStars:"별을 골라 주세요", rateOk:"평가를 남겼어요. 고마워요!",
   rateErr:{not_visited:"먼저 이곳에 다녀와야 해요.", no_coords:"이 장소는 아직 위치 확인을 할 수 없어요.", need_location:"위치 정확도가 낮아요. 밖에서 다시 시도해 주세요.", bad_text:"후기는 200자까지예요.", limit:"오늘은 평가를 너무 많이 남겼어요.", no_profile:"먼저 닉네임을 만들어 주세요.", banned:"이용이 제한된 계정입니다.", bad_stars:"별을 골라 주세요."}
 });
 // Согласие на геоданные (geo.js)
@@ -697,3 +697,5 @@ Object.assign(I18N.ko.langName, { ja:"일본어", zh:"중국어" });
 // Гость, новая главная и оценки через Kakao (22.12.2026)
 Object.assign(I18N.ko, { heroT:"집콕 말고 밖콕", heroText:"걸어서 만나는 동네 전설 {n}곳. 찾아가서 도장을 모아 보세요.", heroNear:"내 주변 전설 찾기", heroNearest:"가장 가까운 전설", allLegendsH:"전설 목록", joinLater:"둘러보기", joinNote:"닉네임만 정하면 바로 이용할 수 있어요.", secOpen:"열기", secDataNote:"운동·낚시·캠핑 정보는 시·군 공공데이터와 카카오맵을 바탕으로 만들었어요. 다른 점이 있으면 알려 주세요.", rateNeedKakao:"직접 다녀온 분의 평가만 받아요. 별점은 카카오로 로그인한 뒤 남길 수 있어요.", joinWhy:{"stamp": "도장을 모으려면 닉네임이 필요해요", "add": "이야기를 남기려면 닉네임이 필요해요", "rate": "평가하려면 먼저 시작해 주세요", "wish": "소원을 빌려면 닉네임이 필요해요", "all": "밖콕 시작하기"} });
 Object.assign(I18N.ko.rateErr, { need_kakao:"카카오로 로그인한 뒤 평가할 수 있어요.", teleport:"두 장소 사이를 너무 빨리 이동한 것으로 나와요. 잠시 후 다시 시도해 주세요." });
+// Карта Kakao
+Object.assign(I18N.ko, { mapWait:"지도를 불러오는 중…", mapFail:"지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.", naver:"네이버 지도", kakao:"카카오맵" });

@@ -187,16 +187,16 @@ window.Routes = {
 
   // Карта маршрута: линия и номера точек
   initMap(id) {
-    const r = ROUTES.find(x => x.id === id); if (!r || typeof L === "undefined" || !document.getElementById("map")) return;
+    const r = ROUTES.find(x => x.id === id); if (!r || !document.getElementById("map") || !needMap()) return;
     const s = this.stops(r); if (!s.length) return;
     const ll = s.map(l => [pos(l).lat, pos(l).lng]);
     baseMap(ll[0], 13);
-    L.polyline(ll, { color: "#2B4C86", weight: 4, opacity: .8, dashArray: "8 8" }).addTo(map);
+    LM.polyline(ll, { color: "#2B4C86", weight: 4, opacity: .8, dashArray: "8 8" }).addTo(map);
     s.forEach((l, k) => {
-      const icon = L.divIcon({ className: "", html: `<div class="rt-pin ${visits[l.id] ? "got" : ""}">${k + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] });
-      L.marker(ll[k], { icon }).addTo(map).bindPopup(`<b>${esc(tr(l.name))}</b><br><button class="popbtn" data-open-map="${esc(l.id)}">→</button>`);
+      const icon = LM.divIcon({ className: "", html: `<div class="rt-pin ${visits[l.id] ? "got" : ""}">${k + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] });
+      LM.marker(ll[k], { icon }).addTo(map).bindPopup(`<b>${esc(tr(l.name))}</b><br><button class="popbtn" data-open-map="${esc(l.id)}">${t("secOpen")} →</button>`);
     });
-    map.fitBounds(L.latLngBounds(ll).pad(0.25));
+    map.fitBounds(LM.latLngBounds(ll).pad(0.25));
     if (Geo.last) drawMe();
   },
 

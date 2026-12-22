@@ -7,10 +7,10 @@ I18N.en = {
   addBtn:"+ Submit a legend",
   // Отметка по GPS
   checkin:"Stamp it on site", locating:"Finding your location…",
-  tooFar:"You are {d} away. Get within {r} m to collect the stamp.",
+  tooFar:"You are {d} away. Get within {r} to collect the stamp.",
   gpsDenied:"No location access. Allow location in your browser settings.",
   gpsErr:"Couldn't get your location. Try again outdoors.",
-  checkinHint:"The stamp only works within {r} m of the place.",
+  checkinHint:"The stamp only works within {r} of the place.",
   distAway:"{d} away", kakao:"Open in Kakao Map", showMap:"Show on map",
   visited:"Visited {d}", sealBig:"Visited", noTitle:"No title", testStamp:"test stamp",
   myLoc:"Locate me",
@@ -46,7 +46,7 @@ I18N.en = {
   wLang:"Language", wNick:"Nickname", wNickPh:"2–12 characters", wStart:"Start", nickErr:"Nickname must be 2–12 characters.",
   langName:{ko:"Korean", ru:"Russian", en:"English"},
   hLegend:"The legend", hFact:"What really happened", hFind:"Find it on site",
-  noPin:"location pending", approxNote:"Approximate location: stamps work within {r} m.",
+  noPin:"location pending", approxNote:"Approximate location: stamps work within {r}.",
   noCoords:"The exact spot isn't marked yet. If you're there, turn on Profile → Mapping mode and record it.",
   markMode:"Mapping mode", markHint:"Stand at the legend's place and tap the button to save that spot as its location.",
   pinHere:"📍 Save this spot as the legend's location", pinSaved:"Saved: {c}", pinOk:"Location saved",
@@ -227,7 +227,7 @@ Object.assign(I18N.en, {
   shareText:"I got a stamp at “{n}” — 밖콕", shareMaking:"Making the card…", shareErr:"Couldn't make the card. Try another photo.",
   shareSaved:"Card saved to your phone, text with link copied.",
   shareStampBtn:"Share my stamp", sharePhotoBtn:"With my photo", shareMini:"Share", shareErr2:"Couldn't make the card. Please try again.", cardStamp:"Stamp collected", cardStampTotal:"Stamps in 밖콕 so far: {n}", cardWish_lantern:"Wish lantern", cardWish_ribbon:"Wish ribbon", cardWish_lock:"Love lock", cardWish_coin:"Lucky coin", cardWishSecret:"A wish was made — and it's a secret 🤫", cardWishJoin:"Make yours too — wish places in 밖콕", wishShareText_lantern:"I sent up a wish lantern at “{n}” 🏮 — 밖콕", wishShareText_ribbon:"I tied a wish ribbon at “{n}” 🎀 — 밖콕", wishShareText_lock:"We hung a lock at “{n}” 🔒 — 밖콕", wishShareText_coin:"I tossed a lucky coin at “{n}” 🪙 — 밖콕", wishShareAsk:"Wish made! Tell your friends", cardCh:"Challenge complete", cardChTitle:"Title: {t}", chShareText:"I completed the “{n}” challenge 🏆 — 밖콕", cardTitle:"New title", titleShareText:"I earned a new title in 밖콕: “{n}” 🎖️",
-  albShoot:"Photo on the spot", albHint:"Take a photo of the place — the app adds a filter and the stamp. It goes to 'My album'.", albH:"My album", albEmpty:"Photos you take at legend places will gather here: tap '📷 Photo on the spot' on a place.", albKakaoNote:"Photos are kept only on this phone. Sign in with Kakao so your album survives a phone change.", albTooFar:"On-the-spot photos only work nearby: you are {d} away (need within {r} m).", albF_paper:"Old paper", albF_ink:"Ink", albF_frame:"Frame", albF_plain:"No filter", albSave:"Save", albDone:"Done", albErr:"Couldn't save the photo.", albSaved:"Photo added to 'My album'.", albDownloaded:"Photo saved to your phone (Downloads) and to 'My album'.", albShareText:"I visited “{n}” — 밖콕", albToPlace:"Go to place", albDel:"Delete", albDelSure:"Really delete?", albDeleted:"Photo deleted.", albRotate:"Rotate", shareKakao:"KakaoTalk", shareOther:"Other apps", shareKakaoDesc:"밖콕 — walk Korea's legends", shareKakaoBtn:"Open in 밖콕", shareLinkCopied:"Link copied — you can paste it into the chat.", careH:"It sounds like things are hard right now", careText:"You're not alone. If you'd like to talk to a real person, Korea has free 24-hour lines: 109 — suicide prevention, and 1577-0199 — mental health crisis line. You can call right now.", careNote:"If you or someone near you is in danger, call 119 or 112.", wishTooFar:"Wishes are made on the spot: you are {d} away (need within {r} m).", fulfillSure:"Really came true?", unfulfillBtn:"Back to the sky", unfulfilledOk:"The wish is back in the sky.",
+  albShoot:"Photo on the spot", albHint:"Take a photo of the place — the app adds a filter and the stamp. It goes to 'My album'.", albH:"My album", albEmpty:"Photos you take at legend places will gather here: tap '📷 Photo on the spot' on a place.", albKakaoNote:"Photos are kept only on this phone. Sign in with Kakao so your album survives a phone change.", albTooFar:"On-the-spot photos only work nearby: you are {d} away (need within {r}).", albF_paper:"Old paper", albF_ink:"Ink", albF_frame:"Frame", albF_plain:"No filter", albSave:"Save", albDone:"Done", albErr:"Couldn't save the photo.", albSaved:"Photo added to 'My album'.", albDownloaded:"Photo saved to your phone (Downloads) and to 'My album'.", albShareText:"I visited “{n}” — 밖콕", albToPlace:"Go to place", albDel:"Delete", albDelSure:"Really delete?", albDeleted:"Photo deleted.", albRotate:"Rotate", shareKakao:"KakaoTalk", shareOther:"Other apps", shareKakaoDesc:"밖콕 — walk Korea's legends", shareKakaoBtn:"Open in 밖콕", shareLinkCopied:"Link copied — you can paste it into the chat.", careH:"It sounds like things are hard right now", careText:"You're not alone. If you'd like to talk to a real person, Korea has free 24-hour lines: 109 — suicide prevention, and 1577-0199 — mental health crisis line. You can call right now.", careNote:"If you or someone near you is in danger, call 119 or 112.", wishTooFar:"Wishes are made on the spot: you are {d} away (need within {r}).", fulfillSure:"Really came true?", unfulfillBtn:"Back to the sky", unfulfilledOk:"The wish is back in the sky.",
   reportBtn:"Report", reportOk:"Thank you! The admin will check it.",
   starsBtn:"Constellation of wishes come true · {n}", starsH:"Constellation of wishes come true", starsText:"These wishes came true. They never fade.", starsBack:"Back to the sky",
   wishStep3:"Hang a lantern — it lights up in the sky right away, without your name",
@@ -259,7 +259,7 @@ Object.assign(I18N.en, {
   issThanks:"Thank you! Your report went to the 밖콕 team.",
   issNeedPhoto:"A photo of the problem is needed.",
   issNeedNote:"Please describe what's wrong in the story.",
-  issTooFar:"Reports only work on the spot: you are {d} away (need within {r} m).",
+  issTooFar:"Reports only work on the spot: you are {d} away (need within {r}).",
   issErr:"Couldn't send. Please try again.",
   issErr_need_location:"Turn on location: reports only work on the spot.",
   issErr_limit:"That's enough reports for today. Thank you!",
@@ -685,7 +685,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.en, { evH:"Festivals & events", evLive:"On now", evMore:"Details", evLess:"Show less", evAll:"All events ({n})", evSrc:"Source: Korea Tourism Organization", evNote:"Dates may change, so check before you go." });
 // Оценки только после печати / отметки на месте (ratings.js)
 Object.assign(I18N.en, {
-  rateH:"Ratings & reviews", rateN:"{n} ratings", rateNone:"No ratings yet. Be the first!", rateMine:"My rating", ratePending:"Will appear after review", rateChange:"Change", ratePh:"Short review (optional, up to 200 characters)", rateSend:"Rate", rateNeedStamp:"You can rate after collecting the stamp here.", rateHere:"I'm here — confirm by GPS", rateHereNote:"Only people who've been here can rate. We'll check your location once.", rateOnly:"Ratings only from people who were really here", rateReport:"Report", rateMore:"All reviews ({n})", rateReported:"Reported. We'll take a look.", rateHereOk:"Confirmed! You can rate now.", rateTooFar:"You are {d} away. Get within {r} m.", rateNeedStars:"Pick the stars", rateOk:"Thanks for rating!",
+  rateH:"Ratings & reviews", rateN:"{n} ratings", rateNone:"No ratings yet. Be the first!", rateMine:"My rating", ratePending:"Will appear after review", rateChange:"Change", ratePh:"Short review (optional, up to 200 characters)", rateSend:"Rate", rateNeedStamp:"You can rate after collecting the stamp here.", rateHere:"I'm here — confirm by GPS", rateHereNote:"Only people who've been here can rate. We'll check your location once.", rateOnly:"Ratings only from people who were really here", rateReport:"Report", rateMore:"All reviews ({n})", rateReported:"Reported. We'll take a look.", rateHereOk:"Confirmed! You can rate now.", rateTooFar:"You are {d} away. Get within {r}.", rateNeedStars:"Pick the stars", rateOk:"Thanks for rating!",
   rateErr:{not_visited:"Visit this place first.", no_coords:"Location can't be checked for this place yet.", need_location:"GPS accuracy is low. Try outdoors.", bad_text:"A review is up to 200 characters.", limit:"You've left too many ratings today.", no_profile:"Create a nickname first.", banned:"Your account is blocked.", bad_stars:"Pick the stars."}
 });
 // Согласие на геоданные (geo.js)
@@ -697,3 +697,5 @@ Object.assign(I18N.en.langName, { ja:"Japanese", zh:"Chinese" });
 // Гость, новая главная и оценки через Kakao (22.12.2026)
 Object.assign(I18N.en, { heroT:"Get out of the house", heroText:"{n} local legends you can walk to. Go there and collect stamps.", heroNear:"Find legends near me", heroNearest:"Nearest legend", allLegendsH:"All legends", joinLater:"Just looking", joinNote:"Pick a nickname and you're ready to go.", secOpen:"Open", secDataNote:"Sports, fishing and camping places come from city open data and Kakao Map. If something is wrong, let us know.", rateNeedKakao:"Only people who have been here can rate. Sign in with Kakao to leave stars.", joinWhy:{"stamp": "Pick a nickname to collect stamps", "add": "Pick a nickname to add a story", "rate": "Pick a nickname to rate this place", "wish": "Pick a nickname to make a wish", "all": "Start with Bakkok"} });
 Object.assign(I18N.en.rateErr, { need_kakao:"Sign in with Kakao to rate.", teleport:"You moved between places too fast. Please try again a little later." });
+// Карта Kakao
+Object.assign(I18N.en, { mapWait:"Loading the map…", mapFail:"The map didn't load. Check your connection.", naver:"Naver Map", kakao:"Kakao Map" });

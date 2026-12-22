@@ -246,7 +246,7 @@ window.Wish = {
 
   // Ошибка сервера понятными словами
   lockToast(r) {
-    if (r && r.reason === "too_far") return toast(t("wishTooFar", { d: Geo.format(r.dist, lang), r: r.radius }), true);
+    if (r && r.reason === "too_far") return toast(t("wishTooFar", { d: Geo.format(r.dist, lang), r: Geo.format(r.radius, lang) }), true);
     const m = Object.assign({}, I18N.ko.wishErr, I18N[lang].wishErr, I18N.ko.lockErr, I18N[lang].lockErr);
     toast(m[r && r.reason] || t("wishErrAny"), true);
   },
@@ -337,7 +337,7 @@ window.Wish = {
   skyBlock(place, wall, others) {
     const st = this.stats[place] || {};
     const lit = st.lit == null ? wall.length : Math.max(wall.length, st.lit - (others || 0));
-    const line = `<p class="meta sky-stats">${t("skyStats", { a: lit, b: st.today ?? 0, c: st.flown ?? 0 })}</p>`;
+    const line = !lit && !st.today && !st.flown ? "" : `<p class="meta sky-stats">${t("skyStats", { a: lit, b: st.today ?? 0, c: st.flown ?? 0 })}</p>`;
     const starsBtn = st.stars ? `<button class="btn ghost stars-btn" data-lstars="${esc(place)}">✨ ${t("starsBtn", { n: st.stars })}</button>` : "";
     let opened = this.open && this.open.place === place ? this.pool.get(this.open.id) : null;
     if (opened && this.consty !== place && (opened.kind || "lantern") !== "lantern") opened = null;
@@ -504,7 +504,7 @@ window.Wish = {
         try { here = await Geo.locate(); }
         catch (err) { toast(err === "denied" ? t("gpsDenied") : t("gpsErr"), true); ui.busy = false; render(); return true; }
         const r = await Server.makeWish(place, text, pub, kind, here);
-        if (r && !r.ok && r.reason === "too_far") toast(t("wishTooFar", { d: Geo.format(r.dist, lang), r: r.radius }), true);
+        if (r && !r.ok && r.reason === "too_far") toast(t("wishTooFar", { d: Geo.format(r.dist, lang), r: Geo.format(r.radius, lang) }), true);
         else if (!r || !r.ok) { toast((I18N[lang].wishErr || I18N.ko.wishErr)[r && r.reason] || t("wishErrAny"), true); }
         else {
           this.mine = undefined; delete this.walls[place];

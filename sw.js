@@ -7,7 +7,7 @@
 //  • данные районов data/<район>/…?v=… — из копии, если такая версия уже есть (номер в адресе меняется
 //    при обновлении данных);
 //  • оглавление data/index.json — из сети, но не дольше 2,5 с, иначе из копии.
-const CACHE = "nubi-v82";
+const CACHE = "nubi-v83";
 
 // Установка: сразу кладём в копию всё, без чего приложение не откроется (страница, скрипты, стили,
 // оглавление данных). Раньше копия наполнялась только при следующем запуске, и после первого визита
@@ -23,7 +23,8 @@ async function precache() {
   await c.put(base + "index.html", page.clone());
   await c.put(base, page);                     // страницу открывают и как «…/nubi/», и как «…/index.html»
   // Все файлы, которые подключает index.html: свои + библиотека карты
-  const urls = new Set([base + "data/index.json", base + "manifest.webmanifest"]);
+  const urls = new Set(["data/index.json", "manifest.webmanifest", "data/gg-areas.json",
+    "css/leaflet-1.9.4.css", "js/vendor/leaflet-1.9.4.js", "js/vendor/leaflet.markercluster-1.5.3.js"].map(x => base + x));   // запасная карта — для работы без сети
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const u = new URL(m[1], base);
     if (u.origin === location.origin ? !u.pathname.endsWith(".html") : false) urls.add(u.href);

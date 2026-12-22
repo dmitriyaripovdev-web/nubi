@@ -86,7 +86,7 @@ window.Issue = {
         const p = pos(l);
         if (p && !testMode) {
           const d = Geo.distance(shot, p);
-          if (d > radius(l)) return toast(t("issTooFar", { d: Geo.format(d, lang), r: radius(l) }), true);
+          if (d > radius(l)) return toast(t("issTooFar", { d: Geo.format(d, lang), r: Geo.format(radius(l), lang) }), true);
         }
         st.shot = shot; return redraw();
       }
@@ -101,7 +101,7 @@ window.Issue = {
           try { here = await Geo.locate(); }
           catch (err) { return toast(t(err === "denied" ? "gpsDenied" : "issErr_need_location"), true); }
           const p = pos(l);
-          if (p && !testMode && Geo.distance(here, p) > radius(l)) return toast(t("issTooFar", { d: Geo.format(Geo.distance(here, p), lang), r: radius(l) }), true);
+          if (p && !testMode && Geo.distance(here, p) > radius(l)) return toast(t("issTooFar", { d: Geo.format(Geo.distance(here, p), lang), r: Geo.format(radius(l), lang) }), true);
         }
         const n = note; st.busy = true; redraw();
         try {

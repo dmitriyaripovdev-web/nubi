@@ -86,7 +86,7 @@ window.Rate = {
         const h = await Geo.locate(true);
         const r = await Server.rateRpc("venue_here", { p_id: d.rateHere, p_lat: h.lat, p_lng: h.lng, p_acc: h.acc });
         if (r && r.ok) { toast(t("rateHereOk")); this.edit[d.rateHere] = true; await this.load(d.rateHere); }
-        else if (r && r.reason === "too_far") toast(t("rateTooFar", { d: Geo.format(r.dist, lang), r: r.radius }), true);
+        else if (r && r.reason === "too_far") toast(t("rateTooFar", { d: Geo.format(r.dist, lang), r: Geo.format(r.radius, lang) }), true);
         else toast((I18N[lang].rateErr || I18N.ko.rateErr)[r && r.reason] || t("errServer"), true);
       } catch (err) { toast(err === "denied" ? t("gpsDenied") : t("gpsErr"), true); }
       ui.busy = false; render(); return;
