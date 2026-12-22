@@ -324,7 +324,7 @@ function radius(l) { const s = srv.places[l.id]; if (s && s.radius && !pins[l.id
 function distTo(l) { const p = pos(l); return Geo.last && p ? Geo.distance(Geo.last, p) : null; }
 
 // Половина корейцев ходит по Naver Map — даём открыть точку и там (поиск по координатам)
-const naverLink = p => `https://map.naver.com/p/search/${encodeURIComponent(p.lat.toFixed(6) + "," + p.lng.toFixed(6))}`;
+const naverLink = p => `https://map.naver.com/p/search/${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
 
 // ===== Общие части экранов =====
 function langSwitch() {

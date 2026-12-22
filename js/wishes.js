@@ -153,7 +153,7 @@ window.Wish = {
     if (!srv.ready && !srv.guest) form = offNote();
     else if (k === "lock") form = this.lockForm(l, v);
     else if (!v || v.test || v.offline) form = `<ol class="wsteps">
-        <li>${t("wishStep1")}</li><li>${t("wishStep2")}</li><li>${t("wishStep3")}</li></ol>
+        <li>${t("wishStep1", { r: Geo.format(radius(l), lang) })}</li><li>${t("wishStep2")}</li><li>${t("wishStep3")}</li></ol>
       <button class="btn lantern-btn" data-wish-goto>${Ico("pin")} ${t("wishGoStamp")}</button>`;
     else {
       const fields = `<textarea id="wish-text" maxlength="120" rows="2" placeholder="${esc(t(k === "coin" ? "coinPh" : k === "ribbon" ? "ribbonPh" : "wishPh"))}"></textarea>`;
@@ -203,7 +203,7 @@ window.Wish = {
         <p class="note">${t("lockJoinNote")}</p></div>`;
     if (join) return joinForm;
     const make = (!v || v.test || v.offline)
-      ? `<ol class="wsteps"><li>${t("wishStep1")}</li><li>${t("lockStep2")}</li><li>${t("lockStep3")}</li></ol>
+      ? `<ol class="wsteps"><li>${t("wishStep1", { r: Geo.format(radius(l), lang) })}</li><li>${t("lockStep2")}</li><li>${t("lockStep3")}</li></ol>
          <button class="btn lantern-btn" data-wish-goto>${Ico("pin")} ${t("wishGoStamp")}</button>`
       : `<input id="lock-name" maxlength="12" placeholder="${esc(t("lockA"))}" value="${esc((typeof profile !== "undefined" && profile && profile.nick) || "")}">
          <textarea id="lock-note" maxlength="60" rows="2" placeholder="${esc(t("lockPh"))}"></textarea>

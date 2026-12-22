@@ -401,7 +401,7 @@ I18N.zh = {
 "browseDone": "所有愿望都看完了，谢谢你！",
 "cheerLimit": "今天已为50个愿望加油，明天再来吧！",
 "cheersGiven": "已为{n}个愿望加油",
-"wishStep1": "来到这里盖章（1公里内）",
+"wishStep1": "来到这里盖章（{r}内）",
 "wishStep2": "写下愿望",
 "wishStep3": "挂上灯笼——不显示名字，立即在空中亮起",
 "wishGoStamp": "去盖章",
