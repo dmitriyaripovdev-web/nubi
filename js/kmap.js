@@ -25,7 +25,11 @@ window.KMap = (() => {
       const ic = this.o.icon || { html: "", iconSize: [0, 0], iconAnchor: [0, 0] }, [w, h] = ic.iconSize, [ax, ay] = ic.iconAnchor || [w / 2, h / 2];
       if (!this.ov) {
         const d = el(ic.html, "km-pin" + (this.html ? " tap" : "")); d.style.width = w + "px"; d.style.height = h + "px";
-        if (this.html) tap(d, () => this.openPopup());
+        if (this.html) {
+          tap(d, () => this.openPopup());
+          // для чтения с экрана: метка — кнопка с названием места
+          d.setAttribute("role", "button"); d.setAttribute("aria-label", (this.html.match(/<b>(.*?)<\/b>/) || [, d.textContent])[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'));
+        }
         this.ov = new kakao.maps.CustomOverlay({ position: LL(this.at), content: d, xAnchor: ax / w, yAnchor: ay / h,
           zIndex: this.o.zIndexOffset ? 5 : 3, clickable: !!this.html });
       }
